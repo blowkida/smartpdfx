@@ -25,7 +25,7 @@ export async function maskAadhar(
   return maskAadharFlow(input);
 }
 
-// Define the schema for the bounding box of the Aadhar number
+// Define the schema for the bounding box of the first 8 digits of the Aadhar number
 const AadharLocationSchema = z.object({
   box: z
     .object({
@@ -44,7 +44,7 @@ const maskAadharPrompt = ai.definePrompt({
   output: { schema: AadharLocationSchema },
   prompt: `You are a privacy protection expert. Your task is to find the 12-digit Aadhar number in the provided image.
 The Aadhar number is a sequence of 12 digits, often formatted as XXXX XXXX XXXX.
-If you find the Aadhar number, provide the bounding box coordinates (x, y, width, height) around the full number.
+If you find the Aadhar number, provide the bounding box coordinates (x, y, width, height) around ONLY the first 8 digits (XXXX XXXX).
 The coordinates should be in pixels, relative to the top-left corner of the image.
 Set 'found' to true if you locate the number, and false otherwise.
 

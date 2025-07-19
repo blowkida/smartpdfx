@@ -16,8 +16,8 @@ import {
   type MaskAadharInPdfInput,
   type MaskAadharInPdfOutput,
 } from '@/lib/types';
-import { PDFDocument } from 'pdf-lib';
-import { maskAadhar } from './mask-aadhar';
+import { PDFDocument, rgb } from 'pdf-lib';
+import { locateAadharInImage } from './mask-aadhar';
 import sharp from 'sharp';
 
 
@@ -40,49 +40,61 @@ const maskAadharInPdfFlow = ai.defineFlow(
     );
 
     const pdfDoc = await PDFDocument.load(pdfBuffer, { ignoreEncryption: true });
-    const newPdfDoc = await PDFDocument.create();
-
     const pageCount = pdfDoc.getPageCount();
 
     for (let i = 0; i < pageCount; i++) {
-      const page = pdfDoc.getPage(i);
-      const { width, height } = page.getSize();
-      
-      // We need a temporary document to render the page to an image
-      const tempDoc = await PDFDocument.create();
-      const [copiedPageForImage] = await tempDoc.copyPages(pdfDoc, [i]);
-      tempDoc.addPage(copiedPageForImage);
-      const tempPdfBytes = await tempDoc.save();
-      
-      const imageBuffer = await sharp(tempPdfBytes, { density: 200 }).png().toBuffer();
-      const imageUri = `data:image/png;base64,${imageBuffer.toString('base64')}`;
+        // To locate the Aadhar number, we still need to convert one page to an image for the LLM.
+        // We'll only do this for the first page to find coordinates, then apply to all if needed,
+        // or we can do it for each page. For now, let's process each page.
+        
+        // Create a temporary PDF with just the current page to render it.
+        const tempDoc = await PDFDocument.create();
+        const [copiedPage] = await tempDoc.copyPages(pdfDoc, [i]);
+        tempDoc.addPage(copiedPage);
+        const tempPdfBytes = await tempDoc.save();
 
-      let maskedImageUri;
-      try {
-        const result = await maskAadhar({ imageUri });
-        maskedImageUri = result.maskedImageUri;
-      } catch (e) {
-        // If Aadhar not found, just use the original page image
-        maskedImageUri = imageUri;
-      }
+        // Convert the single-page PDF to a PNG image buffer using sharp.
+        const imageBuffer = await sharp(tempPdfBytes, { density: 200 }).png().toBuffer();
+        const imageUri = `data:image/png;base64,${imageBuffer.toString('base64')}`;
 
-      const maskedImageBytes = Buffer.from(
-        maskedImageUri.substring(maskedImageUri.indexOf(',') + 1),
-        'base64'
-      );
-      
-      const embeddedImage = await newPdfDoc.embedPng(maskedImageBytes);
-      const newPage = newPdfDoc.addPage([width, height]);
-      
-      newPage.drawImage(embeddedImage, {
-          x: 0,
-          y: 0,
-          width: width,
-          height: height
-      });
+        try {
+            const location = await locateAadharInImage({ imageUri });
+            if (location && location.found && location.box) {
+                const page = pdfDoc.getPage(i);
+                const { width: pageWidth, height: pageHeight } = page.getSize();
+                const { width: imageWidth, height: imageHeight } = await sharp(imageBuffer).metadata();
+                
+                if (!imageWidth || !imageHeight) {
+                    continue; // Skip if we can't get image dimensions
+                }
+
+                const { x, y, width, height } = location.box;
+
+                // Scale the coordinates from the rendered image back to the PDF page size.
+                const scaleX = pageWidth / imageWidth;
+                const scaleY = pageHeight / imageHeight;
+
+                const pdfX = x * scaleX;
+                const pdfY = pageHeight - (y + height) * scaleY; // PDF Y-coordinates are from the bottom
+                const pdfWidth = width * scaleX;
+                const pdfHeight = height * scaleY;
+
+                // Draw a black rectangle over the located Aadhar number
+                page.drawRectangle({
+                    x: pdfX,
+                    y: pdfY,
+                    width: pdfWidth,
+                    height: pdfHeight,
+                    color: rgb(0, 0, 0),
+                });
+            }
+        } catch (e) {
+            console.warn(`Could not find or mask Aadhar on page ${i + 1}. Skipping page.`, e);
+            continue;
+        }
     }
 
-    const maskedPdfBytes = await newPdfDoc.save();
+    const maskedPdfBytes = await pdfDoc.save();
     const maskedPdfUri = `data:application/pdf;base64,${maskedPdfBytes.toString(
       'base64'
     )}`;

@@ -4,7 +4,8 @@
 /**
  * @fileOverview A flow for masking the Aadhar number on an image by replacing the first 8 digits with 'X's.
  *
- * - maskAadhar - A function that handles the Aadhar masking process.
+ * - maskAadhar - A function that handles the Aadhar image masking process.
+ * - locateAadharInImage - A function that returns the location of the Aadhar number in an image.
  * - MaskAadharInput - The input type for the maskAadhar function.
  * - MaskAadharOutput - The return type for the maskAadhar function.
  */
@@ -40,8 +41,11 @@ const AadharLocationSchema = z.object({
   fontFamily: z.string().optional().describe('The estimated font family of the Aadhar number.'),
 });
 
-const maskAadharPrompt = ai.definePrompt({
-  name: 'maskAadharPrompt',
+export type AadharLocation = z.infer<typeof AadharLocationSchema>;
+
+
+const locateAadharPrompt = ai.definePrompt({
+  name: 'locateAadharPrompt',
   input: { schema: MaskAadharInputSchema },
   output: { schema: AadharLocationSchema },
   prompt: `You are a privacy protection expert with OCR capabilities. Your task is to find the 12-digit Aadhar number in the provided image.
@@ -60,6 +64,16 @@ Image: {{media url=imageUri}}`,
   }
 });
 
+
+export async function locateAadharInImage(input: MaskAadharInput): Promise<AadharLocation> {
+    const { output } = await locateAadharPrompt(input);
+    if (!output) {
+        throw new Error("Failed to get a response from the AI model.");
+    }
+    return output;
+}
+
+
 const maskAadharFlow = ai.defineFlow(
   {
     name: 'maskAadharFlow',
@@ -67,15 +81,15 @@ const maskAadharFlow = ai.defineFlow(
     outputSchema: MaskAadharOutputSchema,
   },
   async (input) => {
-    const { output } = await maskAadharPrompt(input);
+    const location = await locateAadharInImage(input);
 
-    if (!output || !output.found || !output.box) {
+    if (!location.found || !location.box) {
       throw new Error('Aadhar number not found in image.');
     }
 
-    const { x, y, width, height } = output.box;
-    const fontSize = output.fontSize || height * 0.8; // Fallback font size
-    const fontFamily = output.fontFamily || 'monospace'; // Fallback font family
+    const { x, y, width, height } = location.box;
+    const fontSize = location.fontSize || height * 0.8; // Fallback font size
+    const fontFamily = location.fontFamily || 'monospace'; // Fallback font family
 
     const imageBuffer = Buffer.from(
       input.imageUri.substring(input.imageUri.indexOf(',') + 1),

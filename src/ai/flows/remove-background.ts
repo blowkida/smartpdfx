@@ -38,7 +38,7 @@ const removeBackgroundFlow = ai.defineFlow(
           media: { url: input.imageUri },
         },
         {
-          text: 'Remove the background from this image. The new background should be transparent. Keep only the main subject.',
+          text: 'Isolate the main subject of this image. Make the background of the image transparent. The output should be a PNG with a transparent background, containing only the main subject from the original image.',
         },
       ],
       config: {

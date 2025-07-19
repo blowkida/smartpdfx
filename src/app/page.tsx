@@ -2,6 +2,7 @@
 
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion } from "lucide-react";
+import Link from "next/link";
 
 const tools = [
   {
@@ -9,36 +10,42 @@ const tools = [
     description: "Sign a PDF online.",
     icon: FileText,
     color: "text-blue-500",
+    href: "#",
   },
   {
     title: "PDF Scanner",
     description: "Scan to PDF from your phone.",
     icon: Compass,
     color: "text-green-500",
+    href: "#",
   },
   {
     title: "Split PDF",
     description: "Split a PDF into multiple files.",
     icon: Scissors,
     color: "text-red-500",
+    href: "#",
   },
   {
     title: "Merge PDF",
     description: "Combine multiple PDFs into one.",
     icon: FileJson,
     color: "text-purple-500",
+    href: "#",
   },
   {
     title: "JPG to PDF",
     description: "Convert JPG images to PDF.",
     icon: FileImage,
     color: "text-yellow-500",
+    href: "/jpg-to-pdf",
   },
   {
     title: "Protect PDF",
     description: "Add a password to your PDF.",
     icon: ShieldQuestion,
     color: "text-orange-500",
+    href: "#",
   },
 ];
 
@@ -54,18 +61,19 @@ export default function Home() {
 
       <section className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {tools.map((tool) => (
-          <Card
-            key={tool.title}
-            className="group hover:shadow-lg hover:-translate-y-1 transition-transform cursor-pointer"
-          >
-            <CardHeader className="flex flex-col items-center justify-center text-center">
-              <div className="p-4 bg-muted rounded-full mb-4">
-                <tool.icon className={`h-8 w-8 ${tool.color}`} />
-              </div>
-              <CardTitle>{tool.title}</CardTitle>
-              <CardDescription className="mt-1">{tool.description}</CardDescription>
-            </CardHeader>
-          </Card>
+          <Link href={tool.href} key={tool.title} className="group">
+            <Card
+              className="h-full hover:shadow-lg hover:-translate-y-1 transition-transform cursor-pointer"
+            >
+              <CardHeader className="flex flex-col items-center justify-center text-center">
+                <div className="p-4 bg-muted rounded-full mb-4">
+                  <tool.icon className={`h-8 w-8 ${tool.color}`} />
+                </div>
+                <CardTitle>{tool.title}</CardTitle>
+                <CardDescription className="mt-1">{tool.description}</CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
         ))}
       </section>
     </main>

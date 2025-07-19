@@ -1,0 +1,159 @@
+
+"use client";
+
+import { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { UploadCloud, X, FileImage, FileDown } from "lucide-react";
+
+interface UploadedFile {
+  file: File;
+  preview: string;
+}
+
+export default function JpgToPdfPage() {
+  const [files, setFiles] = useState<UploadedFile[]>([]);
+  const [isConverting, setIsConverting] = useState(false);
+  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (event.target.files) {
+      const newFiles = Array.from(event.target.files)
+        .filter(file => file.type.startsWith('image/'))
+        .map(file => ({
+          file,
+          preview: URL.createObjectURL(file),
+        }));
+      setFiles(prevFiles => [...prevFiles, ...newFiles]);
+    }
+  };
+
+  const handleRemoveFile = (indexToRemove: number) => {
+    setFiles(prevFiles => prevFiles.filter((_, index) => index !== indexToRemove));
+  };
+  
+  const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+  };
+
+  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    if (event.dataTransfer.files) {
+      const newFiles = Array.from(event.dataTransfer.files)
+        .filter(file => file.type.startsWith('image/'))
+        .map(file => ({
+          file,
+          preview: URL.createObjectURL(file),
+        }));
+      setFiles(prevFiles => [...prevFiles, ...newFiles]);
+    }
+  };
+
+  const handleConvert = async () => {
+    // This is where conversion logic will go
+    console.log("Converting files:", files);
+  };
+  
+  const handleDownload = () => {
+    if (pdfUrl) {
+      const a = document.createElement('a');
+      a.href = pdfUrl;
+      a.download = 'converted.pdf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+  }
+
+  const handleReset = () => {
+    setFiles([]);
+    setPdfUrl(null);
+    setIsConverting(false);
+  }
+
+  return (
+    <main className="flex-1 p-6 md:p-8 space-y-8">
+      <header className="text-center">
+        <h1 className="text-4xl font-bold font-headline">JPG to PDF</h1>
+        <p className="text-lg text-muted-foreground mt-2">
+          Convert your JPG images to a single PDF file.
+        </p>
+      </header>
+      
+      <div className="max-w-4xl mx-auto">
+        <Card>
+          <CardContent className="p-6">
+            {!pdfUrl && (
+              <>
+                <div 
+                  className="border-2 border-dashed border-primary/50 rounded-lg p-8 text-center cursor-pointer hover:bg-muted transition-colors"
+                  onDragOver={handleDragOver}
+                  onDrop={handleDrop}
+                  onClick={() => document.getElementById('file-upload')?.click()}
+                >
+                  <UploadCloud className="mx-auto h-12 w-12 text-primary" />
+                  <p className="mt-4 font-semibold text-primary">Drag & drop files here, or click to select files</p>
+                  <p className="text-sm text-muted-foreground mt-1">Select one or more JPG files</p>
+                  <Input 
+                    id="file-upload"
+                    type="file" 
+                    className="hidden" 
+                    multiple 
+                    accept="image/jpeg,image/png,image/gif"
+                    onChange={handleFileChange}
+                  />
+                </div>
+
+                {files.length > 0 && (
+                  <div className="mt-6">
+                    <h3 className="font-semibold mb-2">Selected Files:</h3>
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                      {files.map((file, index) => (
+                        <div key={index} className="relative group border rounded-lg overflow-hidden">
+                          <img src={file.preview} alt={`preview ${index}`} className="w-full h-32 object-cover" />
+                          <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <Button variant="destructive" size="icon" onClick={() => handleRemoveFile(index)}>
+                              <X className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                
+                <div className="mt-8 text-center">
+                  <Button 
+                    size="lg" 
+                    onClick={handleConvert}
+                    disabled={files.length === 0 || isConverting}
+                  >
+                    {isConverting ? "Converting..." : "Convert to PDF"}
+                  </Button>
+                </div>
+              </>
+            )}
+
+            {pdfUrl && (
+              <div className="text-center">
+                 <FileImage className="mx-auto h-16 w-16 text-green-500" />
+                 <h2 className="text-2xl font-semibold mt-4">Conversion Successful!</h2>
+                 <p className="text-muted-foreground mt-2">Your PDF is ready for download.</p>
+                 <div className="mt-6 space-x-4">
+                    <Button size="lg" onClick={handleDownload}>
+                      <FileDown className="mr-2" />
+                      Download PDF
+                    </Button>
+                    <Button size="lg" variant="outline" onClick={handleReset}>
+                      Convert More
+                    </Button>
+                 </div>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+    </main>
+  );
+}

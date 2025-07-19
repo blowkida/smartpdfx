@@ -11,7 +11,7 @@ import {
   FileText,
   Home,
   Settings,
-  UserCircle,
+  FileImage,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -21,6 +21,7 @@ export function AppSidebar() {
 
   const menuItems = [
     { href: "/", label: "Home", icon: Home },
+    { href: "/jpg-to-pdf", label: "JPG to PDF", icon: FileImage },
     // Add more tools here as they are built
   ];
 

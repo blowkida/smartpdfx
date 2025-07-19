@@ -1,45 +1,18 @@
 'use server';
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
 import {PDFDocument} from 'pdf-lib';
+import { ConvertImagesToPdfInput, ConvertImagesToPdfInputSchema, ConvertImagesToPdfOutput, ConvertImagesToPdfOutputSchema } from '@/lib/types';
+
 
 /**
  * @fileOverview A flow for converting images to a PDF document.
  *
  * - convertImagesToPdf - Converts a list of image data URIs to a single PDF.
- * - ConvertImagesToPdfInput - The input type for the conversion flow.
- * - ConvertImagesToPdfOutput - The output type for the conversion flow.
  */
 
-export const ConvertImagesToPdfInputSchema = z.object({
-  imageUris: z
-    .array(
-      z
-        .string()
-        .describe(
-          "An image as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
-        )
-    )
-    .describe('An array of image data URIs to convert to a PDF.'),
-});
-export type ConvertImagesToPdfInput = z.infer<
-  typeof ConvertImagesToPdfInputSchema
->;
-
-export const ConvertImagesToPdfOutputSchema = z.object({
-  pdfUri: z
-    .string()
-    .describe(
-      "The resulting PDF file as a data URI with Base64 encoding. Format: 'data:application/pdf;base64,<encoded_data>'."
-    ),
-});
-export type ConvertImagesToPdfOutput = z.infer<
-  typeof ConvertImagesToPdfOutputSchema
->;
-
 export async function convertImagesToPdf(
-  input: ConvertImagesToPdfInput
+  input: ConvertImagesToPdfsInput
 ): Promise<ConvertImagesToPdfOutput> {
   return convertImagesToPdfFlow(input);
 }

@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { UploadCloud, X, FileImage, FileDown, Loader2 } from "lucide-react";
 import { convertImagesToPdf } from '@/ai/flows/convert-images-to-pdf';
 import { useToast } from '@/hooks/use-toast';
+import type { ConvertImagesToPdfInput } from '@/lib/types';
 
 interface UploadedFile {
   file: File;
@@ -67,7 +68,8 @@ export default function JpgToPdfPage() {
     setIsConverting(true);
     try {
       const imageUris = await Promise.all(files.map(f => fileToDataUri(f.file)));
-      const result = await convertImagesToPdf({ imageUris });
+      const input: ConvertImagesToPdfInput = { imageUris };
+      const result = await convertImagesToPdf(input);
       setPdfUrl(result.pdfUri);
     } catch (error) {
       console.error("Conversion failed:", error);

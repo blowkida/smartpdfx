@@ -10,6 +10,8 @@ import { convertImagesToPdf } from '@/ai/flows/convert-images-to-pdf';
 import { useToast } from '@/hooks/use-toast';
 import type { ConvertImagesToPdfInput } from '@/lib/types';
 
+export const dynamic = 'force-dynamic';
+
 interface UploadedFile {
   file: File;
   preview: string;

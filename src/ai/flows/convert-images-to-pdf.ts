@@ -1,3 +1,4 @@
+
 'use server';
 
 import {ai} from '@/ai/genkit';
@@ -33,33 +34,42 @@ const convertImagesToPdfFlow = ai.defineFlow(
     const pdfDoc = await PDFDocument.create();
 
     for (const imageUri of imageUris) {
-      const imageBytes = Buffer.from(
-        imageUri.substring(imageUri.indexOf(',') + 1),
-        'base64'
-      );
-
-      let image;
-      if (imageUri.startsWith('data:image/png')) {
-        image = await pdfDoc.embedPng(imageBytes);
-      } else if (
-        imageUri.startsWith('data:image/jpeg') ||
-        imageUri.startsWith('data:image/jpg')
-      ) {
-        image = await pdfDoc.embedJpg(imageBytes);
-      } else {
-        console.warn(
-          `Unsupported image type for: ${imageUri.substring(0, 30)}... Skipping.`
+      try {
+        const imageBytes = Buffer.from(
+          imageUri.substring(imageUri.indexOf(',') + 1),
+          'base64'
         );
+
+        let image;
+        if (imageUri.startsWith('data:image/png')) {
+          image = await pdfDoc.embedPng(imageBytes);
+        } else if (
+          imageUri.startsWith('data:image/jpeg') ||
+          imageUri.startsWith('data:image/jpg')
+        ) {
+          image = await pdfDoc.embedJpg(imageBytes);
+        } else {
+          console.warn(
+            `Unsupported image type for: ${imageUri.substring(
+              0,
+              30
+            )}... Skipping.`
+          );
+          continue; // Skip unsupported image types
+        }
+
+        const page = pdfDoc.addPage([image.width, image.height]);
+        page.drawImage(image, {
+          x: 0,
+          y: 0,
+          width: image.width,
+          height: image.height,
+        });
+      } catch (e) {
+        console.error(`Failed to process an image: ${e}`);
+        // Continue to the next image even if one fails
         continue;
       }
-
-      const page = pdfDoc.addPage([image.width, image.height]);
-      page.drawImage(image, {
-        x: 0,
-        y: 0,
-        width: image.width,
-        height: image.height,
-      });
     }
 
     const pdfBytes = await pdfDoc.save();

@@ -115,9 +115,9 @@ export default function JpgToPdfPage() {
   return (
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
-        <h1 className="text-4xl font-bold font-headline">JPG to PDF</h1>
+        <h1 className="text-4xl font-bold font-headline">Image to PDF Converter</h1>
         <p className="text-lg text-muted-foreground mt-2">
-          Convert your JPG, PNG, and JPEG images to a single PDF file.
+          Convert your JPG, PNG, GIF, and other images to a single PDF file.
         </p>
       </header>
       
@@ -134,13 +134,13 @@ export default function JpgToPdfPage() {
                 >
                   <UploadCloud className="mx-auto h-12 w-12 text-primary" />
                   <p className="mt-4 font-semibold text-primary">Drag & drop files here, or click to select files</p>
-                  <p className="text-sm text-muted-foreground mt-1">Select one or more JPG, JPEG, PNG files</p>
+                  <p className="text-sm text-muted-foreground mt-1">Supports JPG, PNG, GIF, BMP, WEBP</p>
                   <Input 
                     id="file-upload"
                     type="file" 
                     className="hidden" 
                     multiple 
-                    accept="image/jpeg,image/png,image/jpg"
+                    accept="image/jpeg,image/png,image/jpg,image/gif,image/bmp,image/webp"
                     onChange={handleFileChange}
                   />
                 </div>

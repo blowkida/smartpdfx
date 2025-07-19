@@ -16,7 +16,7 @@ import {
  */
 
 export async function convertImagesToPdf(
-  input: ConvertImagesToTiffInput
+  input: ConvertImagesToPdfInput
 ): Promise<ConvertImagesToPdfOutput> {
   return convertImagesToPdfFlow(input);
 }

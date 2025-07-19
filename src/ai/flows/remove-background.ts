@@ -43,24 +43,6 @@ const removeBackgroundFlow = ai.defineFlow(
       ],
       config: {
         responseModalities: ['IMAGE', 'TEXT'],
-        safetySettings: [
-            {
-              category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
-              threshold: 'BLOCK_NONE',
-            },
-            {
-              category: 'HARM_CATEGORY_HARASSMENT',
-              threshold: 'BLOCK_NONE',
-            },
-            {
-              category: 'HARM_CATEGORY_HATE_SPEECH',
-              threshold: 'BLOCK_NONE',
-            },
-            {
-              category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
-              threshold: 'BLOCK_NONE',
-            },
-        ]
       },
     });
 
@@ -69,10 +51,8 @@ const removeBackgroundFlow = ai.defineFlow(
       throw new Error('Image generation failed to produce an image.');
     }
     
-    // The model might not return a PNG, so we ensure it is by converting.
-    // We also explicitly add an alpha channel to guarantee transparency.
     const imageBuffer = Buffer.from(uri.substring(uri.indexOf(',') + 1), 'base64');
-    const pngBuffer = await sharp(imageBuffer).ensureAlpha().png().toBuffer();
+    const pngBuffer = await sharp(imageBuffer).png().toBuffer();
     const finalImageUri = `data:image/png;base64,${pngBuffer.toString('base64')}`;
 
     return { imageUri: finalImageUri };

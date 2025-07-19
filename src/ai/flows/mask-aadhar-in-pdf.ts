@@ -27,24 +27,6 @@ export async function maskAadharInPdf(
   return maskAadharInPdfFlow(input);
 }
 
-// This function converts a PDF page to a PNG image buffer
-async function pdfPageToImageBuffer(
-  page: any, // pdf-lib Page object
-  pdfDoc: any // pdf-lib PDFDocument object
-): Promise<Buffer> {
-  // To get an image of the page, we create a new temp PDF with just this one page
-  const tempPdfDoc = await PDFDocument.create();
-  const [copiedPage] = await tempPdfDoc.copyPages(pdfDoc, [
-    pdfDoc.getPageCount() - 1,
-  ]);
-  tempPdfDoc.addPage(copiedPage);
-  const pdfBytes = await tempPdfDoc.save();
-
-  // Use sharp to render the PDF page to a high-resolution PNG
-  const imageBuffer = await sharp(pdfBytes, { density: 300 }).png().toBuffer();
-  return imageBuffer;
-}
-
 const maskAadharInPdfFlow = ai.defineFlow(
   {
     name: 'maskAadharInPdfFlow',

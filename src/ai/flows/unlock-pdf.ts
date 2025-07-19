@@ -37,9 +37,10 @@ const unlockPdfFlow = ai.defineFlow(
     );
     
     try {
-      // Load the document with the provided password
+      // Load the document with the provided password, making sure to set ignoreEncryption
       const pdfDoc = await PDFDocument.load(pdfBuffer, {
         password: password,
+        ignoreEncryption: true,
       });
 
       // Save the document without a password to remove encryption

@@ -105,7 +105,7 @@ export default function RemoveBackgroundPage() {
       const newFilename = `${originalFilename}-no-bg.png`;
       
       const a = document.createElement('a');
-a.href = result.imageUri;
+      a.href = result.imageUri;
       a.download = newFilename;
       document.body.appendChild(a);
       a.click();
@@ -189,7 +189,7 @@ a.href = result.imageUri;
 
                   <div className="flex flex-col items-center gap-2">
                     <h3 className="text-lg font-semibold">Background Removed</h3>
-                     <div className="relative w-full max-w-xs border rounded-lg overflow-hidden shadow-md" style={{ background: "url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32' fill='none'%3e%3cpath d='M0 0H16V16H0V0Z' fill='%23f0f0f0'/%3e%3cpath d='M16 16H32V32H16V16Z' fill='%23f0f0f0'/%3e%3cpath d='M0 16H16V32H0V16Z' fill='white'/%3e%3cpath d='M16 0H32V16H16V0Z' fill='white'/%3e%3c/svg%3e\")" }}>
+                     <div className="relative w-full max-w-xs border rounded-lg overflow-hidden shadow-md" style={{ background: "url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32' fill='none'%3e%3cpath d='M0 0H16V16H0V0Z' fill='%23f0f0f0'/%3e%3cpath d='M16 16H32V32H16V16Z' fill='%23f0f0f0'/%3e%3cpath d='M0 16H16V32H0V16Z' fill='white'/%3e%3cpath d='M16 0H32V16H16V0Z' fill='white'/%3e%3c/svg%3e\") repeat" }}>
                       <Image src={result.imageUri} alt="Background removed preview" width={400} height={300} className="w-full h-auto object-contain" />
                     </div>
                   </div>

@@ -16,7 +16,7 @@ import {
   type RemoveBackgroundInput,
   type RemoveBackgroundOutput,
 } from '@/lib/types';
-import { z } from 'zod';
+import sharp from 'sharp';
 
 export async function removeBackground(
   input: RemoveBackgroundInput
@@ -53,10 +53,10 @@ const removeBackgroundFlow = ai.defineFlow(
     
     // The model might not return a PNG, so we ensure it is by converting.
     // This also helps if the original image was not a PNG.
-    if (!uri.startsWith('data:image/png')) {
-        return { imageUri: uri.replace(/data:image\/.*;base64,/, 'data:image/png;base64,') };
-    }
+    const imageBuffer = Buffer.from(uri.substring(uri.indexOf(',') + 1), 'base64');
+    const pngBuffer = await sharp(imageBuffer).png().toBuffer();
+    const finalImageUri = `data:image/png;base64,${pngBuffer.toString('base64')}`;
 
-    return { imageUri: uri };
+    return { imageUri: finalImageUri };
   }
 );

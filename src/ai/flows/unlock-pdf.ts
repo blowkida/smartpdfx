@@ -43,7 +43,12 @@ const unlockPdfFlow = ai.defineFlow(
         password: password,
       });
 
-      // Save the document without a password to remove encryption
+      // Crucially, remove the encryption dictionary from the document's trailer.
+      // If this is not done, pdf-lib will re-encrypt the document on save.
+      pdfDoc.context.trailerInfo.encrypt = undefined;
+      
+      // Save the document. Since the encryption dictionary is removed, 
+      // the new document will not be encrypted.
       const unlockedPdfBytes = await pdfDoc.save();
 
       const unlockedPdfBase64 = Buffer.from(unlockedPdfBytes).toString('base64');
@@ -51,7 +56,7 @@ const unlockPdfFlow = ai.defineFlow(
 
       return { unlockedPdfUri };
     } catch (e: any) {
-        // pdf-lib can throw various errors for incorrect passwords.
+        // pdf-lib can throw various errors for incorrect passwords or other issues.
         // We'll catch them and provide a user-friendly message.
         console.error("Unlocking failed:", e.message);
         throw new Error("Incorrect password or corrupted PDF. Please double-check the password and try again.");

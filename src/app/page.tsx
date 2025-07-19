@@ -1,7 +1,7 @@
 "use client";
 
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion, ArrowDownUp } from "lucide-react";
+import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion, ArrowDownUp, ScanFace } from "lucide-react";
 import Link from "next/link";
 
 const tools = [
@@ -46,6 +46,13 @@ const tools = [
     icon: ArrowDownUp,
     color: "text-indigo-500",
     href: "/compress-image",
+  },
+  {
+    title: "Masked Aadhar",
+    description: "Mask Aadhar card for safety.",
+    icon: ScanFace,
+    color: "text-teal-500",
+    href: "/masked-aadhar",
   },
   {
     title: "Protect PDF",

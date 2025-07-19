@@ -14,6 +14,7 @@ import {
   Settings,
   FileImage,
   ArrowDownUp,
+  ScanFace,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -25,6 +26,7 @@ export function AppSidebar() {
     { href: "/", label: "Home", icon: Home },
     { href: "/jpg-to-pdf", label: "JPG to PDF", icon: FileImage },
     { href: "/compress-image", label: "Images to 100kb", icon: ArrowDownUp },
+    { href: "/masked-aadhar", label: "Masked Aadhar", icon: ScanFace },
     // Add more tools here as they are built
   ];
 

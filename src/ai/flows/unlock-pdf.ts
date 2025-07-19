@@ -16,7 +16,7 @@ import {
   type UnlockPdfInput,
   type UnlockPdfOutput,
 } from '@/lib/types';
-import { PDFDocument } from 'pdf-lib';
+import { PDFDocument, PasswordError } from 'pdf-lib';
 
 export async function unlockPdf(input: UnlockPdfInput): Promise<UnlockPdfOutput> {
   return unlockPdfFlow(input);
@@ -50,10 +50,13 @@ const unlockPdfFlow = ai.defineFlow(
 
       return { unlockedPdfUri };
     } catch (e: any) {
-        if (e.message.includes('password')) {
+        if (e instanceof PasswordError) {
+             throw new Error("Incorrect password provided for the PDF.");
+        }
+        if (e.message && e.message.toLowerCase().includes('password')) {
             throw new Error("Incorrect password provided for the PDF.");
         }
-        throw new Error("Failed to unlock the PDF. It may be corrupted or not encrypted.");
+        throw new Error("Failed to unlock the PDF. The file may be corrupted or not encrypted as expected.");
     }
   }
 );

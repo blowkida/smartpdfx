@@ -32,6 +32,7 @@ export default function UnlockPdfPage() {
       if (selectedFile.type === 'application/pdf') {
         setFile({ file: selectedFile, name: selectedFile.name });
         setResult(null);
+        setPassword('');
       } else {
         toast({ title: "Invalid file type", description: "Please select a PDF file.", variant: "destructive" });
       }
@@ -49,6 +50,7 @@ export default function UnlockPdfPage() {
       if (droppedFile.type === 'application/pdf') {
         setFile({ file: droppedFile, name: droppedFile.name });
         setResult(null);
+        setPassword('');
       } else {
         toast({ title: "Invalid file type", description: "Please select a PDF file.", variant: "destructive" });
       }
@@ -86,11 +88,11 @@ export default function UnlockPdfPage() {
       } else {
         throw new Error("Unlocking returned no data.");
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("Unlocking failed:", error);
       toast({
         title: "Unlocking Failed",
-        description: "The password might be incorrect, or the PDF may be corrupted. Please try again.",
+        description: error.message || "An unknown error occurred. Please try again.",
         variant: "destructive"
       });
     } finally {

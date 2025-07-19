@@ -58,14 +58,11 @@ const convertImagesToPdfFlow = ai.defineFlow(
           continue;
         }
 
-        const { width, height } = image.scale(1);
-        const page = pdfDoc.addPage([width, height]);
+        const page = pdfDoc.addPage([image.width, image.height]);
         
         page.drawImage(image, {
           x: 0,
           y: 0,
-          width: width,
-          height: height,
         });
 
       } catch (e) {

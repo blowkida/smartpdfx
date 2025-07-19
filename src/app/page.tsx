@@ -2,7 +2,7 @@
 "use client";
 
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion, ArrowDownUp, ScanFace, ShieldOff } from "lucide-react";
+import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion, ArrowDownUp, ScanFace, ShieldOff, LockOpen } from "lucide-react";
 import Link from "next/link";
 
 const tools = [
@@ -47,6 +47,13 @@ const tools = [
     icon: ArrowDownUp,
     color: "text-indigo-500",
     href: "/compress-image",
+  },
+   {
+    title: "Unlock PDF",
+    description: "Remove password from a PDF.",
+    icon: LockOpen,
+    color: "text-cyan-500",
+    href: "/unlock-pdf",
   },
   {
     title: "Masked Aadhar",

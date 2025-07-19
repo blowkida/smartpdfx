@@ -69,3 +69,23 @@ export const MaskAadharInPdfOutputSchema = z.object({
   maskedPdfUri: z.string().describe('The masked Aadhar PDF as a data URI.'),
 });
 export type MaskAadharInPdfOutput = z.infer<typeof MaskAadharInPdfOutputSchema>;
+
+
+export const UnlockPdfInputSchema = z.object({
+  pdfUri: z
+    .string()
+    .describe(
+      "A password-protected PDF as a data URI. Expected format: 'data:application/pdf;base64,<encoded_data>'."
+    ),
+  password: z.string().describe('The password to unlock the PDF.'),
+});
+export type UnlockPdfInput = z.infer<typeof UnlockPdfInputSchema>;
+
+export const UnlockPdfOutputSchema = z.object({
+  unlockedPdfUri: z
+    .string()
+    .describe(
+      "The unlocked PDF file as a data URI. Format: 'data:application/pdf;base64,<encoded_data>'."
+    ),
+});
+export type UnlockPdfOutput = z.infer<typeof UnlockPdfOutputSchema>;

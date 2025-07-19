@@ -22,6 +22,7 @@ import {
   ScanFace,
   ChevronDown,
   ShieldOff,
+  LockOpen,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -37,6 +38,7 @@ export function AppSidebar() {
     { href: "/", label: "Home", icon: Home },
     { href: "/jpg-to-pdf", label: "JPG to PDF", icon: FileImage },
     { href: "/compress-image", label: "Images to 100kb", icon: ArrowDownUp },
+    { href: "/unlock-pdf", label: "Unlock PDF", icon: LockOpen },
   ];
 
   return (

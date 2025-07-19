@@ -2,15 +2,12 @@
 "use client";
 
 import { useState } from 'react';
-import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { UploadCloud, FileDown, Loader2, ArrowRight, RefreshCw, ShieldCheck, FileType } from "lucide-react";
-import { maskAadhar } from '@/ai/flows/mask-aadhar';
+import { UploadCloud, FileDown, Loader2, RefreshCw, ShieldCheck, FileType, CheckCircle } from "lucide-react";
 import { maskAadharInPdf } from '@/ai/flows/mask-aadhar-in-pdf';
 import { useToast } from '@/hooks/use-toast';
-import type { MaskAadharInput, MaskAadharOutput } from '@/lib/types';
 import type { MaskAadharInPdfInput, MaskAadharInPdfOutput } from '@/lib/types';
 
 
@@ -18,14 +15,12 @@ export const dynamic = 'force-dynamic';
 
 interface UploadedFile {
   file: File;
-  preview: string; // Data URI for images, or a placeholder for PDFs
-  isPdf: boolean;
 }
 
 export default function MaskAadharPage() {
   const [file, setFile] = useState<UploadedFile | null>(null);
   const [isMasking, setIsMasking] = useState(false);
-  const [result, setResult] = useState<MaskAadharOutput | MaskAadharInPdfOutput | null>(null);
+  const [result, setResult] = useState<MaskAadharInPdfOutput | null>(null);
   const { toast } = useToast();
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -36,25 +31,11 @@ export default function MaskAadharPage() {
   };
   
   const processFile = (selectedFile: File) => {
-    const isImage = selectedFile.type.startsWith('image/');
-    const isPdf = selectedFile.type === 'application/pdf';
-
-    if (isImage) {
-      setFile({
-        file: selectedFile,
-        preview: URL.createObjectURL(selectedFile),
-        isPdf: false
-      });
-      setResult(null);
-    } else if (isPdf) {
-       setFile({
-        file: selectedFile,
-        preview: '', // No preview for PDF
-        isPdf: true
-      });
-      setResult(null);
+    if (selectedFile.type === 'application/pdf') {
+       setFile({ file: selectedFile });
+       setResult(null);
     } else {
-      toast({ title: "Invalid file type", description: "Please select an image or PDF file.", variant: "destructive" });
+      toast({ title: "Invalid file type", description: "Please select a PDF file.", variant: "destructive" });
     }
   }
 
@@ -82,7 +63,7 @@ export default function MaskAadharPage() {
 
   const handleMask = async () => {
     if (!file) {
-        toast({ title: "No file selected", description: "Please select an image or PDF to mask.", variant: "destructive" });
+        toast({ title: "No file selected", description: "Please select a PDF to mask.", variant: "destructive" });
         return;
     }
     setIsMasking(true);
@@ -90,25 +71,19 @@ export default function MaskAadharPage() {
     try {
       const fileUri = await fileToDataUri(file.file);
       
-      let maskResult;
-      if (file.isPdf) {
-          const input: MaskAadharInPdfInput = { pdfUri: fileUri };
-          maskResult = await maskAadharInPdf(input);
-      } else {
-          const input: MaskAadharInput = { imageUri: fileUri };
-          maskResult = await maskAadhar(input);
-      }
+      const input: MaskAadharInPdfInput = { pdfUri: fileUri };
+      const maskResult = await maskAadharInPdf(input);
       
-      if (maskResult && ('maskedImageUri' in maskResult || 'maskedPdfUri' in maskResult)) {
+      if (maskResult && maskResult.maskedPdfUri) {
         setResult(maskResult);
       } else {
-        throw new Error("Masking returned no data.");
+        throw new Error("Masking returned no data or an invalid URI.");
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("Masking failed:", error);
       toast({
         title: "Masking Failed",
-        description: "Could not detect an Aadhar number. Please try a clearer image or a different file.",
+        description: error.message || "Could not detect an Aadhar number. Please try a different file.",
         variant: "destructive"
       });
     } finally {
@@ -117,26 +92,12 @@ export default function MaskAadharPage() {
   };
   
   const handleDownload = () => {
-    if (result && file) {
+    if (result && result.maskedPdfUri && file) {
       const originalFilename = file.file.name.substring(0, file.file.name.lastIndexOf('.'));
-      
-      let downloadUrl;
-      let extension;
-
-      if ('maskedPdfUri' in result) {
-          downloadUrl = result.maskedPdfUri;
-          extension = 'pdf';
-      } else if ('maskedImageUri' in result) {
-          downloadUrl = result.maskedImageUri;
-          extension = file.file.name.substring(file.file.name.lastIndexOf('.') + 1);
-      } else {
-          return;
-      }
-
-      const newFilename = `${originalFilename}-masked.${extension}`;
+      const newFilename = `${originalFilename}-masked.pdf`;
       
       const a = document.createElement('a');
-      a.href = downloadUrl;
+      a.href = result.maskedPdfUri;
       a.download = newFilename;
       document.body.appendChild(a);
       a.click();
@@ -149,53 +110,17 @@ export default function MaskAadharPage() {
     setResult(null);
     setIsMasking(false);
   };
-  
-  const renderFilePreview = (file: UploadedFile, className: string) => {
-      if (file.isPdf) {
-          return (
-              <div className={`flex flex-col items-center justify-center bg-muted/50 border rounded-lg ${className}`}>
-                  <FileType className="w-16 h-16 text-primary" />
-                  <p className="mt-2 text-sm font-semibold text-muted-foreground">{file.file.name}</p>
-              </div>
-          )
-      }
-      return (
-         <div className={`relative border rounded-lg overflow-hidden shadow-md ${className}`}>
-           <Image src={file.preview} alt="Original Aadhar preview" layout="fill" objectFit="contain" />
-        </div>
-      )
-  }
-  
-  const renderResultPreview = (result: MaskAadharOutput | MaskAadharInPdfOutput, className: string) => {
-      if ('maskedPdfUri' in result) {
-           return (
-              <div className={`flex flex-col items-center justify-center bg-muted/50 border rounded-lg ${className}`}>
-                  <FileType className="w-16 h-16 text-green-600" />
-                  <p className="mt-2 text-sm font-semibold text-muted-foreground">Masked PDF</p>
-              </div>
-          )
-      }
-      
-      if ('maskedImageUri' in result) {
-           return (
-             <div className={`relative border rounded-lg overflow-hidden shadow-md ${className}`}>
-                <Image src={result.maskedImageUri} alt="Masked preview" layout="fill" objectFit="contain" />
-            </div>
-           )
-      }
-      return null;
-  }
 
   return (
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
-        <h1 className="text-4xl font-bold font-headline">Masked Aadhar</h1>
+        <h1 className="text-4xl font-bold font-headline">Mask Aadhar in PDF</h1>
         <p className="text-lg text-muted-foreground mt-2">
-          Protect your privacy by masking the number on your Aadhar card image or PDF.
+          Protect your privacy by masking the number in your Aadhar PDF.
         </p>
       </header>
       
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-2xl mx-auto">
         <Card>
           <CardContent className="p-6">
             {!file && (
@@ -206,13 +131,13 @@ export default function MaskAadharPage() {
                 onClick={() => document.getElementById('file-upload')?.click()}
               >
                 <UploadCloud className="mx-auto h-12 w-12 text-primary" />
-                <p className="mt-4 font-semibold text-primary">Drag & drop your Aadhar image or PDF here</p>
-                <p className="text-sm text-muted-foreground mt-1">Supports JPG, PNG, WEBP, PDF</p>
+                <p className="mt-4 font-semibold text-primary">Drag & drop your Aadhar PDF here</p>
+                <p className="text-sm text-muted-foreground mt-1">Supports PDF files only</p>
                 <Input 
                   id="file-upload"
                   type="file" 
                   className="hidden" 
-                  accept="image/*,application/pdf"
+                  accept="application/pdf"
                   onChange={handleFileChange}
                 />
               </div>
@@ -220,9 +145,9 @@ export default function MaskAadharPage() {
 
             {file && !result && (
               <div className="flex flex-col items-center gap-6">
-                {renderFilePreview(file, "w-full max-w-md h-64")}
-                 <div className="text-center">
-                    <p className="font-semibold">{file.file.name}</p>
+                 <div className="flex flex-col items-center justify-center bg-muted/50 border rounded-lg p-8 w-full">
+                    <FileType className="w-16 h-16 text-primary" />
+                    <p className="mt-2 text-sm font-semibold text-muted-foreground">{file.file.name}</p>
                 </div>
                 <Button 
                   size="lg" 
@@ -240,34 +165,21 @@ export default function MaskAadharPage() {
             )}
 
             {result && file && (
-              <div className="flex flex-col md:flex-row items-center justify-center gap-8">
-                <div className="flex flex-col items-center gap-2">
-                  <h3 className="text-lg font-semibold">Original</h3>
-                  {renderFilePreview(file, "w-full max-w-xs h-64")}
-                </div>
-
-                <div className="flex flex-col items-center gap-4 my-8 md:my-0">
-                    <ArrowRight className="h-8 w-8 text-primary" />
-                </div>
-
-                <div className="flex flex-col items-center gap-2">
-                  <h3 className="text-lg font-semibold">Masked</h3>
-                   {renderResultPreview(result, "w-full max-w-xs h-64")}
-                </div>
+               <div className="text-center flex flex-col items-center gap-4">
+                 <CheckCircle className="mx-auto h-16 w-16 text-green-500" />
+                 <h2 className="text-2xl font-semibold mt-4">Masking Successful!</h2>
+                 <p className="text-muted-foreground">The Aadhar number has been masked in {file.file.name}.</p>
+                 <div className="mt-6 flex gap-4 justify-center">
+                    <Button size="lg" onClick={handleDownload}>
+                      <FileDown className="mr-2" />
+                      Download Masked PDF
+                    </Button>
+                    <Button size="lg" variant="outline" onClick={handleReset}>
+                      <RefreshCw className="mr-2" />
+                      Mask Another
+                    </Button>
+                 </div>
               </div>
-            )}
-
-            {result && (
-              <div className="mt-8 text-center space-x-4">
-                  <Button size="lg" onClick={handleDownload}>
-                    <FileDown className="mr-2" />
-                    Download Masked File
-                  </Button>
-                  <Button size="lg" variant="outline" onClick={handleReset}>
-                    <RefreshCw className="mr-2" />
-                    Mask Another
-                  </Button>
-               </div>
             )}
           </CardContent>
         </Card>

@@ -55,3 +55,17 @@ export const MaskAadharOutputSchema = z.object({
   maskedImageUri: z.string().describe('The masked Aadhar image as a data URI.'),
 });
 export type MaskAadharOutput = z.infer<typeof MaskAadharOutputSchema>;
+
+export const MaskAadharInPdfInputSchema = z.object({
+  pdfUri: z
+    .string()
+    .describe(
+      "A PDF of an Aadhar card as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:application/pdf;base64,<encoded_data>'."
+    ),
+});
+export type MaskAadharInPdfInput = z.infer<typeof MaskAadharInPdfInputSchema>;
+
+export const MaskAadharInPdfOutputSchema = z.object({
+  maskedPdfUri: z.string().describe('The masked Aadhar PDF as a data URI.'),
+});
+export type MaskAadharInPdfOutput = z.infer<typeof MaskAadharInPdfOutputSchema>;

@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -38,18 +39,15 @@ export function AppSidebar() {
       <SidebarMenu className="flex-1 p-4 space-y-1">
         {menuItems.map((item) => (
           <SidebarMenuItem key={item.href}>
-            <Link href={item.href} passHref legacyBehavior>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname === item.href}
-                className="w-full justify-start"
-              >
-                <a>
-                  <item.icon className="w-5 h-5" />
-                  <span>{item.label}</span>
-                </a>
-              </SidebarMenuButton>
-            </Link>
+            <SidebarMenuButton
+              as={Link}
+              href={item.href}
+              isActive={pathname === item.href}
+              className="w-full justify-start"
+            >
+              <item.icon className="w-5 h-5" />
+              <span>{item.label}</span>
+            </SidebarMenuButton>
           </SidebarMenuItem>
         ))}
       </SidebarMenu>

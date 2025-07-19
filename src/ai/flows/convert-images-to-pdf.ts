@@ -55,19 +55,21 @@ const convertImagesToPdfFlow = ai.defineFlow(
               30
             )}... Skipping.`
           );
-          continue; // Skip unsupported image types
+          continue;
         }
 
-        const page = pdfDoc.addPage([image.width, image.height]);
+        const { width, height } = image.scale(1);
+        const page = pdfDoc.addPage([width, height]);
+        
         page.drawImage(image, {
           x: 0,
           y: 0,
-          width: image.width,
-          height: image.height,
+          width: width,
+          height: height,
         });
+
       } catch (e) {
         console.error(`Failed to process an image: ${e}`);
-        // Continue to the next image even if one fails
         continue;
       }
     }

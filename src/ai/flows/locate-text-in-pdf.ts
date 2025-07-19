@@ -43,6 +43,7 @@ const locateTextPrompt = ai.definePrompt({
   name: 'locateTextPrompt',
   input: { schema: LocateTextInPdfInputSchema },
   output: { schema: LocateTextInPdfOutputSchema },
+  model: 'googleai/gemini-2.0-flash',
   prompt: `You are an OCR expert. Your task is to find all occurrences of the text that looks like an Aadhar number in the provided PDF document.
   
 The Aadhar number is a sequence of 12 digits, often formatted as XXXX XXXX XXXX. The text to find is: "{{textToFind}}"
@@ -52,9 +53,6 @@ For each occurrence, provide the bounding box coordinates (x, y, width, height) 
 If you do not find any occurrences, return an empty array.
 
 Document: {{media url=pdfUri}}`,
-  config: {
-    model: 'googleai/gemini-2.0-flash',
-  }
 });
 
 

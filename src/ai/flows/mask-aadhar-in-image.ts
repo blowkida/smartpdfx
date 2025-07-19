@@ -40,12 +40,10 @@ const locateAadharPrompt = ai.definePrompt({
   name: 'locateAadharPrompt',
   input: {schema: z.object({imageUri: z.string()})},
   output: {schema: AadharLocationsSchema},
+  model: 'googleai/gemini-2.0-flash',
   prompt: `You are an expert at finding Aadhar numbers in images. Find the bounding box of the 12-digit Aadhar number in the image. The number is usually in the format XXXX XXXX XXXX. Provide the exact pixel coordinates (x, y, width, height) for the bounding box. If you do not find a number, return an empty array.
   
 Image: {{media url=imageUri}}`,
-  config: {
-    model: 'googleai/gemini-2.0-flash',
-  },
 });
 
 const maskAadharInImageFlow = ai.defineFlow(

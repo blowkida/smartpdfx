@@ -2,10 +2,12 @@
 
 import {ai} from '@/ai/genkit';
 import {PDFDocument} from 'pdf-lib';
-import {
+import type {
   ConvertImagesToPdfInput,
-  ConvertImagesToPdfInputSchema,
   ConvertImagesToPdfOutput,
+} from '@/lib/types';
+import {
+  ConvertImagesToPdfInputSchema,
   ConvertImagesToPdfOutputSchema,
 } from '@/lib/types';
 

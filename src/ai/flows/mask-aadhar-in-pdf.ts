@@ -17,9 +17,7 @@ import {
   type MaskAadharInPdfOutput,
 } from '@/lib/types';
 import { PDFDocument, rgb } from 'pdf-lib';
-import { locateAadharInImage } from './mask-aadhar';
-import sharp from 'sharp';
-
+import { locateTextInPdf } from './locate-text-in-pdf';
 
 export async function maskAadharInPdf(
   input: MaskAadharInPdfInput
@@ -41,46 +39,38 @@ const maskAadharInPdfFlow = ai.defineFlow(
 
     const pdfDoc = await PDFDocument.load(pdfBuffer, { ignoreEncryption: true });
     const pageCount = pdfDoc.getPageCount();
+    const aadharRegex = /\b\d{4}\s?\d{4}\s?\d{4}\b/g;
 
     for (let i = 0; i < pageCount; i++) {
         const page = pdfDoc.getPage(i);
         
-        // Create a temporary PDF with just the current page to send to the LLM
+        // Create a temporary PDF with just the current page
         const tempPdf = await PDFDocument.create();
         const [copiedPage] = await tempPdf.copyPages(pdfDoc, [i]);
         tempPdf.addPage(copiedPage);
         const tempPdfBytes = await tempPdf.save();
+        const tempPdfUri = `data:application/pdf;base64,${Buffer.from(tempPdfBytes).toString('base64')}`;
 
-        // Convert the single-page PDF to a PNG image buffer using sharp.
-        // This requires system dependencies (like librsvg) which may not be in all environments.
-        // If this fails, the fallback will be used.
         try {
-            const imageBuffer = await sharp(tempPdfBytes, { density: 200 }).png().toBuffer();
-            const imageUri = `data:image/png;base64,${imageBuffer.toString('base64')}`;
-            
-            const location = await locateAadharInImage({ imageUri });
+            const locations = await locateTextInPdf({ pdfUri: tempPdfUri, textToFind: "Aadhar number" });
 
-            if (location.found && location.box) {
-                const { x, y, width, height } = location.box;
-                page.drawRectangle({
-                    x,
-                    y,
-                    width,
-                    height,
-                    color: rgb(0, 0, 0),
-                });
+            if (locations.length > 0) {
+                 for (const loc of locations) {
+                    // We check if the found text matches the Aadhar format
+                    if (aadharRegex.test(loc.text)) {
+                         page.drawRectangle({
+                            x: loc.box.x,
+                            // pdf-lib has y-origin at bottom-left, model returns top-left.
+                            y: page.getHeight() - loc.box.y - loc.box.height,
+                            width: loc.box.width,
+                            height: loc.box.height,
+                            color: rgb(0, 0, 0),
+                        });
+                    }
+                }
             }
         } catch (e) {
-            console.warn(`Could not render page ${i+1} to image for analysis, applying fallback mask. Error: ${e}`);
-            // Fallback: As a fallback, draw a black box over a common area.
-            const { width: pageWidth, height: pageHeight } = page.getSize();
-            page.drawRectangle({
-                x: pageWidth * 0.5,
-                y: pageHeight * 0.7,
-                width: pageWidth * 0.4,
-                height: pageHeight * 0.1,
-                color: rgb(0, 0, 0),
-            });
+            console.error(`Could not analyze page ${i+1} for Aadhar numbers. Error: ${e}`);
         }
     }
 

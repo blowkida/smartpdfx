@@ -41,7 +41,7 @@ const locateAadharPrompt = ai.definePrompt({
   model: 'googleai/gemini-2.0-flash',
   input: {schema: z.object({imageUri: z.string()})},
   output: {schema: AadharLocationsSchema},
-  prompt: `You are an expert at finding Aadhar numbers in images. Find the bounding box of the 12-digit Aadhar number in the image. The number is usually in the format XXXX XXXX XXXX. Provide the exact pixel coordinates (x, y, width, height) for the bounding box. If you do not find a number, return an empty array.
+  prompt: `You are an expert at finding Aadhar numbers in images. Find the bounding box of the full 12-digit Aadhar number in the image. The number is usually in the format XXXX XXXX XXXX. Provide the exact pixel coordinates (x, y, width, height) for the bounding box of the entire 12-digit number. If you do not find a number, return an empty array.
   
 Image: {{media url=imageUri}}`,
 });
@@ -71,10 +71,10 @@ const maskAadharInImageFlow = ai.defineFlow(
 
     const composites = output.map(loc => {
       // Calculate width for the first 8 digits (2/3 of the total width)
-      const maskedWidth = Math.round((loc.box.width / 12) * 8);
+      const maskedWidth = Math.round((loc.box.width / 12) * 8.5); // 8.5 to cover space
 
       // Add a small buffer to the mask to ensure full coverage vertically
-      const bufferY = 2;
+      const bufferY = Math.round(loc.box.height * 0.1);
       const top = Math.max(0, Math.round(loc.box.y) - bufferY);
       const left = Math.round(loc.box.x);
       const height = Math.round(loc.box.height) + bufferY * 2;

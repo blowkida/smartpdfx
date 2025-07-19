@@ -52,13 +52,14 @@ const maskAadharInPdfFlow = ai.defineFlow(
         const tempPdfUri = `data:application/pdf;base64,${Buffer.from(tempPdfBytes).toString('base64')}`;
 
         try {
-            const locations = await locateTextInPdf({ pdfUri: tempPdfUri, textToFind: "Aadhar number" });
+            const locations = await locateTextInPdf({ pdfUri: tempPdfUri, textToFind: "12-digit Aadhar number" });
 
             if (locations.length > 0) {
                  for (const loc of locations) {
                     const cleanedText = loc.text.replace(/[\s-]/g, '');
                     if (aadharRegex.test(loc.text) && cleanedText.length === 12) {
-                        const maskedWidth = (loc.box.width / 12) * 8;
+                        // Calculate the width to mask (first 8 digits, plus a little for spacing)
+                        const maskedWidth = (loc.box.width / 12) * 8.5;
                         
                         page.drawRectangle({
                             x: loc.box.x,

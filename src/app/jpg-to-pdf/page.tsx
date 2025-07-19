@@ -66,18 +66,28 @@ export default function JpgToPdfPage() {
   }
 
   const handleConvert = async () => {
-    if (files.length === 0) return;
+    if (files.length === 0) {
+        toast({ title: "No files selected", description: "Please select at least one image to convert.", variant: "destructive" });
+        return;
+    }
     setIsConverting(true);
+    setPdfUrl(null);
     try {
       const imageUris = await Promise.all(files.map(f => fileToDataUri(f.file)));
       const input: ConvertImagesToPdfInput = { imageUris };
+      
       const result = await convertImagesToPdf(input);
-      setPdfUrl(result.pdfUri);
+      
+      if (result && result.pdfUri) {
+        setPdfUrl(result.pdfUri);
+      } else {
+        throw new Error("Conversion returned no data.");
+      }
     } catch (error) {
       console.error("Conversion failed:", error);
       toast({
         title: "Conversion Failed",
-        description: "Something went wrong while converting your images. Please try again.",
+        description: "Something went wrong while converting your images. Please check the console and try again.",
         variant: "destructive"
       });
     } finally {
@@ -91,7 +101,7 @@ export default function JpgToPdfPage() {
       a.href = pdfUrl;
       a.download = 'converted.pdf';
       document.body.appendChild(a);
-a.click();
+      a.click();
       document.body.removeChild(a);
     }
   }
@@ -107,7 +117,7 @@ a.click();
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">JPG to PDF</h1>
         <p className="text-lg text-muted-foreground mt-2">
-          Convert your JPG images to a single PDF file.
+          Convert your JPG, PNG, and JPEG images to a single PDF file.
         </p>
       </header>
       

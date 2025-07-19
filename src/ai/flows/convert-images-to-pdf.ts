@@ -2,7 +2,7 @@
 'use server';
 
 import {ai} from '@/ai/genkit';
-import {PDFDocument} from 'pdf-lib';
+import {PDFDocument, PageSizes} from 'pdf-lib';
 import type {
   ConvertImagesToPdfInput,
   ConvertImagesToPdfOutput,
@@ -11,6 +11,7 @@ import {
   ConvertImagesToPdfInputSchema,
   ConvertImagesToPdfOutputSchema,
 } from '@/lib/types';
+import sharp from 'sharp';
 
 /**
  * @fileOverview A flow for converting images to a PDF document.
@@ -35,13 +36,18 @@ const convertImagesToPdfFlow = ai.defineFlow(
 
     for (const imageUri of input.imageUris) {
       try {
-        const imageBytes = Buffer.from(
+        let imageBytes = Buffer.from(
           imageUri.substring(imageUri.indexOf(',') + 1),
           'base64'
         );
 
         let image;
-        if (imageUri.startsWith('data:image/png')) {
+        
+        if (imageUri.startsWith('data:image/webp')) {
+          // Convert WEBP to PNG using sharp
+          const pngBuffer = await sharp(imageBytes).png().toBuffer();
+          image = await pdfDoc.embedPng(pngBuffer);
+        } else if (imageUri.startsWith('data:image/png')) {
           image = await pdfDoc.embedPng(imageBytes);
         } else if (
           imageUri.startsWith('data:image/jpeg') ||
@@ -57,12 +63,17 @@ const convertImagesToPdfFlow = ai.defineFlow(
           );
           continue;
         }
-
-        const page = pdfDoc.addPage([image.width, image.height]);
         
+        const page = pdfDoc.addPage(PageSizes.A4);
+        const { width: pageWidth, height: pageHeight } = page.getSize();
+        
+        const imageDims = image.scaleToFit(pageWidth, pageHeight);
+
         page.drawImage(image, {
-          x: 0,
-          y: 0,
+          x: (pageWidth - imageDims.width) / 2,
+          y: (pageHeight - imageDims.height) / 2,
+          width: imageDims.width,
+          height: imageDims.height,
         });
 
       } catch (e) {

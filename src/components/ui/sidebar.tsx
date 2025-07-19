@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -190,6 +191,11 @@ const Sidebar = React.forwardRef<
           {children}
         </div>
       )
+    }
+    
+    // We can't know if it's mobile on the server, so we check for `undefined`.
+    if (isMobile === undefined) {
+      return null
     }
 
     if (isMobile) {
@@ -761,3 +767,5 @@ export {
   SidebarTrigger,
   useSidebar,
 }
+
+    

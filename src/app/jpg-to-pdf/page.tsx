@@ -5,7 +5,9 @@ import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { UploadCloud, X, FileImage, FileDown } from "lucide-react";
+import { UploadCloud, X, FileImage, FileDown, Loader2 } from "lucide-react";
+import { convertImagesToPdf } from '@/ai/flows/convert-images-to-pdf';
+import { useToast } from '@/hooks/use-toast';
 
 interface UploadedFile {
   file: File;
@@ -16,6 +18,7 @@ export default function JpgToPdfPage() {
   const [files, setFiles] = useState<UploadedFile[]>([]);
   const [isConverting, setIsConverting] = useState(false);
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
+  const { toast } = useToast();
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files) {
@@ -50,9 +53,32 @@ export default function JpgToPdfPage() {
     }
   };
 
+  const fileToDataUri = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
   const handleConvert = async () => {
-    // This is where conversion logic will go
-    console.log("Converting files:", files);
+    if (files.length === 0) return;
+    setIsConverting(true);
+    try {
+      const imageUris = await Promise.all(files.map(f => fileToDataUri(f.file)));
+      const result = await convertImagesToPdf({ imageUris });
+      setPdfUrl(result.pdfUri);
+    } catch (error) {
+      console.error("Conversion failed:", error);
+      toast({
+        title: "Conversion Failed",
+        description: "Something went wrong while converting your images. Please try again.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsConverting(false);
+    }
   };
   
   const handleDownload = () => {
@@ -94,13 +120,13 @@ export default function JpgToPdfPage() {
                 >
                   <UploadCloud className="mx-auto h-12 w-12 text-primary" />
                   <p className="mt-4 font-semibold text-primary">Drag & drop files here, or click to select files</p>
-                  <p className="text-sm text-muted-foreground mt-1">Select one or more JPG files</p>
+                  <p className="text-sm text-muted-foreground mt-1">Select one or more JPG, PNG files</p>
                   <Input 
                     id="file-upload"
                     type="file" 
                     className="hidden" 
                     multiple 
-                    accept="image/jpeg,image/png,image/gif"
+                    accept="image/jpeg,image/png"
                     onChange={handleFileChange}
                   />
                 </div>
@@ -129,7 +155,12 @@ export default function JpgToPdfPage() {
                     onClick={handleConvert}
                     disabled={files.length === 0 || isConverting}
                   >
-                    {isConverting ? "Converting..." : "Convert to PDF"}
+                    {isConverting ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Converting...
+                      </>
+                     ) : "Convert to PDF"}
                   </Button>
                 </div>
               </>

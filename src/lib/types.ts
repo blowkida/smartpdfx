@@ -25,3 +25,19 @@ export const ConvertImagesToPdfOutputSchema = z.object({
 export type ConvertImagesToPdfOutput = z.infer<
   typeof ConvertImagesToPdfOutputSchema
 >;
+
+export const CompressImageInputSchema = z.object({
+  imageUri: z
+    .string()
+    .describe(
+      "An image as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+    ),
+});
+export type CompressImageInput = z.infer<typeof CompressImageInputSchema>;
+
+export const CompressImageOutputSchema = z.object({
+  compressedImageUri: z.string().describe('The compressed image as a data URI.'),
+  originalSize: z.number().describe('The original image size in bytes.'),
+  compressedSize: z.number().describe('The compressed image size in bytes.'),
+});
+export type CompressImageOutput = z.infer<typeof CompressImageOutputSchema>;

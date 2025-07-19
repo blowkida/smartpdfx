@@ -51,12 +51,10 @@ const unlockPdfFlow = ai.defineFlow(
 
       return { unlockedPdfUri };
     } catch (e: any) {
-        // pdf-lib does not export PasswordError, so we check the message
-        if (e && e.message && e.message.toLowerCase().includes('password')) {
-            throw new Error("Incorrect password provided for the PDF.");
-        }
-        console.error("Unlocking failed with an unexpected error:", e);
-        throw new Error("Failed to unlock the PDF. The file may be corrupted or not encrypted as expected.");
+        // pdf-lib can throw various errors for incorrect passwords.
+        // We'll catch them and provide a user-friendly message.
+        console.error("Unlocking failed:", e.message);
+        throw new Error("Incorrect password or corrupted PDF. Please double-check the password and try again.");
     }
   }
 );

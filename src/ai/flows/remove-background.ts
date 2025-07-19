@@ -52,9 +52,9 @@ const removeBackgroundFlow = ai.defineFlow(
     }
     
     // The model might not return a PNG, so we ensure it is by converting.
-    // This also helps if the original image was not a PNG.
+    // We also explicitly add an alpha channel to guarantee transparency.
     const imageBuffer = Buffer.from(uri.substring(uri.indexOf(',') + 1), 'base64');
-    const pngBuffer = await sharp(imageBuffer).png().toBuffer();
+    const pngBuffer = await sharp(imageBuffer).ensureAlpha().png().toBuffer();
     const finalImageUri = `data:image/png;base64,${pngBuffer.toString('base64')}`;
 
     return { imageUri: finalImageUri };

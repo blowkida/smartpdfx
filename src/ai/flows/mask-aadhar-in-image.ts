@@ -38,9 +38,9 @@ export async function maskAadharInImage(
 
 const locateAadharPrompt = ai.definePrompt({
   name: 'locateAadharPrompt',
+  model: 'googleai/gemini-2.0-flash',
   input: {schema: z.object({imageUri: z.string()})},
   output: {schema: AadharLocationsSchema},
-  model: 'googleai/gemini-2.0-flash',
   prompt: `You are an expert at finding Aadhar numbers in images. Find the bounding box of the 12-digit Aadhar number in the image. The number is usually in the format XXXX XXXX XXXX. Provide the exact pixel coordinates (x, y, width, height) for the bounding box. If you do not find a number, return an empty array.
   
 Image: {{media url=imageUri}}`,
@@ -70,17 +70,19 @@ const maskAadharInImageFlow = ai.defineFlow(
     const metadata = await image.metadata();
 
     const composites = output.map(loc => {
-      // Add a small buffer to the mask to ensure full coverage
-      const buffer = 5;
-      const top = Math.max(0, Math.round(loc.box.y) - buffer);
-      const left = Math.max(0, Math.round(loc.box.x) - buffer);
-      const width = Math.round(loc.box.width) + buffer * 2;
-      const height = Math.round(loc.box.height) + buffer * 2;
+      // Calculate width for the first 8 digits (2/3 of the total width)
+      const maskedWidth = Math.round((loc.box.width / 12) * 8);
+
+      // Add a small buffer to the mask to ensure full coverage vertically
+      const bufferY = 2;
+      const top = Math.max(0, Math.round(loc.box.y) - bufferY);
+      const left = Math.round(loc.box.x);
+      const height = Math.round(loc.box.height) + bufferY * 2;
 
       return {
         input: {
           create: {
-            width: width,
+            width: maskedWidth,
             height: height,
             channels: 4,
             background: {r: 0, g: 0, b: 0, alpha: 1},

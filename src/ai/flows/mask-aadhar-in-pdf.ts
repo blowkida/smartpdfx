@@ -39,7 +39,7 @@ const maskAadharInPdfFlow = ai.defineFlow(
 
     const pdfDoc = await PDFDocument.load(pdfBuffer, { ignoreEncryption: true });
     const pageCount = pdfDoc.getPageCount();
-    const aadharRegex = /\b\d{4}\s?\d{4}\s?\d{4}\b/g;
+    const aadharRegex = /\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/;
 
     for (let i = 0; i < pageCount; i++) {
         const page = pdfDoc.getPage(i);
@@ -52,19 +52,20 @@ const maskAadharInPdfFlow = ai.defineFlow(
         const tempPdfUri = `data:application/pdf;base64,${Buffer.from(tempPdfBytes).toString('base64')}`;
 
         try {
-            // Use the new flow to find the Aadhar number via OCR
             const locations = await locateTextInPdf({ pdfUri: tempPdfUri, textToFind: "Aadhar number" });
 
             if (locations.length > 0) {
                  for (const loc of locations) {
-                    // We check if the found text actually matches the Aadhar format to be safe
-                    if (aadharRegex.test(loc.text)) {
-                         page.drawRectangle({
+                    const cleanedText = loc.text.replace(/[\s-]/g, '');
+                    if (aadharRegex.test(loc.text) && cleanedText.length === 12) {
+                        const maskedWidth = (loc.box.width / 12) * 8;
+                        
+                        page.drawRectangle({
                             x: loc.box.x,
                             // The model returns coordinates with origin at top-left,
                             // but pdf-lib uses bottom-left, so we need to convert the y-coordinate.
                             y: page.getHeight() - loc.box.y - loc.box.height,
-                            width: loc.box.width,
+                            width: maskedWidth,
                             height: loc.box.height,
                             color: rgb(0, 0, 0), // Black rectangle
                         });
@@ -72,7 +73,6 @@ const maskAadharInPdfFlow = ai.defineFlow(
                 }
             }
         } catch (e) {
-            // If a page fails analysis, we log it and continue to the next page.
             console.error(`Could not analyze page ${i+1} for Aadhar numbers. Error: ${e}`);
         }
     }

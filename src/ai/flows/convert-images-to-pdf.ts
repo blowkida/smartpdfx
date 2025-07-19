@@ -16,7 +16,7 @@ import {
  */
 
 export async function convertImagesToPdf(
-  input: ConvertImagesToPdfInput
+  input: ConvertImagesToTiffInput
 ): Promise<ConvertImagesToPdfOutput> {
   return convertImagesToPdfFlow(input);
 }
@@ -35,21 +35,20 @@ const convertImagesToPdfFlow = ai.defineFlow(
         imageUri.substring(imageUri.indexOf(',') + 1),
         'base64'
       );
+
       let image;
-      if (
+      if (imageUri.startsWith('data:image/png')) {
+        image = await pdfDoc.embedPng(imageBytes);
+      } else if (
         imageUri.startsWith('data:image/jpeg') ||
         imageUri.startsWith('data:image/jpg')
       ) {
         image = await pdfDoc.embedJpg(imageBytes);
-      } else if (imageUri.startsWith('data:image/png')) {
-        image = await pdfDoc.embedPng(imageBytes);
       } else {
-        // Simple fallback for other types, pdf-lib might not support all.
-        // Consider adding more explicit checks or error handling.
         console.warn(
-          `Unsupported image type for: ${imageUri.substring(0, 30)}...`
+          `Unsupported image type for: ${imageUri.substring(0, 30)}... Skipping.`
         );
-        continue;
+        continue; // Skip unsupported image types
       }
 
       const page = pdfDoc.addPage([image.width, image.height]);

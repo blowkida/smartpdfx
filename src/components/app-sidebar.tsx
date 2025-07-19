@@ -24,7 +24,7 @@ export function AppSidebar() {
   const menuItems = [
     { href: "/", label: "Home", icon: Home },
     { href: "/jpg-to-pdf", label: "JPG to PDF", icon: FileImage },
-    { href: "/compress-image", label: "Compress Image", icon: ArrowDownUp },
+    { href: "/compress-image", label: "Images to 100kb", icon: ArrowDownUp },
     // Add more tools here as they are built
   ];
 

@@ -108,11 +108,23 @@ export default function CompressImagePage() {
     }
   };
   
+  const getFileExtensionFromMimeType = (dataUri: string) => {
+    const mimeType = dataUri.substring(dataUri.indexOf(':') + 1, dataUri.indexOf(';'));
+    if (mimeType === 'image/jpeg') return 'jpg';
+    if (mimeType === 'image/png') return 'png';
+    if (mimeType === 'image/webp') return 'webp';
+    return 'jpg'; // fallback
+  }
+
   const handleDownload = () => {
-    if (result) {
+    if (result && file) {
+      const originalFilename = file.file.name.substring(0, file.file.name.lastIndexOf('.'));
+      const newExtension = getFileExtensionFromMimeType(result.compressedImageUri);
+      const newFilename = `${originalFilename}.${newExtension}`;
+      
       const a = document.createElement('a');
       a.href = result.compressedImageUri;
-      a.download = `compressed_${file?.file.name.replace(/\.[^/.]+$/, "")}.jpg`;
+      a.download = newFilename;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

@@ -96,10 +96,14 @@ export default function JpgToPdfPage() {
   };
   
   const handleDownload = () => {
-    if (pdfUrl) {
+    if (pdfUrl && files.length > 0) {
+      const firstFilename = files[0].file.name;
+      const baseFilename = firstFilename.substring(0, firstFilename.lastIndexOf('.'));
+      const newFilename = `${baseFilename}.pdf`;
+
       const a = document.createElement('a');
       a.href = pdfUrl;
-      a.download = 'converted.pdf';
+      a.download = newFilename;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

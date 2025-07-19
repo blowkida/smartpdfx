@@ -57,7 +57,7 @@ const maskAadharInPdfFlow = ai.defineFlow(
       'base64'
     );
 
-    const pdfDoc = await PDFDocument.load(pdfBuffer);
+    const pdfDoc = await PDFDocument.load(pdfBuffer, { ignoreEncryption: true });
     const newPdfDoc = await PDFDocument.create();
 
     const pageCount = pdfDoc.getPageCount();

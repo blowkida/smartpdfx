@@ -2,8 +2,12 @@
 
 import {ai} from '@/ai/genkit';
 import {PDFDocument} from 'pdf-lib';
-import { ConvertImagesToPdfInput, ConvertImagesToPdfInputSchema, ConvertImagesToPdfOutput, ConvertImagesToPdfOutputSchema } from '@/lib/types';
-
+import {
+  ConvertImagesToPdfInput,
+  ConvertImagesToPdfInputSchema,
+  ConvertImagesToPdfOutput,
+  ConvertImagesToPdfOutputSchema,
+} from '@/lib/types';
 
 /**
  * @fileOverview A flow for converting images to a PDF document.
@@ -12,7 +16,7 @@ import { ConvertImagesToPdfInput, ConvertImagesToPdfInputSchema, ConvertImagesTo
  */
 
 export async function convertImagesToPdf(
-  input: ConvertImagesToPdfsInput
+  input: ConvertImagesToPdfInput
 ): Promise<ConvertImagesToPdfOutput> {
   return convertImagesToPdfFlow(input);
 }
@@ -32,17 +36,22 @@ const convertImagesToPdfFlow = ai.defineFlow(
         'base64'
       );
       let image;
-      if (imageUri.startsWith('data:image/jpeg')) {
+      if (
+        imageUri.startsWith('data:image/jpeg') ||
+        imageUri.startsWith('data:image/jpg')
+      ) {
         image = await pdfDoc.embedJpg(imageBytes);
       } else if (imageUri.startsWith('data:image/png')) {
         image = await pdfDoc.embedPng(imageBytes);
       } else {
         // Simple fallback for other types, pdf-lib might not support all.
         // Consider adding more explicit checks or error handling.
-        console.warn(`Unsupported image type for: ${imageUri.substring(0, 30)}...`);
+        console.warn(
+          `Unsupported image type for: ${imageUri.substring(0, 30)}...`
+        );
         continue;
       }
-      
+
       const page = pdfDoc.addPage([image.width, image.height]);
       page.drawImage(image, {
         x: 0,

@@ -89,7 +89,7 @@ export default function JpgToPdfPage() {
       a.href = pdfUrl;
       a.download = 'converted.pdf';
       document.body.appendChild(a);
-      a.click();
+a.click();
       document.body.removeChild(a);
     }
   }
@@ -122,13 +122,13 @@ export default function JpgToPdfPage() {
                 >
                   <UploadCloud className="mx-auto h-12 w-12 text-primary" />
                   <p className="mt-4 font-semibold text-primary">Drag & drop files here, or click to select files</p>
-                  <p className="text-sm text-muted-foreground mt-1">Select one or more JPG, PNG files</p>
+                  <p className="text-sm text-muted-foreground mt-1">Select one or more JPG, JPEG, PNG files</p>
                   <Input 
                     id="file-upload"
                     type="file" 
                     className="hidden" 
                     multiple 
-                    accept="image/jpeg,image/png"
+                    accept="image/jpeg,image/png,image/jpg"
                     onChange={handleFileChange}
                   />
                 </div>

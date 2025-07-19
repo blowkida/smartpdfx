@@ -1,79 +1,114 @@
+import { z } from 'zod';
 
-'use server';
+export const ConvertImagesToPdfInputSchema = z.object({
+  imageUris: z
+    .array(
+      z
+        .string()
+        .describe(
+          "An image as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+        )
+    )
+    .describe('An array of image data URIs to convert to a PDF.'),
+});
+export type ConvertImagesToPdfInput = z.infer<
+  typeof ConvertImagesToPdfInputSchema
+>;
 
-/**
- * @fileOverview A flow for removing the background from an image.
- *
- * - removeBackground - Removes the background from an image.
- * - RemoveBackgroundInput - The input type for the removeBackground function.
- * - RemoveBackgroundOutput - The return type for the removeBackground function.
- */
+export const ConvertImagesToPdfOutputSchema = z.object({
+  pdfUri: z
+    .string()
+    .describe(
+      "The resulting PDF file as a data URI with Base64 encoding. Format: 'data:application/pdf;base64,<encoded_data>'."
+    ),
+});
+export type ConvertImagesToPdfOutput = z.infer<
+  typeof ConvertImagesToPdfOutputSchema
+>;
 
-import { ai } from '@/ai/genkit';
-import {
-  RemoveBackgroundInputSchema,
-  RemoveBackgroundOutputSchema,
-  type RemoveBackgroundInput,
-  type RemoveBackgroundOutput,
-} from '@/lib/types';
-import sharp from 'sharp';
+export const CompressImageInputSchema = z.object({
+  imageUri: z
+    .string()
+    .describe(
+      "An image as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+    ),
+});
+export type CompressImageInput = z.infer<typeof CompressImageInputSchema>;
 
-export async function removeBackground(
-  input: RemoveBackgroundInput
-): Promise<RemoveBackgroundOutput> {
-  return removeBackgroundFlow(input);
-}
+export const CompressImageOutputSchema = z.object({
+  compressedImageUri: z.string().describe('The compressed image as a data URI.'),
+  originalSize: z.number().describe('The original image size in bytes.'),
+  compressedSize: z.number().describe('The compressed image size in bytes.'),
+});
+export type CompressImageOutput = z.infer<typeof CompressImageOutputSchema>;
 
-const removeBackgroundFlow = ai.defineFlow(
-  {
-    name: 'removeBackgroundFlow',
-    inputSchema: RemoveBackgroundInputSchema,
-    outputSchema: RemoveBackgroundOutputSchema,
-  },
-  async (input) => {
-    const { media } = await ai.generate({
-      model: 'googleai/gemini-2.0-flash-preview-image-generation',
-      prompt: [
-        {
-          media: { url: input.imageUri },
-        },
-        {
-          text: 'Isolate the main subject of this image. Make the background of the image transparent. The output should be a PNG with a transparent background, containing only the main subject from the original image.',
-        },
-      ],
-      config: {
-        responseModalities: ['IMAGE', 'TEXT'],
-        safetySettings: [
-            {
-                category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
-                threshold: 'BLOCK_NONE',
-            },
-            {
-                category: 'HARM_CATEGORY_HARASSMENT',
-                threshold: 'BLOCK_NONE',
-            },
-            {
-                category: 'HARM_CATEGORY_HATE_SPEECH',
-                threshold: 'BLOCK_NONE',
-            },
-            {
-                category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
-                threshold: 'BLOCK_NONE',
-            },
-        ]
-      },
-    });
+export const MaskAadharInPdfInputSchema = z.object({
+  pdfUri: z
+    .string()
+    .describe(
+      "A PDF of an Aadhar card as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:application/pdf;base64,<encoded_data>'."
+    ),
+});
+export type MaskAadharInPdfInput = z.infer<typeof MaskAadharInPdfInputSchema>;
 
-    const uri = media?.url;
-    if (!uri) {
-      throw new Error('Image generation failed to produce an image.');
-    }
-    
-    // Force the output to be a transparent PNG
-    const imageBuffer = Buffer.from(uri.substring(uri.indexOf(',') + 1), 'base64');
-    const pngBuffer = await sharp(imageBuffer).ensureAlpha().png().toBuffer();
-    const finalImageUri = `data:image/png;base64,${pngBuffer.toString('base64')}`;
+export const MaskAadharInPdfOutputSchema = z.object({
+  maskedPdfUri: z.string().describe('The masked Aadhar PDF as a data URI.'),
+});
+export type MaskAadharInPdfOutput = z.infer<typeof MaskAadharInPdfOutputSchema>;
 
-    return { imageUri: finalImageUri };
-  }
-);
+
+export const UnlockPdfInputSchema = z.object({
+  pdfUri: z
+    .string()
+    .describe(
+      "A password-protected PDF as a data URI. Expected format: 'data:application/pdf;base64,<encoded_data>'."
+    ),
+  password: z.string().describe('The password to unlock the PDF.'),
+});
+export type UnlockPdfInput = z.infer<typeof UnlockPdfInputSchema>;
+
+export const UnlockPdfOutputSchema = z.object({
+  unlockedPdfUri: z
+    .string()
+    .describe(
+      "The unlocked PDF file as a data URI. Format: 'data:application/pdf;base64,<encoded_data>'."
+    ),
+});
+export type UnlockPdfOutput = z.infer<typeof UnlockPdfOutputSchema>;
+
+export const MaskAadharInImageInputSchema = z.object({
+  imageUri: z
+    .string()
+    .describe(
+      "An image of an Aadhar card as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+    ),
+});
+export type MaskAadharInImageInput = z.infer<
+  typeof MaskAadharInImageInputSchema
+>;
+
+export const MaskAadharInImageOutputSchema = z.object({
+  maskedImageUri: z.string().describe('The masked Aadhar image as a data URI.'),
+});
+export type MaskAadharInImageOutput = z.infer<
+  typeof MaskAadharInImageOutputSchema
+>;
+
+export const ProtectPdfInputSchema = z.object({
+  pdfUri: z
+    .string()
+    .describe(
+      "A PDF as a data URI. Expected format: 'data:application/pdf;base64,<encoded_data>'."
+    ),
+  password: z.string().describe('The password to apply to the PDF.'),
+});
+export type ProtectPdfInput = z.infer<typeof ProtectPdfInputSchema>;
+
+export const ProtectPdfOutputSchema = z.object({
+  protectedPdfUri: z
+    .string()
+    .describe(
+      "The protected PDF file as a data URI. Format: 'data:application/pdf;base64,<encoded_data>'."
+    ),
+});
+export type ProtectPdfOutput = z.infer<typeof ProtectPdfOutputSchema>;

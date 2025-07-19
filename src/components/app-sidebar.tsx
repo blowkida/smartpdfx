@@ -19,11 +19,10 @@ import {
   Settings,
   FileImage,
   ArrowDownUp,
-  ScanFace,
   ChevronDown,
   ShieldOff,
   LockOpen,
-  Eraser,
+  ShieldQuestion,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -40,7 +39,7 @@ export function AppSidebar() {
     { href: "/jpg-to-pdf", label: "JPG to PDF", icon: FileImage },
     { href: "/compress-image", label: "Images to 100kb", icon: ArrowDownUp },
     { href: "/unlock-pdf", label: "Unlock PDF", icon: LockOpen },
-    { href: "/remove-background", label: "Remove Background", icon: Eraser },
+    { href: "/protect-pdf", label: "Protect PDF", icon: ShieldQuestion },
   ];
 
   return (

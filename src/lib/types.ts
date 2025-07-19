@@ -94,16 +94,21 @@ export type MaskAadharInImageOutput = z.infer<
   typeof MaskAadharInImageOutputSchema
 >;
 
-export const RemoveBackgroundInputSchema = z.object({
-  imageUri: z
+export const ProtectPdfInputSchema = z.object({
+  pdfUri: z
     .string()
     .describe(
-      "An image as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+      "A PDF as a data URI. Expected format: 'data:application/pdf;base64,<encoded_data>'."
+    ),
+  password: z.string().describe('The password to apply to the PDF.'),
+});
+export type ProtectPdfInput = z.infer<typeof ProtectPdfInputSchema>;
+
+export const ProtectPdfOutputSchema = z.object({
+  protectedPdfUri: z
+    .string()
+    .describe(
+      "The protected PDF file as a data URI. Format: 'data:application/pdf;base64,<encoded_data>'."
     ),
 });
-export type RemoveBackgroundInput = z.infer<typeof RemoveBackgroundInputSchema>;
-
-export const RemoveBackgroundOutputSchema = z.object({
-  imageUri: z.string().describe('The image with background removed as a data URI.'),
-});
-export type RemoveBackgroundOutput = z.infer<typeof RemoveBackgroundOutputSchema>;
+export type ProtectPdfOutput = z.infer<typeof ProtectPdfOutputSchema>;

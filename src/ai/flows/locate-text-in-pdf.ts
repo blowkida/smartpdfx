@@ -2,7 +2,7 @@
 'use server';
 
 /**
- * @fileOverview A flow for finding text within a PDF document.
+ * @fileOverview A flow for finding text within a PDF document using multimodal OCR.
  * - locateTextInPdf - Finds occurrences of specified text on each page of a PDF.
  */
 
@@ -43,9 +43,9 @@ const locateTextPrompt = ai.definePrompt({
   name: 'locateTextPrompt',
   input: { schema: LocateTextInPdfInputSchema },
   output: { schema: LocateTextInPdfOutputSchema },
-  prompt: `You are an OCR expert. Your task is to find all occurrences of the following text in the provided PDF document: "{{textToFind}}"
+  prompt: `You are an OCR expert. Your task is to find all occurrences of the text that looks like an Aadhar number in the provided PDF document.
   
-The Aadhar number is a sequence of 12 digits, often formatted as XXXX XXXX XXXX.
+The Aadhar number is a sequence of 12 digits, often formatted as XXXX XXXX XXXX. The text to find is: "{{textToFind}}"
 
 For each occurrence, provide the bounding box coordinates (x, y, width, height) of the text and the text itself. The origin (0,0) for coordinates should be the top-left corner of the page.
 
@@ -66,8 +66,8 @@ const locateTextInPdfFlow = ai.defineFlow(
   },
   async (input) => {
     const { output } = await locateTextPrompt(input);
+    // If the model returns nothing, return an empty array to prevent errors.
     if (!output) {
-      // Return empty array if model returns nothing
       return [];
     }
     return output;

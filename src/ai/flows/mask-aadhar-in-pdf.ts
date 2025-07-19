@@ -44,7 +44,7 @@ const maskAadharInPdfFlow = ai.defineFlow(
     for (let i = 0; i < pageCount; i++) {
         const page = pdfDoc.getPage(i);
         
-        // Create a temporary PDF with just the current page
+        // Create a temporary PDF with just the current page for analysis
         const tempPdf = await PDFDocument.create();
         const [copiedPage] = await tempPdf.copyPages(pdfDoc, [i]);
         tempPdf.addPage(copiedPage);
@@ -52,24 +52,27 @@ const maskAadharInPdfFlow = ai.defineFlow(
         const tempPdfUri = `data:application/pdf;base64,${Buffer.from(tempPdfBytes).toString('base64')}`;
 
         try {
+            // Use the new flow to find the Aadhar number via OCR
             const locations = await locateTextInPdf({ pdfUri: tempPdfUri, textToFind: "Aadhar number" });
 
             if (locations.length > 0) {
                  for (const loc of locations) {
-                    // We check if the found text matches the Aadhar format
+                    // We check if the found text actually matches the Aadhar format to be safe
                     if (aadharRegex.test(loc.text)) {
                          page.drawRectangle({
                             x: loc.box.x,
-                            // pdf-lib has y-origin at bottom-left, model returns top-left.
+                            // The model returns coordinates with origin at top-left,
+                            // but pdf-lib uses bottom-left, so we need to convert the y-coordinate.
                             y: page.getHeight() - loc.box.y - loc.box.height,
                             width: loc.box.width,
                             height: loc.box.height,
-                            color: rgb(0, 0, 0),
+                            color: rgb(0, 0, 0), // Black rectangle
                         });
                     }
                 }
             }
         } catch (e) {
+            // If a page fails analysis, we log it and continue to the next page.
             console.error(`Could not analyze page ${i+1} for Aadhar numbers. Error: ${e}`);
         }
     }

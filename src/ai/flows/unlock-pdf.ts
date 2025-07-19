@@ -41,6 +41,7 @@ const unlockPdfFlow = ai.defineFlow(
         password: password,
       });
 
+      // The key is to call `removeEncryption` to ensure the saved file is unlocked.
       pdfDoc.removeEncryption();
       
       const unlockedPdfBytes = await pdfDoc.save();
@@ -50,6 +51,7 @@ const unlockPdfFlow = ai.defineFlow(
 
       return { unlockedPdfUri };
     } catch (e: any) {
+        // If loading fails, it's most likely an incorrect password or a corrupted file.
         console.error("Unlocking failed:", e.message);
         throw new Error("Incorrect password or corrupted PDF. Please double-check the password and try again.");
     }

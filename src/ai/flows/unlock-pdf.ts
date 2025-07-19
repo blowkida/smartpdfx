@@ -43,11 +43,11 @@ const unlockPdfFlow = ai.defineFlow(
         password: password,
       });
 
-      // Crucially, remove the encryption dictionary from the document's trailer.
-      // If this is not done, pdf-lib will re-encrypt the document on save.
-      pdfDoc.context.trailerInfo.encrypt = undefined;
+      // After loading, explicitly remove the encryption.
+      // This is the correct method to ensure the document is not re-encrypted on save.
+      pdfDoc.removeEncryption();
       
-      // Save the document. Since the encryption dictionary is removed, 
+      // Save the document. Since the encryption is removed, 
       // the new document will not be encrypted.
       const unlockedPdfBytes = await pdfDoc.save();
 

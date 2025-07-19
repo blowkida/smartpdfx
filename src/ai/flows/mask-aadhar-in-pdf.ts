@@ -44,31 +44,44 @@ const maskAadharInPdfFlow = ai.defineFlow(
 
     for (let i = 0; i < pageCount; i++) {
         const page = pdfDoc.getPage(i);
-        // To locate the Aadhar number, we need to convert the page to an image for the LLM.
-        // We'll use a library that can render PDF pages to images.
-        // Since `sharp` cannot do this natively without system dependencies,
-        // this part of the flow remains complex. Let's assume for this example that
-        // a hypothetical renderer exists or that we can get image representation.
-        // For now, we will draw a dummy rectangle to show the masking capability.
         
-        // This is a placeholder for a more complex PDF-to-Image rendering
-        // which is not feasible with just sharp in a constrained environment.
-        // A real implementation might use an external service or a different library.
-        // For this tool, we will draw a rectangle at a fixed position as a demonstration.
-        
-        const { width: pageWidth, height: pageHeight } = page.getSize();
-        
-        // As a fallback, since we cannot reliably render the PDF to an image to find coordinates,
-        // we will draw a black box over a common area for Aadhar numbers.
-        // This is a simplified approach to bypass the rendering issue.
-        page.drawRectangle({
-            x: pageWidth * 0.5,
-            y: pageHeight * 0.7,
-            width: pageWidth * 0.4,
-            height: pageHeight * 0.1,
-            color: rgb(0, 0, 0),
-        });
+        // Create a temporary PDF with just the current page to send to the LLM
+        const tempPdf = await PDFDocument.create();
+        const [copiedPage] = await tempPdf.copyPages(pdfDoc, [i]);
+        tempPdf.addPage(copiedPage);
+        const tempPdfBytes = await tempPdf.save();
 
+        // Convert the single-page PDF to a PNG image buffer using sharp.
+        // This requires system dependencies (like librsvg) which may not be in all environments.
+        // If this fails, the fallback will be used.
+        try {
+            const imageBuffer = await sharp(tempPdfBytes, { density: 200 }).png().toBuffer();
+            const imageUri = `data:image/png;base64,${imageBuffer.toString('base64')}`;
+            
+            const location = await locateAadharInImage({ imageUri });
+
+            if (location.found && location.box) {
+                const { x, y, width, height } = location.box;
+                page.drawRectangle({
+                    x,
+                    y,
+                    width,
+                    height,
+                    color: rgb(0, 0, 0),
+                });
+            }
+        } catch (e) {
+            console.warn(`Could not render page ${i+1} to image for analysis, applying fallback mask. Error: ${e}`);
+            // Fallback: As a fallback, draw a black box over a common area.
+            const { width: pageWidth, height: pageHeight } = page.getSize();
+            page.drawRectangle({
+                x: pageWidth * 0.5,
+                y: pageHeight * 0.7,
+                width: pageWidth * 0.4,
+                height: pageHeight * 0.1,
+                color: rgb(0, 0, 0),
+            });
+        }
     }
 
     const maskedPdfBytes = await pdfDoc.save();

@@ -1,55 +1,73 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ListChecks, PhoneMissed, ShieldAlert } from "lucide-react";
-import { ReverseLookup } from "@/components/reverse-lookup";
+import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion } from "lucide-react";
+
+const tools = [
+  {
+    title: "e-Sign PDF",
+    description: "Sign a PDF online.",
+    icon: FileText,
+    color: "text-blue-500",
+  },
+  {
+    title: "PDF Scanner",
+    description: "Scan to PDF from your phone.",
+    icon: Compass,
+    color: "text-green-500",
+  },
+  {
+    title: "Split PDF",
+    description: "Split a PDF into multiple files.",
+    icon: Scissors,
+    color: "text-red-500",
+  },
+  {
+    title: "Merge PDF",
+    description: "Combine multiple PDFs into one.",
+    icon: FileJson,
+    color: "text-purple-500",
+  },
+  {
+    title: "JPG to PDF",
+    description: "Convert JPG images to PDF.",
+    icon: FileImage,
+    color: "text-yellow-500",
+  },
+  {
+    title: "Protect PDF",
+    description: "Add a password to your PDF.",
+    icon: ShieldQuestion,
+    color: "text-orange-500",
+  },
+];
 
 export default function Home() {
   return (
     <main className="flex-1 p-6 md:p-8 space-y-8">
-        <header className="flex items-center justify-between">
-            <div>
-                <h1 className="text-3xl font-bold font-headline">Dashboard</h1>
-                <p className="text-muted-foreground">Welcome back, get an overview of your call activity.</p>
-            </div>
-        </header>
+      <header className="text-center">
+        <h1 className="text-4xl font-bold font-headline">PDF Toolbox</h1>
+        <p className="text-lg text-muted-foreground mt-2">
+          Your one-stop shop for all PDF needs.
+        </p>
+      </header>
 
-        <section className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            <Card>
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Recent Calls Identified</CardTitle>
-                    <ListChecks className="h-4 w-4 text-muted-foreground" />
-                </CardHeader>
-                <CardContent>
-                    <div className="text-2xl font-bold">142</div>
-                    <p className="text-xs text-muted-foreground">+5 since last week</p>
-                </CardContent>
-            </Card>
-            <Card>
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Spam Calls Blocked</CardTitle>
-                    <ShieldAlert className="h-4 w-4 text-muted-foreground" />
-                </CardHeader>
-                <CardContent>
-                    <div className="text-2xl font-bold">38</div>
-                    <p className="text-xs text-muted-foreground">+12% from last month</p>
-                </CardContent>
-            </Card>
-            <Card>
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Numbers Reported</CardTitle>
-                    <PhoneMissed className="h-4 w-4 text-muted-foreground" />
-                </CardHeader>
-                <CardContent>
-                    <div className="text-2xl font-bold">12</div>
-                    <p className="text-xs text-muted-foreground">+2 this week</p>
-                </CardContent>
-            </Card>
-        </section>
-
-        <section>
-            <ReverseLookup />
-        </section>
+      <section className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {tools.map((tool) => (
+          <Card
+            key={tool.title}
+            className="group hover:shadow-lg hover:-translate-y-1 transition-transform cursor-pointer"
+          >
+            <CardHeader className="flex flex-col items-center justify-center text-center">
+              <div className="p-4 bg-muted rounded-full mb-4">
+                <tool.icon className={`h-8 w-8 ${tool.color}`} />
+              </div>
+              <CardTitle>{tool.title}</CardTitle>
+              <CardDescription className="mt-1">{tool.description}</CardDescription>
+            </CardHeader>
+          </Card>
+        ))}
+      </section>
     </main>
   );
 }

@@ -4,8 +4,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { MainLayout } from '@/components/main-layout';
 
 export const metadata: Metadata = {
-  title: 'CallGuard',
-  description: 'Identify unknown callers and block spam with AI.',
+  title: 'PDF Toolbox',
+  description: 'A collection of useful tools to manage your PDF files.',
 };
 
 export default function RootLayout({

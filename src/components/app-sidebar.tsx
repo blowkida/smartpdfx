@@ -8,10 +8,9 @@ import {
   SidebarFooter,
 } from "@/components/ui/sidebar";
 import {
-  ShieldCheck,
-  LayoutDashboard,
-  History,
-  Ban,
+  FileText,
+  Home,
+  Settings,
   UserCircle,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -21,9 +20,8 @@ export function AppSidebar() {
   const pathname = usePathname();
 
   const menuItems = [
-    { href: "/", label: "Dashboard", icon: LayoutDashboard },
-    { href: "/history", label: "Call History", icon: History },
-    { href: "/blocklist", label: "Block List", icon: Ban },
+    { href: "/", label: "Home", icon: Home },
+    // Add more tools here as they are built
   ];
 
   return (
@@ -31,9 +29,9 @@ export function AppSidebar() {
       <SidebarHeader className="p-4">
         <div className="flex items-center gap-3">
           <div className="bg-primary text-primary-foreground p-2 rounded-lg">
-            <ShieldCheck className="w-6 h-6" />
+            <FileText className="w-6 h-6" />
           </div>
-          <h1 className="text-xl font-semibold font-headline">CallGuard</h1>
+          <h1 className="text-xl font-semibold font-headline">PDF Toolbox</h1>
         </div>
       </SidebarHeader>
       <SidebarMenu className="flex-1 p-4 space-y-1">
@@ -55,13 +53,16 @@ export function AppSidebar() {
         ))}
       </SidebarMenu>
       <SidebarFooter className="p-4 border-t">
-        <div className="flex items-center gap-3">
-          <UserCircle className="w-8 h-8 text-muted-foreground" />
-          <div className="text-sm">
-            <p className="font-semibold">John Doe</p>
-            <p className="text-muted-foreground">john.doe@example.com</p>
-          </div>
-        </div>
+         <SidebarMenu>
+            <SidebarMenuItem>
+                 <SidebarMenuButton className="w-full justify-start">
+                     <a>
+                        <Settings className="w-5 h-5" />
+                        <span>Settings</span>
+                    </a>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+         </SidebarMenu>
       </SidebarFooter>
     </>
   );

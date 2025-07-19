@@ -48,7 +48,7 @@ const convertImagesToPdfFlow = ai.defineFlow(
         console.warn(
           `Unsupported image type for: ${imageUri.substring(0, 30)}... Skipping.`
         );
-        continue; // Skip unsupported image types
+        continue;
       }
 
       const page = pdfDoc.addPage([image.width, image.height]);

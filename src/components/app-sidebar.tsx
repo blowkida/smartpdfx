@@ -23,6 +23,7 @@ import {
   ChevronDown,
   ShieldOff,
   LockOpen,
+  Eraser,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -31,7 +32,7 @@ import { cn } from "@/lib/utils";
 
 export function AppSidebar() {
   const pathname = usePathname();
-  const [isAadharOpen, setIsAadharOpen] = useState(pathname.startsWith('/unmask-aadhar'));
+  const [isAadharOpen, setIsAadharOpen] = useState(pathname.startsWith('/mask-aadhar'));
 
 
   const menuItems = [
@@ -39,6 +40,7 @@ export function AppSidebar() {
     { href: "/jpg-to-pdf", label: "JPG to PDF", icon: FileImage },
     { href: "/compress-image", label: "Images to 100kb", icon: ArrowDownUp },
     { href: "/unlock-pdf", label: "Unlock PDF", icon: LockOpen },
+    { href: "/remove-background", label: "Remove Background", icon: Eraser },
   ];
 
   return (
@@ -72,7 +74,7 @@ export function AppSidebar() {
                  <SidebarMenuButton
                     variant="ghost"
                     className="w-full justify-start"
-                    isActive={pathname.startsWith('/unmask-aadhar')}
+                    isActive={pathname.startsWith('/mask-aadhar')}
                   >
                     <ShieldOff className="w-5 h-5" />
                     <span>Aadhar Tools</span>
@@ -85,11 +87,11 @@ export function AppSidebar() {
                     <SidebarMenuItem>
                         <SidebarMenuButton
                           asChild
-                          isActive={pathname === '/unmask-aadhar'}
+                          isActive={pathname === '/mask-aadhar'}
                           className="w-full justify-start"
                           size="sm"
                         >
-                          <Link href="/unmask-aadhar">
+                          <Link href="/mask-aadhar">
                             <ShieldOff className="w-4 h-4" />
                             <span>Mask Aadhar</span>
                           </Link>

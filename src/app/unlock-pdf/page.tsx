@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { UploadCloud, FileDown, Loader2, RefreshCw, KeyRound, FileType, CheckCircle } from "lucide-react";
+import { UploadCloud, FileDown, Loader2, RefreshCw, KeyRound, FileType, CheckCircle, Eye, EyeOff } from "lucide-react";
 import { unlockPdf } from '@/ai/flows/unlock-pdf';
 import { useToast } from '@/hooks/use-toast';
 import type { UnlockPdfInput, UnlockPdfOutput } from '@/lib/types';
@@ -21,6 +21,7 @@ interface UploadedFile {
 export default function UnlockPdfPage() {
   const [file, setFile] = useState<UploadedFile | null>(null);
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [isUnlocking, setIsUnlocking] = useState(false);
   const [result, setResult] = useState<UnlockPdfOutput | null>(null);
   const { toast } = useToast();
@@ -115,6 +116,7 @@ export default function UnlockPdfPage() {
     setFile(null);
     setResult(null);
     setPassword('');
+    setShowPassword(false);
     setIsUnlocking(false);
   };
 
@@ -158,14 +160,26 @@ export default function UnlockPdfPage() {
                 </div>
                 <div className="w-full max-w-sm space-y-2">
                   <Label htmlFor="password">PDF Password</Label>
-                  <Input 
-                    id="password"
-                    type="password"
-                    placeholder="Enter password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="text-center"
-                  />
+                  <div className="relative">
+                    <Input 
+                      id="password"
+                      type={showPassword ? "text" : "password"}
+                      placeholder="Enter password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      className="pr-10"
+                    />
+                    <Button 
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="absolute inset-y-0 right-0 h-full px-3"
+                      onClick={() => setShowPassword(!showPassword)}
+                    >
+                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      <span className="sr-only">{showPassword ? "Hide password" : "Show password"}</span>
+                    </Button>
+                  </div>
                 </div>
                 <Button 
                   size="lg" 

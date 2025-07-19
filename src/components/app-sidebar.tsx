@@ -55,10 +55,8 @@ export function AppSidebar() {
          <SidebarMenu>
             <SidebarMenuItem>
                  <SidebarMenuButton className="w-full justify-start">
-                     <a>
-                        <Settings className="w-5 h-5" />
-                        <span>Settings</span>
-                    </a>
+                    <Settings className="w-5 h-5" />
+                    <span>Settings</span>
                 </SidebarMenuButton>
             </SidebarMenuItem>
          </SidebarMenu>

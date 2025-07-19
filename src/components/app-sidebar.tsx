@@ -31,7 +31,7 @@ import { cn } from "@/lib/utils";
 
 export function AppSidebar() {
   const pathname = usePathname();
-  const [isAadharOpen, setIsAadharOpen] = useState(pathname.startsWith('/masked-aadhar') || pathname.startsWith('/unmask-aadhar'));
+  const [isAadharOpen, setIsAadharOpen] = useState(pathname.startsWith('/unmask-aadhar'));
 
 
   const menuItems = [
@@ -72,9 +72,9 @@ export function AppSidebar() {
                  <SidebarMenuButton
                     variant="ghost"
                     className="w-full justify-start"
-                    isActive={pathname.startsWith('/masked-aadhar') || pathname.startsWith('/unmask-aadhar')}
+                    isActive={pathname.startsWith('/unmask-aadhar')}
                   >
-                    <ScanFace className="w-5 h-5" />
+                    <ShieldOff className="w-5 h-5" />
                     <span>Aadhar Tools</span>
                     <ChevronDown className={cn("ml-auto h-4 w-4 transition-transform", isAadharOpen && "rotate-180")} />
                   </SidebarMenuButton>
@@ -85,26 +85,13 @@ export function AppSidebar() {
                     <SidebarMenuItem>
                         <SidebarMenuButton
                           asChild
-                          isActive={pathname === '/masked-aadhar'}
+                          isActive={pathname === '/unmask-aadhar'}
                           className="w-full justify-start"
                           size="sm"
                         >
-                          <Link href="/masked-aadhar">
-                            <ScanFace className="w-4 h-4" />
-                            <span>Mask Aadhar</span>
-                          </Link>
-                        </SidebarMenuButton>
-                    </SidebarMenuItem>
-                    <SidebarMenuItem>
-                        <SidebarMenuButton
-                          asChild
-                          isActive={pathname === '/unmask-aadhar'}
-                          className="w-full justify-start"
-                           size="sm"
-                        >
                           <Link href="/unmask-aadhar">
                             <ShieldOff className="w-4 h-4" />
-                            <span>Remove Mask</span>
+                            <span>Mask Aadhar</span>
                           </Link>
                         </SidebarMenuButton>
                     </SidebarMenuItem>

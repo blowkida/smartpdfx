@@ -56,15 +56,8 @@ const tools = [
     href: "/unlock-pdf",
   },
   {
-    title: "Masked Aadhar",
+    title: "Mask Aadhar",
     description: "Mask Aadhar card for safety.",
-    icon: ScanFace,
-    color: "text-teal-500",
-    href: "/masked-aadhar",
-  },
-  {
-    title: "Remove Masked Aadhar",
-    description: "Remove mask from Aadhar card.",
     icon: ShieldOff,
     color: "text-pink-500",
     href: "/unmask-aadhar",

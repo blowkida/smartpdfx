@@ -30,10 +30,10 @@ const convertImagesToPdfFlow = ai.defineFlow(
     inputSchema: ConvertImagesToPdfInputSchema,
     outputSchema: ConvertImagesToPdfOutputSchema,
   },
-  async ({imageUris}) => {
+  async (input) => {
     const pdfDoc = await PDFDocument.create();
 
-    for (const imageUri of imageUris) {
+    for (const imageUri of input.imageUris) {
       try {
         const imageBytes = Buffer.from(
           imageUri.substring(imageUri.indexOf(',') + 1),

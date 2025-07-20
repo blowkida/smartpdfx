@@ -31,6 +31,7 @@ import {
   Share2,
   FileUp,
   FileSignature,
+  Compass,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -81,7 +82,7 @@ const PDFTools = () => {
         '/compress-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', 
         '/protect-pdf', '/unlock-pdf', '/unmask-aadhar',
         '/pdf-to-word', '/pdf-to-ppt', '/pdf-to-jpg', '/pdf-to-excel',
-        '/e-sign'
+        '/e-sign', '/pdf-scanner'
     ];
     const isActive = useIsCategoryActive(pdfToolPaths);
     const [isOpen, setIsOpen] = useState(isActive);
@@ -113,6 +114,8 @@ const PDFTools = () => {
                 <SidebarMenu className="py-1 gap-0">
                    {/* e-Sign */}
                    <SubMenuItem href="/e-sign" label="e-Sign PDF" icon={FileSignature} isActive={useIsActive('/e-sign')} isSub />
+                   {/* PDF Scanner */}
+                   <SubMenuItem href="/pdf-scanner" label="PDF Scanner" icon={Compass} isActive={useIsActive('/pdf-scanner')} isSub />
                    {/* Compress */}
                     <Collapsible open={isCompressOpen} onOpenChange={setIsCompressOpen}>
                         <CollapsibleTrigger className="w-full">

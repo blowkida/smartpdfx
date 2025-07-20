@@ -18,7 +18,7 @@ const tools = [
     description: "Scan to PDF from your phone.",
     icon: Compass,
     color: "text-green-500",
-    href: "#",
+    href: "/pdf-scanner",
   },
   {
     title: "Split PDF",

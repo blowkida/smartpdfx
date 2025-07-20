@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { UploadCloud, Loader2, RefreshCw, Wand2, FileText, MessageSquare, Users, Star, CalendarDays, Paperclip, FileDown, Link, MapPin, ImageOff } from "lucide-react";
+import { UploadCloud, Loader2, RefreshCw, Wand2, FileText, MessageSquare, Users, Star, CalendarDays, Paperclip, FileDown } from "lucide-react";
 import { useToast } from '@/hooks/use-toast';
 import type { OrganiseWhatsappChatInput, OrganiseWhatsappChatOutput } from '@/lib/types';
 import { organiseWhatsappChat } from '@/ai/flows/organise-whatsapp-chat';
@@ -13,17 +13,11 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recha
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Packer, Document, Paragraph, HeadingLevel, TextRun, AlignmentType } from 'docx';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
-
 
 export default function WhatsappChatOrganiserPage() {
   const [file, setFile] = useState<File | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [result, setResult] = useState<OrganiseWhatsappChatOutput | null>(null);
-  const [removeLinks, setRemoveLinks] = useState(false);
-  const [removeMedia, setRemoveMedia] = useState(true);
-  const [removeLocations, setRemoveLocations] = useState(true);
   const { toast } = useToast();
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -77,12 +71,7 @@ export default function WhatsappChatOrganiserPage() {
     setResult(null);
     try {
       const chatContent = await fileToText(file);
-      const input: OrganiseWhatsappChatInput = { 
-          chatContent,
-          removeLinks,
-          removeMedia,
-          removeLocations,
-      };
+      const input: OrganiseWhatsappChatInput = { chatContent };
       
       const analysisResult = await organiseWhatsappChat(input);
       
@@ -232,21 +221,6 @@ export default function WhatsappChatOrganiserPage() {
                         <p className="mt-2 text-sm font-semibold text-muted-foreground">{file.name}</p>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 items-start sm:items-center">
-                        <div className="flex items-center space-x-2">
-                            <Checkbox id="remove-media" checked={removeMedia} onCheckedChange={(checked) => setRemoveMedia(Boolean(checked))} />
-                            <Label htmlFor="remove-media" className="flex items-center gap-2 text-sm font-normal"><ImageOff className="h-4 w-4"/>Remove Media Placeholders</Label>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                            <Checkbox id="remove-locations" checked={removeLocations} onCheckedChange={(checked) => setRemoveLocations(Boolean(checked))}/>
-                            <Label htmlFor="remove-locations" className="flex items-center gap-2 text-sm font-normal"><MapPin className="h-4 w-4"/>Remove Location Shares</Label>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                            <Checkbox id="remove-links" checked={removeLinks} onCheckedChange={(checked) => setRemoveLinks(Boolean(checked))}/>
-                            <Label htmlFor="remove-links" className="flex items-center gap-2 text-sm font-normal"><Link className="h-4 w-4"/>Remove Links</Label>
-                        </div>
-                    </div>
-
                     <Button 
                       size="lg" 
                       onClick={handleAnalyze}
@@ -393,7 +367,5 @@ export default function WhatsappChatOrganiserPage() {
     </main>
   );
 }
-
-    
 
     

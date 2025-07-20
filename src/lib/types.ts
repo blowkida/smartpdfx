@@ -172,9 +172,6 @@ export const OrganiseWhatsappChatInputSchema = z.object({
   chatContent: z
     .string()
     .describe('The full text content of the exported WhatsApp chat file.'),
-  removeLinks: z.boolean().optional().describe('Whether to remove hyperlinks from the chat content.'),
-  removeMedia: z.boolean().optional().describe('Whether to remove media omission tags from the chat content.'),
-  removeLocations: z.boolean().optional().describe('Whether to remove location shares from the chat content.'),
 });
 export type OrganiseWhatsappChatInput = z.infer<
   typeof OrganiseWhatsappChatInputSchema

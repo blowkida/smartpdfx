@@ -51,7 +51,7 @@ ${htmlContent}
 `,
       output: {
         schema: z.object({
-          videoUrl: z.string().url().describe("The direct URL to the video file, likely ending in .mp4"),
+          videoUrl: z.string().describe("The direct URL to the video file, likely ending in .mp4"),
           caption: z.string().optional().describe("The text caption of the post."),
         }),
       },

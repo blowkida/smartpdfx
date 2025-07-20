@@ -4,7 +4,6 @@
 import { useState } from 'react';
 import Image from "next/image";
 import { Packer, Document, Paragraph } from 'docx';
-import { saveAs } from 'file-saver';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -98,11 +97,13 @@ export default function ImageToTextPage() {
     }
   };
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (!result || !result.text) {
       toast({ title: "No text to download", description: "Please extract text from an image first.", variant: "destructive" });
       return;
     }
+
+    const { saveAs } = (await import('file-saver'));
 
     const doc = new Document({
       sections: [{

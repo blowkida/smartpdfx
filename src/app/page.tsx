@@ -2,7 +2,7 @@
 "use client";
 
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion, ArrowDownUp, ShieldOff, LockOpen, Users, Type, Share2 } from "lucide-react";
+import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion, ArrowDownUp, ShieldOff, LockOpen, Users, Type, Share2, Youtube } from "lucide-react";
 import Link from "next/link";
 
 const tools = [
@@ -90,12 +90,12 @@ const tools = [
     color: "text-green-500",
     href: "/whatsapp-chat-organiser",
   },
-   {
-    title: "Instagram Video Downloader",
-    description: "Download videos from Instagram.",
-    icon: Share2,
+  {
+    title: "YouTube Video Downloader",
+    description: "Download videos from YouTube.",
+    icon: Youtube,
     color: "text-red-500",
-    href: "/instagram-video-downloader",
+    href: "/youtube-video-downloader",
   }
 ];
 

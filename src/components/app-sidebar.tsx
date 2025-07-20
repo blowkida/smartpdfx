@@ -29,6 +29,7 @@ import {
   Minimize2,
   Type,
   Share2,
+  Youtube,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -169,7 +170,7 @@ const VideoTools = () => {
 };
 
 const SocialMediaTools = () => {
-  const isActive = useIsCategoryActive(['/whatsapp-chat-organiser', '/instagram-video-downloader']);
+  const isActive = useIsCategoryActive(['/whatsapp-chat-organiser', '/youtube-video-downloader']);
   const [isOpen, setIsOpen] = useState(isActive);
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
@@ -185,8 +186,7 @@ const SocialMediaTools = () => {
       <CollapsibleContent className="pl-8">
         <SidebarMenu className="py-1 gap-0">
           <SubMenuItem href="/whatsapp-chat-organiser" label="Whatsapp Chat Organiser" />
-          <SubMenuItem href="/instagram-video-downloader" label="Instagram Video Downloader" />
-          <SubMenuItem href="#" label="YouTube Video Downloader" />
+          <SubMenuItem href="/youtube-video-downloader" label="YouTube Video Downloader" />
           <SubMenuItem href="#" label="YouTube Video To MP3" />
         </SidebarMenu>
       </CollapsibleContent>

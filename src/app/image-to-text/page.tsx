@@ -3,11 +3,13 @@
 
 import { useState } from 'react';
 import Image from "next/image";
+import { Packer, Document, Paragraph } from 'docx';
+import { saveAs } from 'file-saver';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from '@/components/ui/textarea';
-import { UploadCloud, Loader2, RefreshCw, Wand2, Clipboard, ClipboardCheck } from "lucide-react";
+import { UploadCloud, Loader2, RefreshCw, Wand2, Clipboard, ClipboardCheck, FileDown } from "lucide-react";
 import { useToast } from '@/hooks/use-toast';
 import type { ImageToTextInput, ImageToTextOutput } from '@/lib/types';
 import { imageToText } from '@/ai/flows/image-to-text';
@@ -96,6 +98,26 @@ export default function ImageToTextPage() {
     }
   };
 
+  const handleDownload = () => {
+    if (!result || !result.text) {
+      toast({ title: "No text to download", description: "Please extract text from an image first.", variant: "destructive" });
+      return;
+    }
+
+    const doc = new Document({
+      sections: [{
+        properties: {},
+        children: [
+          new Paragraph({ text: result.text }),
+        ],
+      }],
+    });
+
+    Packer.toBlob(doc).then(blob => {
+      saveAs(blob, "extracted-text.docx");
+    });
+  };
+
   return (
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
@@ -165,20 +187,32 @@ export default function ImageToTextPage() {
                        size="icon"
                        className="absolute top-2 right-2"
                        onClick={handleCopyToClipboard}
+                       title="Copy to clipboard"
                      >
                        {hasCopied ? <ClipboardCheck className="h-5 w-5 text-green-500" /> : <Clipboard className="h-5 w-5" />}
                      </Button>
                    )}
                 </div>
-                <Button 
-                    className="w-full"
-                    variant="outline"
-                    onClick={handleReset}
-                    disabled={!file}
-                >
-                  <RefreshCw className="mr-2" />
-                  Start Over
-                </Button>
+                <div className="grid grid-cols-2 gap-4">
+                    <Button 
+                        className="w-full"
+                        variant="secondary"
+                        onClick={handleDownload}
+                        disabled={!result || !result.text}
+                    >
+                      <FileDown className="mr-2" />
+                      Download .docx
+                    </Button>
+                    <Button 
+                        className="w-full"
+                        variant="outline"
+                        onClick={handleReset}
+                        disabled={!file}
+                    >
+                      <RefreshCw className="mr-2" />
+                      Start Over
+                    </Button>
+                </div>
               </div>
             </div>
           </CardContent>

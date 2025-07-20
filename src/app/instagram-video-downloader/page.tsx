@@ -19,12 +19,12 @@ export default function InstagramVideoDownloaderPage() {
 
   const handleDownload = async () => {
     if (!url) {
-      toast({ title: 'URL required', description: 'Please enter an Instagram post URL.', variant: 'destructive' });
+      toast({ title: 'URL required', description: 'Please enter an Instagram post or Reel URL.', variant: 'destructive' });
       return;
     }
     // Very basic URL validation
     if (!url.includes('instagram.com/')) {
-        toast({ title: 'Invalid URL', description: 'Please enter a valid Instagram post URL.', variant: 'destructive' });
+        toast({ title: 'Invalid URL', description: 'Please enter a valid Instagram post or Reel URL.', variant: 'destructive' });
         return;
     }
 
@@ -73,7 +73,7 @@ export default function InstagramVideoDownloaderPage() {
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">Instagram Video Downloader</h1>
         <p className="text-lg text-muted-foreground mt-2">
-          Enter the URL of an Instagram post to download the video.
+          Enter the URL of an Instagram post or Reel to download the video.
         </p>
       </header>
 
@@ -106,7 +106,7 @@ export default function InstagramVideoDownloaderPage() {
                     <AlertCircle className="h-4 w-4" />
                     <AlertTitle>Usage Notice</AlertTitle>
                     <AlertDescription>
-                        This tool should be used for personal purposes only. Downloading content may violate Instagram's terms of service. Works best with public video posts.
+                        This tool should be used for personal purposes only. Downloading content may violate Instagram's terms of service. Works best with public video posts and Reels.
                     </AlertDescription>
                 </Alert>
               </div>

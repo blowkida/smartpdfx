@@ -2,7 +2,7 @@
 'use server';
 
 /**
- * @fileOverview A flow for downloading videos from Instagram posts.
+ * @fileOverview A flow for downloading videos from Instagram posts and reels.
  * - downloadInstagramVideo - A function that extracts video details from an Instagram URL.
  */
 
@@ -42,13 +42,13 @@ const instagramVideoDownloaderFlow = ai.defineFlow(
 
     // 2. Use a more specific AI prompt to find the video URL from the page's JSON data.
     const llmResponse = await ai.generate({
-      prompt: `You are an expert web scraper specializing in Instagram. Your task is to find the direct video URL and caption from the HTML of an Instagram post.
+      prompt: `You are an expert web scraper specializing in Instagram. Your task is to find the direct video URL and caption from the HTML of an Instagram post or Reel.
 
-The required data is usually located inside a <script> tag containing a JSON object assigned to a variable like \`window.__A1\`. You need to parse this JSON to find the video data.
+The required data is often located inside a <script> tag containing a JSON object. You need to parse this JSON to find the video data.
 
-Look for a path within the JSON object similar to \`props.pageProps.videoData.video_versions[0].url\`. The highest quality video is usually the first element in the 'video_versions' array.
+Look for a 'video_versions' array within the JSON. The highest quality video is usually the first element in this array. A common path is \`props.pageProps.videoData.video_versions[0].url\` for posts, but it might differ for Reels. The key is to find the 'video_versions' array and get the URL from its first object.
 
-Also, extract the post caption, which can be found in a path like \`props.pageProps.videoData.caption.text\`.
+Also, extract the post caption, which can often be found in a path like \`props.pageProps.videoData.caption.text\`.
 
 If you cannot find a video URL, return an empty string for the videoUrl field.
 

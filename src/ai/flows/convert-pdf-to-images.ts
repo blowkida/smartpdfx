@@ -14,7 +14,6 @@ import {
   type ConvertPdfToImagesOutput,
 } from '@/lib/types';
 import { PDFDocument } from 'pdf-lib';
-import sharp from 'sharp';
 
 // This is an experimental and simplified approach.
 // A more robust solution would use a dedicated library like pdf-js on the client

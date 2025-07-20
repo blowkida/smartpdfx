@@ -89,13 +89,6 @@ const tools = [
     icon: Users,
     color: "text-green-500",
     href: "/whatsapp-chat-organiser",
-  },
-  {
-    title: "YouTube Video Downloader",
-    description: "Download videos from YouTube.",
-    icon: Youtube,
-    color: "text-red-500",
-    href: "/youtube-video-downloader",
   }
 ];
 

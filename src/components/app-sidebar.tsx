@@ -170,7 +170,7 @@ const VideoTools = () => {
 };
 
 const SocialMediaTools = () => {
-  const isActive = useIsCategoryActive(['/whatsapp-chat-organiser', '/youtube-video-downloader']);
+  const isActive = useIsCategoryActive(['/whatsapp-chat-organiser']);
   const [isOpen, setIsOpen] = useState(isActive);
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
@@ -186,7 +186,6 @@ const SocialMediaTools = () => {
       <CollapsibleContent className="pl-8">
         <SidebarMenu className="py-1 gap-0">
           <SubMenuItem href="/whatsapp-chat-organiser" label="Whatsapp Chat Organiser" />
-          <SubMenuItem href="/youtube-video-downloader" label="YouTube Video Downloader" />
         </SidebarMenu>
       </CollapsibleContent>
     </Collapsible>

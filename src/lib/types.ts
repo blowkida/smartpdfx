@@ -1,3 +1,4 @@
+
 import { z } from 'zod';
 
 export const ConvertImagesToPdfInputSchema = z.object({
@@ -204,34 +205,4 @@ export const OrganiseWhatsappChatOutputSchema = z.object({
 });
 export type OrganiseWhatsappChatOutput = z.infer<
   typeof OrganiseWhatsappChatOutputSchema
->;
-
-export const YoutubeVideoDownloaderInputSchema = z.object({
-  videoUrl: z.string().url().describe('The URL of the YouTube video.'),
-  itag: z.number().optional().describe('The itag of the format to download.'),
-});
-export type YoutubeVideoDownloaderInput = z.infer<
-  typeof YoutubeVideoDownloaderInputSchema
->;
-
-const VideoFormatSchema = z.object({
-  itag: z.number(),
-  qualityLabel: z.string().nullable(),
-  container: z.string().nullable(),
-  hasVideo: z.boolean(),
-  hasAudio: z.boolean(),
-  mimeType: z.string().nullable(),
-});
-
-export const YoutubeVideoDownloaderOutputSchema = z.object({
-  videoDetails: z.object({
-    title: z.string(),
-    author: z.string(),
-    thumbnail: z.string(),
-  }),
-  formats: z.array(VideoFormatSchema),
-  videoDataUri: z.string().optional(),
-});
-export type YoutubeVideoDownloaderOutput = z.infer<
-  typeof YoutubeVideoDownloaderOutputSchema
 >;

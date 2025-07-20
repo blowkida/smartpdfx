@@ -1,4 +1,3 @@
-
 import { z } from 'zod';
 
 export const ConvertImagesToPdfInputSchema = z.object({
@@ -207,4 +206,18 @@ export type OrganiseWhatsappChatOutput = z.infer<
   typeof OrganiseWhatsappChatOutputSchema
 >;
 
-    
+export const InstagramVideoDownloaderInputSchema = z.object({
+  postUrl: z.string().url().describe('The URL of the Instagram post.'),
+});
+export type InstagramVideoDownloaderInput = z.infer<
+  typeof InstagramVideoDownloaderInputSchema
+>;
+
+export const InstagramVideoDownloaderOutputSchema = z.object({
+  videoUrl: z.string().url().describe('The direct URL to the video file.'),
+  videoDataUri: z.string().describe('The video file as a data URI.'),
+  caption: z.string().optional().describe('The caption of the Instagram post.'),
+});
+export type InstagramVideoDownloaderOutput = z.infer<
+  typeof InstagramVideoDownloaderOutputSchema
+>;

@@ -2,7 +2,7 @@
 "use client";
 
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion, ArrowDownUp, ShieldOff, LockOpen, Users, Type } from "lucide-react";
+import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion, ArrowDownUp, ShieldOff, LockOpen, Users, Type, Share2 } from "lucide-react";
 import Link from "next/link";
 
 const tools = [
@@ -67,7 +67,7 @@ const tools = [
     description: "Mask Aadhar card for safety.",
     icon: ShieldOff,
     color: "text-pink-500",
-    href: "/mask-aadhar",
+    href: "/unmask-aadhar",
   },
     {
     title: "Face Swap",
@@ -89,6 +89,13 @@ const tools = [
     icon: Users,
     color: "text-green-500",
     href: "/whatsapp-chat-organiser",
+  },
+   {
+    title: "Instagram Video Downloader",
+    description: "Download videos from Instagram.",
+    icon: Share2,
+    color: "text-red-500",
+    href: "/instagram-video-downloader",
   }
 ];
 

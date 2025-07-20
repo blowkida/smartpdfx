@@ -75,13 +75,13 @@ const ImageTools = () => {
 };
 
 const PDFTools = () => {
-    const isActive = useIsCategoryActive(['/compress-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/protect-pdf', '/unlock-pdf', '/mask-aadhar']);
+    const isActive = useIsCategoryActive(['/compress-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/protect-pdf', '/unlock-pdf', '/unmask-aadhar']);
     const [isOpen, setIsOpen] = useState(isActive);
 
     const isOrganiseActive = useIsCategoryActive(['/merge-pdf', '/split-pdf', '/rotate-pdf']);
     const [isOrganiseOpen, setIsOrganiseOpen] = useState(isOrganiseActive);
     
-    const isSecurityActive = useIsCategoryActive(['/protect-pdf', '/unlock-pdf', '/mask-aadhar']);
+    const isSecurityActive = useIsCategoryActive(['/protect-pdf', '/unlock-pdf', '/unmask-aadhar']);
     const [isSecurityOpen, setIsSecurityOpen] = useState(isSecurityActive);
 
     const isCompressActive = useIsCategoryActive(['/compress-pdf']);
@@ -133,7 +133,7 @@ const PDFTools = () => {
                            <SidebarMenu className="py-1 gap-0">
                                 <SubMenuItem href="/protect-pdf" label="Protect PDF" isSubItem />
                                 <SubMenuItem href="/unlock-pdf" label="Unlock PDF" isSubItem />
-                                <SubMenuItem href="/mask-aadhar" label="Mask Aadhar" isSubItem />
+                                <SubMenuItem href="/unmask-aadhar" label="Mask Aadhar" isSubItem />
                            </SidebarMenu>
                         </CollapsibleContent>
                     </Collapsible>
@@ -169,7 +169,7 @@ const VideoTools = () => {
 };
 
 const SocialMediaTools = () => {
-  const isActive = useIsCategoryActive(['/whatsapp-chat-organiser']);
+  const isActive = useIsCategoryActive(['/whatsapp-chat-organiser', '/instagram-video-downloader']);
   const [isOpen, setIsOpen] = useState(isActive);
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
@@ -185,7 +185,7 @@ const SocialMediaTools = () => {
       <CollapsibleContent className="pl-8">
         <SidebarMenu className="py-1 gap-0">
           <SubMenuItem href="/whatsapp-chat-organiser" label="Whatsapp Chat Organiser" />
-          <SubMenuItem href="#" label="Instagram Video Downloader" />
+          <SubMenuItem href="/instagram-video-downloader" label="Instagram Video Downloader" />
           <SubMenuItem href="#" label="YouTube Video Downloader" />
           <SubMenuItem href="#" label="YouTube Video To MP3" />
         </SidebarMenu>

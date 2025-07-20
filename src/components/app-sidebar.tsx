@@ -28,6 +28,7 @@ import {
   RotateCcw,
   Minimize2,
   Type,
+  Share2,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -167,6 +168,31 @@ const VideoTools = () => {
   );
 };
 
+const SocialMediaTools = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <Collapsible open={isOpen} onOpenChange={setIsOpen}>
+      <SidebarMenuItem>
+        <CollapsibleTrigger asChild>
+          <SidebarMenuButton variant="ghost" className="w-full justify-start">
+            <Share2 className="w-5 h-5" />
+            <span>Social Media</span>
+            <ChevronDown className={cn("ml-auto h-4 w-4 transition-transform", isOpen && "rotate-180")} />
+          </SidebarMenuButton>
+        </CollapsibleTrigger>
+      </SidebarMenuItem>
+      <CollapsibleContent className="pl-8">
+        <SidebarMenu className="py-1 gap-0">
+          <SubMenuItem href="#" label="Whatsapp Chat Organised" />
+          <SubMenuItem href="#" label="Instagram Video Downloader" />
+          <SubMenuItem href="#" label="YouTube Video Downloader" />
+          <SubMenuItem href="#" label="YouTube Video To MP3" />
+        </SidebarMenu>
+      </CollapsibleContent>
+    </Collapsible>
+  );
+};
+
 const SubMenuItem = ({ href, label, icon: Icon, hasSubmenu, isOpen, isActive, isSub, isSubItem }: { href: string; label: string; icon?: any; hasSubmenu?: boolean; isOpen?: boolean; isActive?:boolean; isSub?: boolean; isSubItem?: boolean;}) => {
     const isLinkActive = useIsActive(href);
 
@@ -229,6 +255,7 @@ export function AppSidebar() {
           <ImageTools />
           <PDFTools />
           <VideoTools />
+          <SocialMediaTools />
 
         </SidebarMenu>
       </SidebarContent>

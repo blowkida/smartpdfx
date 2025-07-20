@@ -26,7 +26,7 @@ export async function organiseWhatsappChat(
 
 const organiseWhatsappChatPrompt = ai.definePrompt({
   name: 'organiseWhatsappChatPrompt',
-  input: { schema: OrganiseWhatsappChatInputSchema },
+  input: { schema: z.object({ chatContent: z.string() }) },
   output: { schema: OrganiseWhatsappChatOutputSchema },
   prompt: `You are an expert chat analyst. Your task is to analyze the provided WhatsApp chat export and provide a structured summary.
 
@@ -56,36 +56,33 @@ const organiseWhatsappChatFlow = ai.defineFlow(
     outputSchema: OrganiseWhatsappChatOutputSchema,
   },
   async (input) => {
-    let { chatContent, removeLinks, removeMedia, removeLocations } = input;
+    const { chatContent, removeLinks, removeMedia, removeLocations } = input;
 
     // Pre-process the content based on user selections
-    if (removeLinks) {
-      // Basic URL regex
-      const urlRegex = /https?:\/\/[^\s]+/g;
-      chatContent = chatContent.replace(urlRegex, '[link removed]');
-    }
+    const urlRegex = /https?:\/\/[^\s]+/g;
+    const mediaRegex = /<image omitted>|<video omitted>|<audio omitted>|<sticker omitted>|<document omitted>|<GIF omitted>/g;
+    const locationRegex = /📍 Live location shared|📍 Location - [^\n]+/g;
 
-    if (removeMedia) {
-      // Regex for WhatsApp media omission tags
-      const mediaRegex = /<image omitted>|<video omitted>|<audio omitted>|<sticker omitted>|<document omitted>|<GIF omitted>/g;
-      chatContent = chatContent.replace(mediaRegex, '');
-    }
-    
-    if (removeLocations) {
-      // Regex for live location and static location messages
-      const locationRegex = /📍 Live location shared|📍 Location - [^\n]+/g;
-      chatContent = chatContent.replace(locationRegex, '');
-    }
+    const lines = chatContent.split('\n');
+    const filteredLines = lines.filter(line => {
+        if (removeLinks && urlRegex.test(line)) {
+            return false;
+        }
+        if (removeMedia && mediaRegex.test(line)) {
+            return false;
+        }
+        if (removeLocations && locationRegex.test(line)) {
+            return false;
+        }
+        return true;
+    });
 
-    // Filter out now-empty lines
-    chatContent = chatContent.split('\n').filter(line => line.trim() !== '').join('\n');
+    const cleanedContent = filteredLines.join('\n');
 
-    const { output } = await organiseWhatsappChatPrompt({ ...input, chatContent });
+    const { output } = await organiseWhatsappChatPrompt({ chatContent: cleanedContent });
     if (!output) {
       throw new Error('The AI failed to analyze the chat. The content might be in an unsupported format.');
     }
     return output;
   }
 );
-
-    

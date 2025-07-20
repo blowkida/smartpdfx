@@ -83,6 +83,13 @@ const tools = [
     color: "text-lime-500",
     href: "/image-to-text",
   },
+  {
+    title: "WhatsApp Chat Organiser",
+    description: "Analyse your WhatsApp chats.",
+    icon: Users,
+    color: "text-green-500",
+    href: "/whatsapp-chat-organiser",
+  }
 ];
 
 export default function Home() {

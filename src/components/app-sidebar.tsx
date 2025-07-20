@@ -169,12 +169,13 @@ const VideoTools = () => {
 };
 
 const SocialMediaTools = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const isActive = useIsCategoryActive(['/whatsapp-chat-organiser']);
+  const [isOpen, setIsOpen] = useState(isActive);
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
       <SidebarMenuItem>
         <CollapsibleTrigger asChild>
-          <SidebarMenuButton variant="ghost" className="w-full justify-start">
+          <SidebarMenuButton variant="ghost" className="w-full justify-start" isActive={isActive}>
             <Share2 className="w-5 h-5" />
             <span>Social Media</span>
             <ChevronDown className={cn("ml-auto h-4 w-4 transition-transform", isOpen && "rotate-180")} />
@@ -183,7 +184,7 @@ const SocialMediaTools = () => {
       </SidebarMenuItem>
       <CollapsibleContent className="pl-8">
         <SidebarMenu className="py-1 gap-0">
-          <SubMenuItem href="#" label="Whatsapp Chat Organised" />
+          <SubMenuItem href="/whatsapp-chat-organiser" label="Whatsapp Chat Organiser" />
           <SubMenuItem href="#" label="Instagram Video Downloader" />
           <SubMenuItem href="#" label="YouTube Video Downloader" />
           <SubMenuItem href="#" label="YouTube Video To MP3" />

@@ -166,3 +166,38 @@ export const ImageToTextOutputSchema = z.object({
   text: z.string().describe('The extracted text from the image.'),
 });
 export type ImageToTextOutput = z.infer<typeof ImageToTextOutputSchema>;
+
+
+export const OrganiseWhatsappChatInputSchema = z.object({
+  chatContent: z
+    .string()
+    .describe('The full text content of the exported WhatsApp chat file.'),
+});
+export type OrganiseWhatsappChatInput = z.infer<
+  typeof OrganiseWhatsappChatInputSchema
+>;
+
+export const OrganiseWhatsappChatOutputSchema = z.object({
+  summary: z.string().describe('A brief summary of the conversation.'),
+  participants: z
+    .array(z.string())
+    .describe('A list of all chat participant names.'),
+  keyTopics: z
+    .array(z.string())
+    .describe('An array of the top 5 most discussed topics.'),
+  statistics: z.object({
+    totalMessages: z.number().describe('Total number of messages in the chat.'),
+    messagesByParticipant: z
+      .record(z.string(), z.number())
+      .describe('An object mapping participant names to their message count.'),
+    mediaSharedCount: z
+      .number()
+      .describe('The total number of media items shared.'),
+    mostActiveDay: z
+      .string()
+      .describe('The date with the most messages (YYYY-MM-DD).'),
+  }),
+});
+export type OrganiseWhatsappChatOutput = z.infer<
+  typeof OrganiseWhatsappChatOutputSchema
+>;

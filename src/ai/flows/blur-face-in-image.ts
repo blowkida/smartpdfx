@@ -39,7 +39,7 @@ const locateFacesPrompt = ai.definePrompt({
   model: 'googleai/gemini-2.0-flash',
   input: {schema: z.object({imageUri: z.string()})},
   output: {schema: FaceLocationsSchema},
-  prompt: `You are an expert at finding human faces in images. Find the bounding box of every face in the image. Provide the exact pixel coordinates (x, y, width, height) for each bounding box. If you do not find any faces, return an empty array.
+  prompt: `You are an expert at finding human faces in images. Find the bounding box of every face in the image. Provide the exact pixel coordinates (x, y, width, height) for each bounding box, ensuring the box covers the entire face. If you do not find any faces, return an empty array.
   
 Image: {{media url=imageUri}}`,
 });
@@ -67,21 +67,37 @@ const blurFaceInImageFlow = ai.defineFlow(
     );
     const image = sharp(imageBuffer);
     const metadata = await image.metadata();
+    
+    if (!metadata.width || !metadata.height) {
+        throw new Error("Could not read image dimensions.");
+    }
 
     const composites = await Promise.all(
         faceLocations.map(async (loc) => {
+            // Add padding to the bounding box to ensure full coverage
+            const paddingX = loc.width * 0.15;
+            const paddingY = loc.height * 0.15;
+
             const region = {
-                left: Math.round(loc.x),
-                top: Math.round(loc.y),
-                width: Math.round(loc.width),
-                height: Math.round(loc.height),
+                left: Math.max(0, Math.round(loc.x - paddingX)),
+                top: Math.max(0, Math.round(loc.y - paddingY)),
+                width: Math.min(metadata.width!, Math.round(loc.width + paddingX * 2)),
+                height: Math.min(metadata.height!, Math.round(loc.height + paddingY * 2)),
             };
-            
+
+            // Clamp region to image boundaries
+            if (region.left + region.width > metadata.width!) {
+                region.width = metadata.width! - region.left;
+            }
+            if (region.top + region.height > metadata.height!) {
+                region.height = metadata.height! - region.top;
+            }
+
             // Extract the face, blur it, and prepare for compositing
             const blurredFaceBuffer = await image
                 .clone()
                 .extract(region)
-                .blur(30) // Adjust blur intensity as needed
+                .blur(50) // Increased blur intensity
                 .toBuffer();
             
             return {

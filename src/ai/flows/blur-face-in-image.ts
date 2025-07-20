@@ -65,7 +65,11 @@ const blurFaceInImageFlow = ai.defineFlow(
       imageUri.substring(imageUri.indexOf(',') + 1),
       'base64'
     );
-    const image = sharp(imageBuffer);
+    let image = sharp(imageBuffer);
+
+    // To prevent issues with compositing on formats without alpha, convert to png first
+    const pngImageBuffer = await image.png().toBuffer();
+    image = sharp(pngImageBuffer);
 
     const composites = await Promise.all(
       faceLocations.map(async loc => {
@@ -80,7 +84,7 @@ const blurFaceInImageFlow = ai.defineFlow(
         const blurredFaceBuffer = await image
           .clone()
           .extract(region)
-          .blur(50)
+          .blur(50) 
           .toBuffer();
 
         // Create a circular/elliptical mask
@@ -88,16 +92,16 @@ const blurFaceInImageFlow = ai.defineFlow(
         const ry = region.height / 2;
         const ellipseSvg = `<svg><ellipse cx="${rx}" cy="${ry}" rx="${rx}" ry="${ry}"/></svg>`;
         const maskBuffer = Buffer.from(ellipseSvg);
-
+        
         // Composite the blurred face with the circular mask
         const maskedBlurredFace = await sharp(blurredFaceBuffer)
           .composite([
             {
               input: maskBuffer,
-              blend: 'in', // This applies the mask
+              blend: 'in', // This applies the mask, keeping only the elliptical part of the blurred face
             },
           ])
-          .png() // must be png to support transparency
+          .png() // Ensure output is PNG to support transparency
           .toBuffer();
         
         return {
@@ -110,7 +114,6 @@ const blurFaceInImageFlow = ai.defineFlow(
 
     const blurredImageBuffer = await image
       .composite(composites)
-      .toFormat('png')
       .toBuffer();
 
     const blurredImageUri = `data:image/png;base64,${blurredImageBuffer.toString(

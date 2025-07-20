@@ -56,10 +56,36 @@ const organiseWhatsappChatFlow = ai.defineFlow(
     outputSchema: OrganiseWhatsappChatOutputSchema,
   },
   async (input) => {
-    const { output } = await organiseWhatsappChatPrompt(input);
+    let { chatContent, removeLinks, removeMedia, removeLocations } = input;
+
+    // Pre-process the content based on user selections
+    if (removeLinks) {
+      // Basic URL regex
+      const urlRegex = /https?:\/\/[^\s]+/g;
+      chatContent = chatContent.replace(urlRegex, '[link removed]');
+    }
+
+    if (removeMedia) {
+      // Regex for WhatsApp media omission tags
+      const mediaRegex = /<image omitted>|<video omitted>|<audio omitted>|<sticker omitted>|<document omitted>|<GIF omitted>/g;
+      chatContent = chatContent.replace(mediaRegex, '');
+    }
+    
+    if (removeLocations) {
+      // Regex for live location and static location messages
+      const locationRegex = /📍 Live location shared|📍 Location - [^\n]+/g;
+      chatContent = chatContent.replace(locationRegex, '');
+    }
+
+    // Filter out now-empty lines
+    chatContent = chatContent.split('\n').filter(line => line.trim() !== '').join('\n');
+
+    const { output } = await organiseWhatsappChatPrompt({ ...input, chatContent });
     if (!output) {
       throw new Error('The AI failed to analyze the chat. The content might be in an unsupported format.');
     }
     return output;
   }
 );
+
+    

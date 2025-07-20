@@ -187,7 +187,6 @@ const SocialMediaTools = () => {
         <SidebarMenu className="py-1 gap-0">
           <SubMenuItem href="/whatsapp-chat-organiser" label="Whatsapp Chat Organiser" />
           <SubMenuItem href="/youtube-video-downloader" label="YouTube Video Downloader" />
-          <SubMenuItem href="#" label="YouTube Video To MP3" />
         </SidebarMenu>
       </CollapsibleContent>
     </Collapsible>

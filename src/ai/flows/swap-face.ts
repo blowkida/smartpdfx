@@ -39,7 +39,7 @@ const swapFaceFlow = ai.defineFlow(
         {media: {url: targetImageUri}},
       ],
       config: {
-        responseModalities: ['IMAGE'],
+        responseModalities: ['TEXT', 'IMAGE'],
         safetySettings: [
           {
             category: 'HARM_CATEGORY_DANGEROUS_CONTENT',

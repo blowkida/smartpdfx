@@ -58,26 +58,46 @@ const organiseWhatsappChatFlow = ai.defineFlow(
   async (input) => {
     const { chatContent, removeLinks, removeMedia, removeLocations } = input;
 
-    // Pre-process the content based on user selections
+    // Regex to detect the start of a new message in a WhatsApp chat export.
+    // Handles formats like "M/D/YY, H:MM - ..." or "MM/DD/YY, HH:MM - ..."
+    const messageStartRegex = /^\d{1,2}\/\d{1,2}\/\d{2,4},\s\d{1,2}:\d{2}\s-\s/;
+    
     const urlRegex = /https?:\/\/[^\s]+/g;
     const mediaRegex = /<image omitted>|<video omitted>|<audio omitted>|<sticker omitted>|<document omitted>|<GIF omitted>/g;
     const locationRegex = /📍 Live location shared|📍 Location - [^\n]+/g;
 
     const lines = chatContent.split('\n');
-    const filteredLines = lines.filter(line => {
-        if (removeLinks && urlRegex.test(line)) {
+    const messages: string[] = [];
+    let currentMessage = '';
+
+    // Group lines into complete messages
+    for (const line of lines) {
+      if (messageStartRegex.test(line) && currentMessage !== '') {
+        messages.push(currentMessage);
+        currentMessage = line;
+      } else {
+        currentMessage += (currentMessage ? '\n' : '') + line;
+      }
+    }
+    if (currentMessage !== '') {
+      messages.push(currentMessage);
+    }
+    
+    // Filter out entire messages if they match the criteria
+    const filteredMessages = messages.filter(message => {
+        if (removeLinks && urlRegex.test(message)) {
             return false;
         }
-        if (removeMedia && mediaRegex.test(line)) {
+        if (removeMedia && mediaRegex.test(message)) {
             return false;
         }
-        if (removeLocations && locationRegex.test(line)) {
+        if (removeLocations && locationRegex.test(message)) {
             return false;
         }
         return true;
     });
 
-    const cleanedContent = filteredLines.join('\n');
+    const cleanedContent = filteredMessages.join('\n');
 
     const { output } = await organiseWhatsappChatPrompt({ chatContent: cleanedContent });
     if (!output) {

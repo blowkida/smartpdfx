@@ -2,7 +2,7 @@
 "use client";
 
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion, ArrowDownUp, ShieldOff, LockOpen, Users } from "lucide-react";
+import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion, ArrowDownUp, ShieldOff, LockOpen, Users, Type } from "lucide-react";
 import Link from "next/link";
 
 const tools = [
@@ -75,6 +75,13 @@ const tools = [
     icon: Users,
     color: "text-teal-500",
     href: "/face-swap",
+  },
+  {
+    title: "Image to Text",
+    description: "Extract text from an image.",
+    icon: Type,
+    color: "text-lime-500",
+    href: "/image-to-text",
   },
 ];
 

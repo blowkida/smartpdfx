@@ -27,6 +27,7 @@ import {
   Scissors,
   RotateCcw,
   Minimize2,
+  Type,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -44,7 +45,7 @@ const useIsCategoryActive = (paths: string[]) => {
 }
 
 const ImageTools = () => {
-  const isActive = useIsCategoryActive(['/jpg-to-pdf', '/compress-image', '/blur-face', '/face-swap']);
+  const isActive = useIsCategoryActive(['/jpg-to-pdf', '/compress-image', '/blur-face', '/face-swap', '/image-to-text']);
   const [isOpen, setIsOpen] = useState(isActive);
 
   return (
@@ -65,6 +66,7 @@ const ImageTools = () => {
           <SubMenuItem href="#" label="Images to 30kb" />
           <SubMenuItem href="/blur-face" label="Blur Face" />
           <SubMenuItem href="/face-swap" label="Face Swap" />
+          <SubMenuItem href="/image-to-text" label="Image to Text" />
         </SidebarMenu>
       </CollapsibleContent>
     </Collapsible>

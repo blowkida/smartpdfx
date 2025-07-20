@@ -338,8 +338,10 @@ export default function ESignPage() {
                                             key={ps.id}
                                             src={signature!}
                                             alt="Placed signature"
+                                            width={ps.width}
+                                            height={ps.height}
                                             className="absolute cursor-pointer"
-                                            style={{ left: ps.x, top: ps.y, width: ps.width, height: ps.height }}
+                                            style={{ left: ps.x, top: ps.y }}
                                             onClick={() => setPlacedSignatures(prev => prev.filter(p => p.id !== ps.id))}
                                         />
                                     ))}
@@ -389,5 +391,3 @@ export default function ESignPage() {
         </main>
     )
 }
-
-    

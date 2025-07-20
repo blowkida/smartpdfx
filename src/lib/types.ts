@@ -1,3 +1,4 @@
+
 import { z } from 'zod';
 
 export const ConvertImagesToPdfInputSchema = z.object({
@@ -112,3 +113,21 @@ export const ProtectPdfOutputSchema = z.object({
     ),
 });
 export type ProtectPdfOutput = z.infer<typeof ProtectPdfOutputSchema>;
+
+
+export const BlurFaceInImageInputSchema = z.object({
+  imageUri: z
+    .string()
+    .describe(
+      "An image as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+    ),
+});
+export type BlurFaceInImageInput = z.infer<typeof BlurFaceInImageInputSchema>;
+
+export const BlurFaceInImageOutputSchema = z.object({
+  blurredImageUri: z.string().describe('The image with blurred faces as a data URI.'),
+  faceCount: z.number().describe('The number of faces detected and blurred.'),
+});
+export type BlurFaceInImageOutput = z.infer<
+  typeof BlurFaceInImageOutputSchema
+>;

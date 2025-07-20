@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Image from "next/image";
 import SignatureCanvas from 'react-signature-canvas';
 import { Card, CardContent } from "@/components/ui/card";
@@ -10,10 +10,10 @@ import { Input } from "@/components/ui/input";
 import { UploadCloud, FileDown, Loader2, RefreshCw, Pen, Type, Eraser, Check, Undo, Wand2, FileSignature } from "lucide-react";
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { convertPdfToImages } from '@/ai/flows/convert-pdf-to-images';
 import { eSignPdf } from '@/ai/flows/e-sign-pdf';
 import type { ESignPdfInput, SignaturePlacement } from '@/lib/types';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
+import * as pdfjsLib from 'pdfjs-dist';
 
 type Stage = 'upload' | 'sign' | 'place' | 'download';
 type SignatureMode = 'draw' | 'type' | 'upload';
@@ -41,6 +41,10 @@ export default function ESignPage() {
 
     const sigCanvas = useRef<SignatureCanvas>(null);
     const { toast } = useToast();
+    
+    useEffect(() => {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.mjs`;
+    }, []);
 
     const fileToDataUri = (file: File): Promise<string> => {
         return new Promise((resolve, reject) => {
@@ -50,6 +54,15 @@ export default function ESignPage() {
             reader.readAsDataURL(file);
         });
     };
+    
+    const arrayBufferFromFile = (file: File): Promise<ArrayBuffer> => {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = (event) => resolve(event.target?.result as ArrayBuffer);
+            reader.onerror = (error) => reject(error);
+            reader.readAsArrayBuffer(file);
+        });
+    }
 
     const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         if (event.target.files && event.target.files[0]) {
@@ -62,20 +75,43 @@ export default function ESignPage() {
         }
     };
     
+    const renderPdfToImages = async (pdfFile: File) => {
+        const images: string[] = [];
+        const dimensions: {width: number, height: number}[] = [];
+        const pdfData = await arrayBufferFromFile(pdfFile);
+        const pdf = await pdfjsLib.getDocument({ data: pdfData }).promise;
+
+        for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const viewport = page.getViewport({ scale: 1.5 });
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+            canvas.height = viewport.height;
+            canvas.width = viewport.width;
+
+            if (context) {
+                await page.render({ canvasContext: context, viewport: viewport }).promise;
+                images.push(canvas.toDataURL('image/png'));
+                dimensions.push({ width: viewport.width, height: viewport.height });
+            }
+        }
+        return { images, dimensions };
+    };
+
     const handlePdfUpload = async () => {
         if (!file) return;
         setIsLoading(true);
         try {
-            const pdfUri = await fileToDataUri(file);
-            const result = await convertPdfToImages({ pdfUri });
-            if (result && result.imageUris.length > 0) {
-                setPdfImages(result.imageUris);
-                setPageDimensions(result.pageDimensions);
+            const { images, dimensions } = await renderPdfToImages(file);
+            if (images.length > 0) {
+                setPdfImages(images);
+                setPageDimensions(dimensions);
                 setStage('sign');
             } else {
                 throw new Error("Failed to render PDF pages.");
             }
         } catch (error: any) {
+            console.error("PDF Rendering failed", error);
             toast({ title: "Error processing PDF", description: error.message || "Could not convert PDF to images.", variant: "destructive" });
         } finally {
             setIsLoading(false);
@@ -150,23 +186,29 @@ export default function ESignPage() {
         setIsLoading(true);
         try {
             const pdfUri = await fileToDataUri(file);
-            const placements: SignaturePlacement[] = placedSignatures.map(ps => {
-                const pageDim = pageDimensions[ps.pageIndex];
+            // We need original PDF dimensions, so we reload it.
+            const pdfData = await arrayBufferFromFile(file);
+            const pdf = await pdfjsLib.getDocument({ data: pdfData }).promise;
+
+            const placements: SignaturePlacement[] = await Promise.all(placedSignatures.map(async (ps) => {
+                const page = await pdf.getPage(ps.pageIndex + 1);
+                const originalViewport = page.getViewport({ scale: 1.0 });
+
                 const imageEl = document.getElementById(`pdf-page-${ps.pageIndex}`) as HTMLImageElement;
-                if (!imageEl || !pageDim) return null;
+                if (!imageEl) return null;
 
-                // Scale coordinates from rendered image size to original PDF page size
-                const scaleX = pageDim.width / imageEl.clientWidth;
-                const scaleY = pageDim.height / imageEl.clientHeight;
-
+                const renderedWidth = imageEl.clientWidth;
+                const scale = originalViewport.width / renderedWidth;
+                
                 return {
                     pageIndex: ps.pageIndex,
-                    x: ps.x * scaleX,
-                    y: ps.y * scaleY,
-                    width: ps.width * scaleX,
-                    height: ps.height * scaleY
+                    x: ps.x * scale,
+                    y: ps.y * scale,
+                    width: ps.width * scale,
+                    height: ps.height * scale,
                 };
-            }).filter((p): p is SignaturePlacement => p !== null);
+            })).then(results => results.filter((p): p is SignaturePlacement => p !== null));
+
 
             const input: ESignPdfInput = { pdfUri, signatureImageUri: signature, placements };
             const result = await eSignPdf(input);
@@ -347,3 +389,5 @@ export default function ESignPage() {
         </main>
     )
 }
+
+    

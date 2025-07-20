@@ -207,20 +207,6 @@ export type OrganiseWhatsappChatOutput = z.infer<
   typeof OrganiseWhatsappChatOutputSchema
 >;
 
-export const ConvertPdfToImagesInputSchema = z.object({
-  pdfUri: z.string().describe("The PDF file as a data URI."),
-});
-export type ConvertPdfToImagesInput = z.infer<typeof ConvertPdfToImagesInputSchema>;
-
-export const ConvertPdfToImagesOutputSchema = z.object({
-  imageUris: z.array(z.string()).describe("An array of image data URIs, one for each page of the PDF."),
-  pageDimensions: z.array(z.object({
-    width: z.number(),
-    height: z.number(),
-  })).describe("An array of page dimensions.")
-});
-export type ConvertPdfToImagesOutput = z.infer<typeof ConvertPdfToImagesOutputSchema>;
-
 const SignaturePlacementSchema = z.object({
   pageIndex: z.number().describe("The 0-based index of the page to place the signature on."),
   x: z.number().describe("The x-coordinate for the signature placement."),
@@ -228,6 +214,7 @@ const SignaturePlacementSchema = z.object({
   width: z.number().describe("The width of the signature."),
   height: z.number().describe("The height of the signature."),
 });
+export type SignaturePlacement = z.infer<typeof SignaturePlacementSchema>;
 
 export const ESignPdfInputSchema = z.object({
   pdfUri: z.string().describe("The PDF file to be signed as a data URI."),
@@ -240,3 +227,5 @@ export const ESignPdfOutputSchema = z.object({
   signedPdfUri: z.string().describe("The signed PDF as a data URI."),
 });
 export type ESignPdfOutput = z.infer<typeof ESignPdfOutputSchema>;
+
+    

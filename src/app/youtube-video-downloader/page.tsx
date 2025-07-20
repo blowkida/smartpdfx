@@ -20,6 +20,7 @@ export default function YoutubeVideoDownloaderPage() {
   const [isDownloading, setIsDownloading] = useState(false);
   const [selectedItag, setSelectedItag] = useState<number | null>(null);
   const [result, setResult] = useState<Omit<YoutubeVideoDownloaderOutput, 'videoDataUri'> | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
 
   const handleGetVideoInfo = async () => {
@@ -34,6 +35,7 @@ export default function YoutubeVideoDownloaderPage() {
 
     setIsLoading(true);
     setResult(null);
+    setError(null);
     try {
       const input: YoutubeVideoDownloaderInput = { videoUrl: url };
       const infoResult = await getYoutubeVideoInfo(input);
@@ -43,13 +45,9 @@ export default function YoutubeVideoDownloaderPage() {
       } else {
         throw new Error('Could not retrieve video information.');
       }
-    } catch (error: any) {
-      console.error('Get info failed:', error);
-      toast({
-        title: 'An Error Occurred',
-        description: error.message || 'Something went wrong. The video may be private, age-restricted, or unavailable.',
-        variant: 'destructive',
-      });
+    } catch (e: any) {
+      console.error('Get info failed:', e);
+      setError(e.message || 'Something went wrong. The video may be private, age-restricted, or unavailable.');
     } finally {
       setIsLoading(false);
     }
@@ -97,6 +95,7 @@ export default function YoutubeVideoDownloaderPage() {
     setResult(null);
     setIsLoading(false);
     setIsDownloading(false);
+    setError(null);
   };
 
   return (
@@ -131,13 +130,26 @@ export default function YoutubeVideoDownloaderPage() {
                     ) : 'Get Info'}
                   </Button>
                 </div>
-                <Alert variant="default" className="mt-4">
-                  <AlertCircle className="h-4 w-4" />
-                  <AlertTitle>Usage Notice</AlertTitle>
-                  <AlertDescription>
-                    This tool should be used for personal and fair use purposes only. Please respect copyright laws.
-                  </AlertDescription>
-                </Alert>
+                
+                {error && (
+                   <Alert variant="destructive">
+                     <AlertCircle className="h-4 w-4" />
+                     <AlertTitle>Error Fetching Video</AlertTitle>
+                     <AlertDescription>
+                       {error}
+                     </AlertDescription>
+                   </Alert>
+                )}
+                
+                {!error && (
+                    <Alert variant="default">
+                      <AlertCircle className="h-4 w-4" />
+                      <AlertTitle>Usage Notice</AlertTitle>
+                      <AlertDescription>
+                        This tool should be used for personal and fair use purposes only. Please respect copyright laws.
+                      </AlertDescription>
+                    </Alert>
+                )}
               </div>
             )}
             

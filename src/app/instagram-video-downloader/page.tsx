@@ -43,7 +43,7 @@ export default function InstagramVideoDownloaderPage() {
       console.error('Download failed:', error);
       toast({
         title: 'An Error Occurred',
-        description: error.message || 'Something went wrong. The post may be private or not contain a video.',
+        description: error.message || 'Something went wrong. The post may be private, not contain a video, or you may be rate-limited.',
         variant: 'destructive',
       });
     } finally {

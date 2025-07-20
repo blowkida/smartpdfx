@@ -2,16 +2,16 @@
 "use client";
 
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion, ArrowDownUp, ShieldOff, LockOpen, Users, Type, Share2, Youtube } from "lucide-react";
+import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion, ArrowDownUp, ShieldOff, LockOpen, Users, Type, Share2, Youtube, FileSignature } from "lucide-react";
 import Link from "next/link";
 
 const tools = [
   {
     title: "e-Sign PDF",
     description: "Sign a PDF online.",
-    icon: FileText,
+    icon: FileSignature,
     color: "text-blue-500",
-    href: "#",
+    href: "/e-sign",
   },
   {
     title: "PDF Scanner",

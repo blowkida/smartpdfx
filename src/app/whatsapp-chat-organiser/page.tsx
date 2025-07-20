@@ -106,6 +106,8 @@ export default function WhatsappChatOrganiserPage() {
     }
 
     const { saveAs } = (await import('file-saver'));
+    const chatContent = await fileToText(file);
+    const chatLines = chatContent.split('\n').map(line => new Paragraph(line));
 
     const doc = new Document({
         sections: [{
@@ -157,6 +159,14 @@ export default function WhatsappChatOrganiserPage() {
                     heading: HeadingLevel.HEADING_1,
                 }),
                 ...result.statistics.messagesByParticipant.map(p => new Paragraph({ text: `${p.participant}: ${p.messageCount} messages`, bullet: { level: 0 } })),
+                new Paragraph({ text: "",
+                    children: [new TextRun({break: 1})]
+                }),
+                new Paragraph({
+                    text: "Full Chat Transcript",
+                    heading: HeadingLevel.HEADING_1,
+                }),
+                ...chatLines,
             ],
         }],
     });
@@ -357,3 +367,5 @@ export default function WhatsappChatOrganiserPage() {
     </main>
   );
 }
+
+    

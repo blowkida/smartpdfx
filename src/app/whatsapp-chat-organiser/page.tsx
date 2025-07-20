@@ -98,9 +98,12 @@ export default function WhatsappChatOrganiserPage() {
     setIsAnalyzing(false);
   };
   
-  const chartData = result?.statistics.messagesByParticipant 
-    ? Object.entries(result.statistics.messagesByParticipant).map(([name, messages]) => ({ name, messages })).sort((a,b) => b.messages - a.messages)
-    : [];
+  const chartData = result?.statistics.messagesByParticipant
+  ? [...result.statistics.messagesByParticipant]
+      .sort((a, b) => b.messageCount - a.messageCount)
+      .map(item => ({ name: item.participant, messages: item.messageCount }))
+  : [];
+
 
   return (
     <main className="flex-1 p-4 md:p-8 space-y-8">

@@ -177,6 +177,11 @@ export type OrganiseWhatsappChatInput = z.infer<
   typeof OrganiseWhatsappChatInputSchema
 >;
 
+const ParticipantMessageCountSchema = z.object({
+    participant: z.string().describe("The name of the participant."),
+    messageCount: z.number().describe("The number of messages sent by the participant.")
+});
+
 export const OrganiseWhatsappChatOutputSchema = z.object({
   summary: z.string().describe('A brief summary of the conversation.'),
   participants: z
@@ -188,8 +193,8 @@ export const OrganiseWhatsappChatOutputSchema = z.object({
   statistics: z.object({
     totalMessages: z.number().describe('Total number of messages in the chat.'),
     messagesByParticipant: z
-      .record(z.string(), z.number())
-      .describe('An object mapping participant names to their message count.'),
+      .array(ParticipantMessageCountSchema)
+      .describe('An array mapping participant names to their message count.'),
     mediaSharedCount: z
       .number()
       .describe('The total number of media items shared.'),

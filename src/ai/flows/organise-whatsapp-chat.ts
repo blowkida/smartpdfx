@@ -41,7 +41,7 @@ Based on the content, provide the following:
 3.  **keyTopics**: An array of the top 5 most discussed topics.
 4.  **statistics**:
     *   **totalMessages**: The total number of messages.
-    *   **messagesByParticipant**: An object where each key is a participant's name and the value is their total message count.
+    *   **messagesByParticipant**: An array of objects, where each object contains 'participant' (string) and 'messageCount' (number).
     *   **mediaSharedCount**: The total count of shared media items (look for patterns like '<image omitted>', '<video omitted>', '<audio omitted>', etc.).
     *   **mostActiveDay**: The date with the highest number of messages, in YYYY-MM-DD format.
 

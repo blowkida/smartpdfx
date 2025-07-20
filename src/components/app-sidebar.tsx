@@ -7,6 +7,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarFooter,
+  SidebarContent,
 } from "@/components/ui/sidebar";
 import {
   Collapsible,
@@ -14,101 +15,229 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import {
-  FileText,
   Home,
   Settings,
-  FileImage,
-  ArrowDownUp,
+  Image as ImageIcon,
   ChevronDown,
-  ShieldOff,
-  LockOpen,
-  ShieldQuestion,
+  ShieldCheck,
+  FileText,
+  Video,
+  FileCog,
+  FilePlus,
+  Scissors,
+  RotateCcw,
+  Minimize2,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
+const useIsActive = (path: string) => {
+    const pathname = usePathname();
+    return pathname === path;
+}
+
+const useIsCategoryActive = (paths: string[]) => {
+    const pathname = usePathname();
+    return paths.some(path => pathname.startsWith(path));
+}
+
+const ImageTools = () => {
+  const isActive = useIsCategoryActive(['/jpg-to-pdf', '/compress-image']);
+  const [isOpen, setIsOpen] = useState(isActive);
+
+  return (
+    <Collapsible open={isOpen} onOpenChange={setIsOpen}>
+      <SidebarMenuItem>
+        <CollapsibleTrigger asChild>
+          <SidebarMenuButton variant="ghost" className="w-full justify-start" isActive={isActive}>
+            <ImageIcon className="w-5 h-5" />
+            <span>Images</span>
+            <ChevronDown className={cn("ml-auto h-4 w-4 transition-transform", isOpen && "rotate-180")} />
+          </SidebarMenuButton>
+        </CollapsibleTrigger>
+      </SidebarMenuItem>
+      <CollapsibleContent className="pl-8">
+        <SidebarMenu className="py-1 gap-0">
+          <SubMenuItem href="/jpg-to-pdf" label="JPG to PDF" />
+          <SubMenuItem href="/compress-image" label="Images to 100kb" />
+          <SubMenuItem href="#" label="Images to 30kb" />
+          <SubMenuItem href="#" label="Blur Face" />
+        </SidebarMenu>
+      </CollapsibleContent>
+    </Collapsible>
+  );
+};
+
+const PDFTools = () => {
+    const isActive = useIsCategoryActive(['/compress-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/protect-pdf', '/unlock-pdf', '/mask-aadhar']);
+    const [isOpen, setIsOpen] = useState(isActive);
+
+    const isOrganiseActive = useIsCategoryActive(['/merge-pdf', '/split-pdf', '/rotate-pdf']);
+    const [isOrganiseOpen, setIsOrganiseOpen] = useState(isOrganiseActive);
+    
+    const isSecurityActive = useIsCategoryActive(['/protect-pdf', '/unlock-pdf', '/mask-aadhar']);
+    const [isSecurityOpen, setIsSecurityOpen] = useState(isSecurityActive);
+
+    const isCompressActive = useIsCategoryActive(['/compress-pdf']);
+    const [isCompressOpen, setIsCompressOpen] = useState(isCompressActive);
+
+    return (
+        <Collapsible open={isOpen} onOpenChange={setIsOpen}>
+            <SidebarMenuItem>
+                <CollapsibleTrigger asChild>
+                    <SidebarMenuButton variant="ghost" className="w-full justify-start" isActive={isActive}>
+                        <FileCog className="w-5 h-5" />
+                        <span>PDF Tools</span>
+                        <ChevronDown className={cn("ml-auto h-4 w-4 transition-transform", isOpen && "rotate-180")} />
+                    </SidebarMenuButton>
+                </CollapsibleTrigger>
+            </SidebarMenuItem>
+            <CollapsibleContent className="pl-8">
+                <SidebarMenu className="py-1 gap-0">
+                   {/* Compress */}
+                    <Collapsible open={isCompressOpen} onOpenChange={setIsCompressOpen}>
+                        <CollapsibleTrigger className="w-full">
+                           <SubMenuItem href="#" label="Compress" icon={Minimize2} hasSubmenu isOpen={isCompressOpen} isActive={isCompressActive} isSub />
+                        </CollapsibleTrigger>
+                        <CollapsibleContent className="pl-8">
+                           <SidebarMenu className="py-1 gap-0">
+                                <SubMenuItem href="#" label="Compress PDF" isSubItem/>
+                           </SidebarMenu>
+                        </CollapsibleContent>
+                    </Collapsible>
+                    {/* Organise */}
+                    <Collapsible open={isOrganiseOpen} onOpenChange={setIsOrganiseOpen}>
+                        <CollapsibleTrigger className="w-full">
+                           <SubMenuItem href="#" label="Organise" icon={FilePlus} hasSubmenu isOpen={isOrganiseOpen} isActive={isOrganiseActive} isSub />
+                        </CollapsibleTrigger>
+                        <CollapsibleContent className="pl-8">
+                           <SidebarMenu className="py-1 gap-0">
+                                <SubMenuItem href="#" label="Merge PDF" isSubItem />
+                                <SubMenuItem href="#" label="Split PDF" isSubItem />
+                                <SubMenuItem href="#" label="Rotate PDF" isSubItem />
+                           </SidebarMenu>
+                        </CollapsibleContent>
+                    </Collapsible>
+                     {/* Security */}
+                    <Collapsible open={isSecurityOpen} onOpenChange={setIsSecurityOpen}>
+                        <CollapsibleTrigger className="w-full">
+                           <SubMenuItem href="#" label="Security" icon={ShieldCheck} hasSubmenu isOpen={isSecurityOpen} isActive={isSecurityActive} isSub />
+                        </CollapsibleTrigger>
+                        <CollapsibleContent className="pl-8">
+                           <SidebarMenu className="py-1 gap-0">
+                                <SubMenuItem href="/protect-pdf" label="Protect PDF" isSubItem />
+                                <SubMenuItem href="/unlock-pdf" label="Unlock PDF" isSubItem />
+                                <SubMenuItem href="/mask-aadhar" label="Mask Aadhar" isSubItem />
+                           </SidebarMenu>
+                        </CollapsibleContent>
+                    </Collapsible>
+                </SidebarMenu>
+            </CollapsibleContent>
+        </Collapsible>
+    )
+}
+
+const VideoTools = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <Collapsible open={isOpen} onOpenChange={setIsOpen}>
+      <SidebarMenuItem>
+        <CollapsibleTrigger asChild>
+          <SidebarMenuButton variant="ghost" className="w-full justify-start">
+            <Video className="w-5 h-5" />
+            <span>Video</span>
+            <ChevronDown className={cn("ml-auto h-4 w-4 transition-transform", isOpen && "rotate-180")} />
+          </SidebarMenuButton>
+        </CollapsibleTrigger>
+      </SidebarMenuItem>
+      <CollapsibleContent className="pl-8">
+        <SidebarMenu className="py-1 gap-0">
+          <SubMenuItem href="#" label="Trim Video" />
+          <SubMenuItem href="#" label="Crop Video" />
+          <SubMenuItem href="#" label="Remove Watermark" />
+          <SubMenuItem href="#" label="Blur Face in Video" />
+        </SidebarMenu>
+      </CollapsibleContent>
+    </Collapsible>
+  );
+};
+
+const SubMenuItem = ({ href, label, icon: Icon, hasSubmenu, isOpen, isActive, isSub, isSubItem }: { href: string; label: string; icon?: any; hasSubmenu?: boolean; isOpen?: boolean; isActive?:boolean; isSub?: boolean; isSubItem?: boolean;}) => {
+    const isLinkActive = useIsActive(href);
+
+    const buttonContent = (
+         <>
+          {Icon && <Icon className="w-4 h-4" />}
+          <span>{label}</span>
+          {hasSubmenu && <ChevronDown className={cn("ml-auto h-4 w-4 transition-transform", isOpen && "rotate-180")} />}
+        </>
+    );
+
+    const commonClasses = "w-full justify-start text-muted-foreground hover:text-foreground transition-colors";
+    const activeClasses = isLinkActive ? "text-foreground font-semibold" : "";
+    const subActiveClasses = isActive ? "text-foreground font-semibold" : "";
+
+    const button = (
+        <SidebarMenuButton
+          asChild
+          isActive={isLinkActive || isActive}
+          className={cn(commonClasses, isSub ? subActiveClasses : activeClasses, isSubItem ? 'pl-0' : '')}
+          size="sm"
+          variant="ghost"
+        >
+          {href === "#" ? <div>{buttonContent}</div> : <Link href={href}>{buttonContent}</Link>}
+        </SidebarMenuButton>
+    )
+
+    return (
+        <SidebarMenuItem>
+            {button}
+        </SidebarMenuItem>
+    )
+};
+
+
 export function AppSidebar() {
   const pathname = usePathname();
-  const [isAadharOpen, setIsAadharOpen] = useState(pathname.startsWith('/mask-aadhar'));
-
-
-  const menuItems = [
-    { href: "/", label: "Home", icon: Home },
-    { href: "/jpg-to-pdf", label: "JPG to PDF", icon: FileImage },
-    { href: "/compress-image", label: "Images to 100kb", icon: ArrowDownUp },
-    { href: "/unlock-pdf", label: "Unlock PDF", icon: LockOpen },
-    { href: "/protect-pdf", label: "Protect PDF", icon: ShieldQuestion },
-  ];
 
   return (
     <>
       <SidebarHeader className="p-4">
         <div className="flex items-center gap-3">
-          <div className="bg-primary text-primary-foreground p-2 rounded-lg">
+          <div className="bg-primary/10 border border-primary/20 text-primary p-2 rounded-lg">
             <FileText className="w-6 h-6" />
           </div>
-          <h1 className="text-xl font-semibold font-headline">PDF Toolbox</h1>
+          <h1 className="text-xl font-semibold font-headline">Toolbox</h1>
         </div>
       </SidebarHeader>
-      <SidebarMenu className="flex-1 p-4 space-y-1">
-        {menuItems.map((item) => (
-          <SidebarMenuItem key={item.href}>
-            <SidebarMenuButton
-              asChild
-              isActive={pathname === item.href}
-              className="w-full justify-start"
-            >
-              <Link href={item.href}>
-                <item.icon className="w-5 h-5" />
-                <span>{item.label}</span>
+      <SidebarContent>
+        <SidebarMenu className="flex-1 p-4 pt-0 space-y-1">
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild isActive={pathname === "/"} className="w-full justify-start">
+              <Link href="/">
+                <Home className="w-5 h-5" />
+                <span>Home</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
-        ))}
-         <Collapsible open={isAadharOpen} onOpenChange={setIsAadharOpen}>
-            <SidebarMenuItem>
-              <CollapsibleTrigger asChild>
-                 <SidebarMenuButton
-                    variant="ghost"
-                    className="w-full justify-start"
-                    isActive={pathname.startsWith('/mask-aadhar')}
-                  >
-                    <ShieldOff className="w-5 h-5" />
-                    <span>Aadhar Tools</span>
-                    <ChevronDown className={cn("ml-auto h-4 w-4 transition-transform", isAadharOpen && "rotate-180")} />
-                  </SidebarMenuButton>
-              </CollapsibleTrigger>
-            </SidebarMenuItem>
-             <CollapsibleContent className="pl-4">
-                <SidebarMenu className="py-1">
-                    <SidebarMenuItem>
-                        <SidebarMenuButton
-                          asChild
-                          isActive={pathname === '/mask-aadhar'}
-                          className="w-full justify-start"
-                          size="sm"
-                        >
-                          <Link href="/mask-aadhar">
-                            <ShieldOff className="w-4 h-4" />
-                            <span>Mask Aadhar</span>
-                          </Link>
-                        </SidebarMenuButton>
-                    </SidebarMenuItem>
-                </SidebarMenu>
-             </CollapsibleContent>
-        </Collapsible>
-      </SidebarMenu>
-      <SidebarFooter className="p-4 border-t">
-         <SidebarMenu>
-            <SidebarMenuItem>
-                 <SidebarMenuButton className="w-full justify-start">
-                    <Settings className="w-5 h-5" />
-                    <span>Settings</span>
-                </SidebarMenuButton>
-            </SidebarMenuItem>
-         </SidebarMenu>
+
+          <ImageTools />
+          <PDFTools />
+          <VideoTools />
+
+        </SidebarMenu>
+      </SidebarContent>
+      <SidebarFooter className="p-4 border-t border-sidebar-border/50">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton className="w-full justify-start">
+              <Settings className="w-5 h-5" />
+              <span>Settings</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
       </SidebarFooter>
     </>
   );

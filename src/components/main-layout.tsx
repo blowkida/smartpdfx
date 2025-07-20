@@ -11,7 +11,7 @@ import { AppSidebar } from "@/components/app-sidebar";
 export function MainLayout({ children }: { children: ReactNode }) {
   return (
     <SidebarProvider>
-      <Sidebar>
+      <Sidebar variant="floating" collapsible="icon">
         <AppSidebar />
       </Sidebar>
       <SidebarInset>{children}</SidebarInset>

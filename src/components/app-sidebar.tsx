@@ -44,7 +44,7 @@ const useIsCategoryActive = (paths: string[]) => {
 }
 
 const ImageTools = () => {
-  const isActive = useIsCategoryActive(['/jpg-to-pdf', '/compress-image', '/blur-face']);
+  const isActive = useIsCategoryActive(['/jpg-to-pdf', '/compress-image', '/blur-face', '/face-swap']);
   const [isOpen, setIsOpen] = useState(isActive);
 
   return (
@@ -64,6 +64,7 @@ const ImageTools = () => {
           <SubMenuItem href="/compress-image" label="Images to 100kb" />
           <SubMenuItem href="#" label="Images to 30kb" />
           <SubMenuItem href="/blur-face" label="Blur Face" />
+          <SubMenuItem href="/face-swap" label="Face Swap" />
         </SidebarMenu>
       </CollapsibleContent>
     </Collapsible>

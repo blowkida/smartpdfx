@@ -131,3 +131,24 @@ export const BlurFaceInImageOutputSchema = z.object({
 export type BlurFaceInImageOutput = z.infer<
   typeof BlurFaceInImageOutputSchema
 >;
+
+export const SwapFaceInputSchema = z.object({
+  sourceImageUri: z
+    .string()
+    .describe(
+      "The source image containing the face to use, as a data URI."
+    ),
+  targetImageUri: z
+    .string()
+    .describe(
+      "The target image to swap the face into, as a data URI."
+    ),
+});
+export type SwapFaceInput = z.infer<typeof SwapFaceInputSchema>;
+
+export const SwapFaceOutputSchema = z.object({
+  swappedImageUri: z.string().describe('The final swapped image as a data URI.'),
+});
+export type SwapFaceOutput = z.infer<
+  typeof SwapFaceOutputSchema
+>;

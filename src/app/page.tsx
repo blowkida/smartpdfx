@@ -2,7 +2,7 @@
 "use client";
 
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion, ArrowDownUp, ShieldOff, LockOpen } from "lucide-react";
+import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion, ArrowDownUp, ShieldOff, LockOpen, Users } from "lucide-react";
 import Link from "next/link";
 
 const tools = [
@@ -68,6 +68,13 @@ const tools = [
     icon: ShieldOff,
     color: "text-pink-500",
     href: "/mask-aadhar",
+  },
+    {
+    title: "Face Swap",
+    description: "Swap faces in any photo.",
+    icon: Users,
+    color: "text-teal-500",
+    href: "/face-swap",
   },
 ];
 

@@ -29,7 +29,7 @@ import {
   Minimize2,
   Type,
   Share2,
-  Youtube,
+  FileUp,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -76,7 +76,12 @@ const ImageTools = () => {
 };
 
 const PDFTools = () => {
-    const isActive = useIsCategoryActive(['/compress-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', '/protect-pdf', '/unlock-pdf', '/unmask-aadhar']);
+    const pdfToolPaths = [
+        '/compress-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', 
+        '/protect-pdf', '/unlock-pdf', '/unmask-aadhar',
+        '/pdf-to-word', '/pdf-to-ppt', '/pdf-to-jpg', '/pdf-to-excel'
+    ];
+    const isActive = useIsCategoryActive(pdfToolPaths);
     const [isOpen, setIsOpen] = useState(isActive);
 
     const isOrganiseActive = useIsCategoryActive(['/merge-pdf', '/split-pdf', '/rotate-pdf']);
@@ -87,6 +92,9 @@ const PDFTools = () => {
 
     const isCompressActive = useIsCategoryActive(['/compress-pdf']);
     const [isCompressOpen, setIsCompressOpen] = useState(isCompressActive);
+    
+    const isConvertFromPdfActive = useIsCategoryActive(['/pdf-to-word', '/pdf-to-ppt', '/pdf-to-jpg', '/pdf-to-excel']);
+    const [isConvertFromPdfOpen, setIsConvertFromPdfOpen] = useState(isConvertFromPdfActive);
 
     return (
         <Collapsible open={isOpen} onOpenChange={setIsOpen}>
@@ -109,6 +117,20 @@ const PDFTools = () => {
                         <CollapsibleContent className="pl-8">
                            <SidebarMenu className="py-1 gap-0">
                                 <SubMenuItem href="#" label="Compress PDF" isSubItem/>
+                           </SidebarMenu>
+                        </CollapsibleContent>
+                    </Collapsible>
+                    {/* Convert from PDF */}
+                    <Collapsible open={isConvertFromPdfOpen} onOpenChange={setIsConvertFromPdfOpen}>
+                        <CollapsibleTrigger className="w-full">
+                           <SubMenuItem href="#" label="Convert from PDF" icon={FileUp} hasSubmenu isOpen={isConvertFromPdfOpen} isActive={isConvertFromPdfActive} isSub />
+                        </CollapsibleTrigger>
+                        <CollapsibleContent className="pl-8">
+                           <SidebarMenu className="py-1 gap-0">
+                                <SubMenuItem href="#" label="PDF to Word" isSubItem />
+                                <SubMenuItem href="#" label="PDF to PPT" isSubItem />
+                                <SubMenuItem href="#" label="PDF to JPG" isSubItem />
+                                <SubMenuItem href="#" label="PDF to Excel" isSubItem />
                            </SidebarMenu>
                         </CollapsibleContent>
                     </Collapsible>

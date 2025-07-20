@@ -5,7 +5,7 @@
  * @fileOverview A flow for detecting and blurring faces in an image.
  *
  * - blurFaceInImage - A function that handles blurring faces in an image.
- * - BlurFaceInImageInput - The input type for the blurFaceInImage function.
+ * - BlurFaceInImageInput - The input type for the blurFaceIn-Image function.
  * - BlurFaceInImageOutput - The return type for the blurFaceInImage function.
  */
 
@@ -66,46 +66,46 @@ const blurFaceInImageFlow = ai.defineFlow(
       'base64'
     );
     const image = sharp(imageBuffer);
-    const metadata = await image.metadata();
-    
-    if (!metadata.width || !metadata.height) {
-        throw new Error("Could not read image dimensions.");
-    }
 
     const composites = await Promise.all(
-        faceLocations.map(async (loc) => {
-            // Add padding to the bounding box to ensure full coverage
-            const paddingX = loc.width * 0.15;
-            const paddingY = loc.height * 0.15;
+      faceLocations.map(async loc => {
+        const region = {
+          left: Math.round(loc.x),
+          top: Math.round(loc.y),
+          width: Math.round(loc.width),
+          height: Math.round(loc.height),
+        };
 
-            const region = {
-                left: Math.max(0, Math.round(loc.x - paddingX)),
-                top: Math.max(0, Math.round(loc.y - paddingY)),
-                width: Math.min(metadata.width!, Math.round(loc.width + paddingX * 2)),
-                height: Math.min(metadata.height!, Math.round(loc.height + paddingY * 2)),
-            };
+        // Extract the face region and blur it
+        const blurredFaceBuffer = await image
+          .clone()
+          .extract(region)
+          .blur(50)
+          .toBuffer();
 
-            // Clamp region to image boundaries
-            if (region.left + region.width > metadata.width!) {
-                region.width = metadata.width! - region.left;
-            }
-            if (region.top + region.height > metadata.height!) {
-                region.height = metadata.height! - region.top;
-            }
+        // Create a circular/elliptical mask
+        const rx = region.width / 2;
+        const ry = region.height / 2;
+        const ellipseSvg = `<svg><ellipse cx="${rx}" cy="${ry}" rx="${rx}" ry="${ry}"/></svg>`;
+        const maskBuffer = Buffer.from(ellipseSvg);
 
-            // Extract the face, blur it, and prepare for compositing
-            const blurredFaceBuffer = await image
-                .clone()
-                .extract(region)
-                .blur(50) // Increased blur intensity
-                .toBuffer();
-            
-            return {
-                input: blurredFaceBuffer,
-                top: region.top,
-                left: region.left,
-            };
-        })
+        // Composite the blurred face with the circular mask
+        const maskedBlurredFace = await sharp(blurredFaceBuffer)
+          .composite([
+            {
+              input: maskBuffer,
+              blend: 'in', // This applies the mask
+            },
+          ])
+          .png() // must be png to support transparency
+          .toBuffer();
+        
+        return {
+          input: maskedBlurredFace,
+          top: region.top,
+          left: region.left,
+        };
+      })
     );
 
     const blurredImageBuffer = await image
@@ -113,7 +113,9 @@ const blurFaceInImageFlow = ai.defineFlow(
       .toFormat('png')
       .toBuffer();
 
-    const blurredImageUri = `data:image/png;base64,${blurredImageBuffer.toString('base64')}`;
+    const blurredImageUri = `data:image/png;base64,${blurredImageBuffer.toString(
+      'base64'
+    )}`;
     return {
       blurredImageUri,
       faceCount: faceLocations.length,

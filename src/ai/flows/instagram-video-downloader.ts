@@ -40,9 +40,17 @@ const instagramVideoDownloaderFlow = ai.defineFlow(
     }
     const htmlContent = await response.text();
 
-    // 2. Use an AI prompt to find the video URL and caption from the HTML
+    // 2. Use a more specific AI prompt to find the video URL from the page's JSON data.
     const llmResponse = await ai.generate({
-      prompt: `You are an expert web scraper. Analyze the following HTML content of an Instagram post and extract the direct video URL and the post's caption. The video URL is often found in a <meta property="og:video" ...> tag or embedded within a JSON script tag. The caption is usually found in a meta tag as well. If you cannot find a video URL, return an empty string for the videoUrl field.
+      prompt: `You are an expert web scraper specializing in Instagram. Your task is to find the direct video URL and caption from the HTML of an Instagram post.
+
+The required data is usually located inside a <script> tag containing a JSON object assigned to a variable like \`window.__A1\`. You need to parse this JSON to find the video data.
+
+Look for a path within the JSON object similar to \`props.pageProps.videoData.video_versions[0].url\`. The highest quality video is usually the first element in the 'video_versions' array.
+
+Also, extract the post caption, which can be found in a path like \`props.pageProps.videoData.caption.text\`.
+
+If you cannot find a video URL, return an empty string for the videoUrl field.
 
 HTML Content:
 ---
@@ -51,7 +59,7 @@ ${htmlContent}
 `,
       output: {
         schema: z.object({
-          videoUrl: z.string().describe("The direct URL to the video file, likely ending in .mp4"),
+          videoUrl: z.string().describe("The direct URL to the highest quality video file, likely ending in .mp4"),
           caption: z.string().optional().describe("The text caption of the post."),
         }),
       },
@@ -60,7 +68,7 @@ ${htmlContent}
     const extractedInfo = llmResponse.output;
 
     if (!extractedInfo || !extractedInfo.videoUrl) {
-      throw new Error("Could not find a video URL in the provided Instagram post. The post may not contain a video or the page structure might have changed.");
+      throw new Error("Could not find a video URL in the provided Instagram post. The post may not contain a video, be private, or the page structure might have changed.");
     }
     
     // 3. Fetch the video content and convert it to a data URI

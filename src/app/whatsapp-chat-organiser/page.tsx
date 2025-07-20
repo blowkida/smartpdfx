@@ -5,13 +5,14 @@ import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { UploadCloud, Loader2, RefreshCw, Wand2, FileText, MessageSquare, Users, Star, CalendarDays, Paperclip } from "lucide-react";
+import { UploadCloud, Loader2, RefreshCw, Wand2, FileText, MessageSquare, Users, Star, CalendarDays, Paperclip, FileDown } from "lucide-react";
 import { useToast } from '@/hooks/use-toast';
 import type { OrganiseWhatsappChatInput, OrganiseWhatsappChatOutput } from '@/lib/types';
 import { organiseWhatsappChat } from '@/ai/flows/organise-whatsapp-chat';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Packer, Document, Paragraph, HeadingLevel, TextRun, AlignmentType } from 'docx';
 
 
 export default function WhatsappChatOrganiserPage() {
@@ -98,6 +99,73 @@ export default function WhatsappChatOrganiserPage() {
     setIsAnalyzing(false);
   };
   
+  const handleDownload = async () => {
+    if (!result || !file) {
+      toast({ title: "No data to download", description: "Please analyze a chat first.", variant: "destructive" });
+      return;
+    }
+
+    const { saveAs } = (await import('file-saver'));
+
+    const doc = new Document({
+        sections: [{
+            properties: {},
+            children: [
+                new Paragraph({
+                    text: "WhatsApp Chat Analysis Report",
+                    heading: HeadingLevel.TITLE,
+                    alignment: AlignmentType.CENTER,
+                }),
+                new Paragraph({
+                    text: `Analysis of: ${file.name}`,
+                    alignment: AlignmentType.CENTER,
+                }),
+                new Paragraph({ text: "",
+                    children: [new TextRun({break: 1})]
+                }), // Spacer
+                new Paragraph({
+                    text: "Conversation Summary",
+                    heading: HeadingLevel.HEADING_1,
+                }),
+                new Paragraph({
+                    text: result.summary,
+                    style: "Normal"
+                }),
+                 new Paragraph({ text: "",
+                    children: [new TextRun({break: 1})]
+                }),
+                new Paragraph({
+                    text: "Key Statistics",
+                    heading: HeadingLevel.HEADING_1,
+                }),
+                new Paragraph({ text: `Total Messages: ${result.statistics.totalMessages}`, bullet: { level: 0 } }),
+                new Paragraph({ text: `Media Items Shared: ${result.statistics.mediaSharedCount}`, bullet: { level: 0 } }),
+                new Paragraph({ text: `Most Active Day: ${result.statistics.mostActiveDay}`, bullet: { level: 0 } }),
+                new Paragraph({ text: "",
+                    children: [new TextRun({break: 1})]
+                }),
+                new Paragraph({
+                    text: "Key Topics",
+                    heading: HeadingLevel.HEADING_1,
+                }),
+                ...result.keyTopics.map(topic => new Paragraph({ text: topic, bullet: { level: 0 } })),
+                 new Paragraph({ text: "",
+                    children: [new TextRun({break: 1})]
+                }),
+                new Paragraph({
+                    text: "Participants & Message Count",
+                    heading: HeadingLevel.HEADING_1,
+                }),
+                ...result.statistics.messagesByParticipant.map(p => new Paragraph({ text: `${p.participant}: ${p.messageCount} messages`, bullet: { level: 0 } })),
+            ],
+        }],
+    });
+
+    Packer.toBlob(doc).then(blob => {
+        saveAs(blob, `whatsapp-analysis-${file.name}.docx`);
+    });
+  };
+
   const chartData = result?.statistics.messagesByParticipant
   ? [...result.statistics.messagesByParticipant]
       .sort((a, b) => b.messageCount - a.messageCount)
@@ -270,7 +338,11 @@ export default function WhatsappChatOrganiserPage() {
                         </CardContent>
                     </Card>
                     
-                    <div className="text-center mt-8">
+                    <div className="text-center mt-8 flex justify-center gap-4">
+                         <Button size="lg" variant="secondary" onClick={handleDownload}>
+                            <FileDown className="mr-2" />
+                            Download Report
+                         </Button>
                          <Button size="lg" variant="outline" onClick={handleReset}>
                             <RefreshCw className="mr-2" />
                             Analyze Another Chat

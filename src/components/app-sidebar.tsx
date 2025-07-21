@@ -146,7 +146,7 @@ const PDFTools = () => {
                         </CollapsibleTrigger>
                         <CollapsibleContent className="pl-8">
                            <SidebarMenu className="py-1 gap-0">
-                                <SubMenuItem href="#" label="Merge PDF" isSubItem />
+                                <SubMenuItem href="/merge-pdf" label="Merge PDF" isSubItem />
                                 <SubMenuItem href="/split-pdf" label="Split PDF" isSubItem />
                                 <SubMenuItem href="#" label="Rotate PDF" isSubItem />
                            </SidebarMenu>

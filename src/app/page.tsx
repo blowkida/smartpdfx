@@ -25,7 +25,7 @@ const tools = [
     description: "Combine multiple PDFs into one.",
     icon: FileJson,
     color: "text-purple-500",
-    href: "#",
+    href: "/merge-pdf",
   },
   {
     title: "JPG to PDF",

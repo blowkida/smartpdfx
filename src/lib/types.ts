@@ -259,3 +259,26 @@ export const SplitPdfOutputSchema = z.object({
   splitPdfs: z.array(SplitPdfFileSchema).describe('An array of the generated PDF files.'),
 });
 export type SplitPdfOutput = z.infer<typeof SplitPdfOutputSchema>;
+
+
+export const MergePdfInputSchema = z.object({
+  pdfUris: z
+    .array(
+      z
+        .string()
+        .describe(
+          "A PDF as a data URI. Expected format: 'data:application/pdf;base64,<encoded_data>'."
+        )
+    )
+    .describe('An array of PDF data URIs to merge.'),
+});
+export type MergePdfInput = z.infer<typeof MergePdfInputSchema>;
+
+export const MergePdfOutputSchema = z.object({
+  mergedPdfUri: z
+    .string()
+    .describe(
+      "The resulting merged PDF file as a data URI. Format: 'data:application/pdf;base64,<encoded_data>'."
+    ),
+});
+export type MergePdfOutput = z.infer<typeof MergePdfOutputSchema>;

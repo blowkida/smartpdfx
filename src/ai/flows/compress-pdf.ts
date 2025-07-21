@@ -16,7 +16,7 @@ import {
   type CompressPdfInput,
   type CompressPdfOutput,
 } from '@/lib/types';
-import { PDFDocument } from 'pdf-lib';
+import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 
 export async function compressPdf(
   input: CompressPdfInput
@@ -37,42 +37,42 @@ const compressPdfFlow = ai.defineFlow(
     );
     const originalSize = originalBuffer.length;
 
-    // This is an experimental approach using a multimodal model to re-render the PDF.
-    // The model is asked to prioritize file size.
-    const { output } = await ai.generate({
+    // 1. Use the AI model to extract text content from the PDF.
+    const llmResponse = await ai.generate({
       model: 'googleai/gemini-2.0-flash',
-      prompt: `Please re-render the following PDF document. Your goal is to reduce the file size as much as possible without significantly degrading visual quality.
+      prompt: `Extract all text from the following PDF document. Preserve page breaks by inserting '---PAGE_BREAK---' between the content of each page.
       
       Document: {{media url=pdfUri}}`,
-      input: input,
-      output: {
-        format: 'pdf',
-      },
     });
 
-    if (!output || !output.media) {
-      // Fallback: If the model fails, just save the PDF with pdf-lib, which can sometimes
-      // optimize the file structure and reduce size slightly.
-      try {
-        const pdfDoc = await PDFDocument.load(originalBuffer, { ignoreEncryption: true });
-        const savedBytes = await pdfDoc.save();
-        const fallbackBuffer = Buffer.from(savedBytes);
-        const compressedUri = `data:application/pdf;base64,${fallbackBuffer.toString('base64')}`;
-        return {
-            compressedPdfUri: compressedUri,
-            originalSize: originalSize,
-            compressedSize: fallbackBuffer.length,
-        };
-      } catch (e) {
-          console.error("Fallback PDF compression failed:", e);
-          throw new Error('The AI model failed to compress the PDF, and the fallback method also failed.');
-      }
+    const extractedText = llmResponse.text;
+
+    if (!extractedText.trim()) {
+      throw new Error('Could not extract any text from the PDF. The document might be empty or image-based.');
     }
     
-    const compressedBuffer = Buffer.from(
-        output.media.url.substring(output.media.url.indexOf(',') + 1),
-        'base64'
-    );
+    // 2. Rebuild the PDF from scratch using pdf-lib for minimal size.
+    const pdfDoc = await PDFDocument.create();
+    const timesRomanFont = await pdfDoc.embedFont(StandardFonts.TimesRoman);
+    const pagesText = extractedText.split('---PAGE_BREAK---');
+
+    for (const pageText of pagesText) {
+        const page = pdfDoc.addPage();
+        const { width, height } = page.getSize();
+        
+        page.drawText(pageText, {
+            x: 50,
+            y: height - 4 * 50,
+            font: timesRomanFont,
+            size: 11,
+            lineHeight: 14,
+            maxWidth: width - 100,
+            color: rgb(0, 0, 0),
+        });
+    }
+
+    const compressedPdfBytes = await pdfDoc.save();
+    const compressedBuffer = Buffer.from(compressedPdfBytes);
     
     const compressedUri = `data:application/pdf;base64,${compressedBuffer.toString(
       'base64'

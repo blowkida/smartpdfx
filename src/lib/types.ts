@@ -309,3 +309,19 @@ export const RotatePdfOutputSchema = z.object({
     ),
 });
 export type RotatePdfOutput = z.infer<typeof RotatePdfOutputSchema>;
+
+export const CompressPdfInputSchema = z.object({
+  pdfUri: z
+    .string()
+    .describe(
+      "A PDF as a data URI. Expected format: 'data:application/pdf;base64,<encoded_data>'."
+    ),
+});
+export type CompressPdfInput = z.infer<typeof CompressPdfInputSchema>;
+
+export const CompressPdfOutputSchema = z.object({
+  compressedPdfUri: z.string().describe('The compressed PDF as a data URI.'),
+  originalSize: z.number().describe('The original PDF size in bytes.'),
+  compressedSize: z.number().describe('The compressed PDF size in bytes.'),
+});
+export type CompressPdfOutput = z.infer<typeof CompressPdfOutputSchema>;

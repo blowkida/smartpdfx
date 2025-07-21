@@ -121,7 +121,7 @@ const PDFTools = () => {
                         </CollapsibleTrigger>
                         <CollapsibleContent className="pl-8">
                            <SidebarMenu className="py-1 gap-0">
-                                <SubMenuItem href="#" label="Compress PDF" isSubItem/>
+                                <SubMenuItem href="/compress-pdf" label="Compress PDF" isSubItem/>
                            </SidebarMenu>
                         </CollapsibleContent>
                     </Collapsible>

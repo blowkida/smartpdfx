@@ -31,9 +31,8 @@ const compressPdfFlow = ai.defineFlow(
     outputSchema: CompressPdfOutputSchema,
   },
   async (input) => {
-    const { pdfUri } = input;
     const originalBuffer = Buffer.from(
-      pdfUri.substring(pdfUri.indexOf(',') + 1),
+      input.pdfUri.substring(input.pdfUri.indexOf(',') + 1),
       'base64'
     );
     const originalSize = originalBuffer.length;
@@ -45,6 +44,7 @@ const compressPdfFlow = ai.defineFlow(
       prompt: `Please re-render the following PDF document. Your goal is to reduce the file size as much as possible without significantly degrading visual quality.
       
       Document: {{media url=pdfUri}}`,
+      input: input,
       output: {
         format: 'pdf',
       },

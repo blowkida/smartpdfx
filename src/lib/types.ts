@@ -358,14 +358,3 @@ export const PdfToExcelOutputSchema = z.object({
   excelUri: z.string().describe("The converted Excel document as a data URI."),
 });
 export type PdfToExcelOutput = z.infer<typeof PdfToExcelOutputSchema>;
-
-// PDF to JPG
-export const PdfToJpgInputSchema = z.object({
-  pdfUri: z.string().describe("A PDF as a data URI."),
-});
-export type PdfToJpgInput = z.infer<typeof PdfToJpgInputSchema>;
-
-export const PdfToJpgOutputSchema = z.object({
-  imageUris: z.array(z.string()).describe("An array of JPG image data URIs, one for each page."),
-});
-export type PdfToJpgOutput = z.infer<typeof PdfToJpgOutputSchema>;

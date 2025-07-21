@@ -8,12 +8,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { UploadCloud, FileDown, Loader2, RefreshCw, FileType, CheckCircle, FileImage, FileArchive } from "lucide-react";
 import { useToast } from '@/hooks/use-toast';
-import { pdfToJpg } from '@/ai/flows/pdf-to-jpg';
-import type { PdfToJpgInput, PdfToJpgOutput } from '@/lib/types';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
+import * as pdfjsLib from 'pdfjs-dist';
 
+type PdfToJpgOutput = {
+  imageUris: string[];
+};
 
 export default function PdfToJpgPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -33,15 +35,6 @@ export default function PdfToJpgPage() {
     }
   };
 
-  const fileToDataUri = (file: File): Promise<string> => {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result as string);
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  };
-
   const handleConvert = async () => {
     if (!file) {
         toast({ title: "No file selected", description: "Please select a PDF to convert.", variant: "destructive" });
@@ -50,13 +43,29 @@ export default function PdfToJpgPage() {
     setIsConverting(true);
     setResult(null);
     try {
-      const pdfUri = await fileToDataUri(file);
-      const input: PdfToJpgInput = { pdfUri };
+      const fileBuffer = await file.arrayBuffer();
+      pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.mjs`;
+      const pdf = await pdfjsLib.getDocument({ data: fileBuffer }).promise;
+      const imageUris: string[] = [];
+
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const viewport = page.getViewport({ scale: 1.5 }); // Use a good scale for quality
+        
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d');
+        canvas.height = viewport.height;
+        canvas.width = viewport.width;
+
+        if (context) {
+          await page.render({ canvasContext: context, viewport }).promise;
+          const imageUri = canvas.toDataURL('image/jpeg', 0.9); // 0.9 quality
+          imageUris.push(imageUri);
+        }
+      }
       
-      const conversionResult = await pdfToJpg(input);
-      
-      if (conversionResult && conversionResult.imageUris.length > 0) {
-        setResult(conversionResult);
+      if (imageUris.length > 0) {
+        setResult({ imageUris });
       } else {
         throw new Error("Conversion returned no data.");
       }

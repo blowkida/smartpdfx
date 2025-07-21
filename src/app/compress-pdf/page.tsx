@@ -6,10 +6,13 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { UploadCloud, FileDown, Loader2, ArrowRight, RefreshCw, FileType, CheckCircle, Minimize2 } from "lucide-react";
-import { compressPdf } from '@/ai/flows/compress-pdf';
+import { compressImage } from '@/ai/flows/compress-image';
+import { convertPdfToImages } from '@/ai/flows/convert-pdf-to-images';
+import { convertImagesToPdf } from '@/ai/flows/convert-images-to-pdf';
 import { useToast } from '@/hooks/use-toast';
-import type { CompressPdfInput, CompressPdfOutput } from '@/lib/types';
+import type { CompressPdfOutput } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,10 +21,14 @@ interface UploadedFile {
   name: string;
 }
 
+type ProcessingState = 'idle' | 'convertingToImages' | 'compressing' | 'convertingToPdf' | 'done';
+
 export default function CompressPdfPage() {
   const [file, setFile] = useState<UploadedFile | null>(null);
-  const [isCompressing, setIsCompressing] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
   const [result, setResult] = useState<CompressPdfOutput | null>(null);
+  const [processingState, setProcessingState] = useState<ProcessingState>('idle');
+  const [progress, setProgress] = useState(0);
   const { toast } = useToast();
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -30,23 +37,7 @@ export default function CompressPdfPage() {
        if (selectedFile.type === 'application/pdf') {
         setFile({ file: selectedFile, name: selectedFile.name });
         setResult(null);
-      } else {
-        toast({ title: "Invalid file type", description: "Please select a PDF file.", variant: "destructive" });
-      }
-    }
-  };
-
-  const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
-    event.preventDefault();
-  };
-
-  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
-    event.preventDefault();
-    if (event.dataTransfer.files && event.dataTransfer.files[0]) {
-      const droppedFile = event.dataTransfer.files[0];
-       if (droppedFile.type === 'application/pdf') {
-        setFile({ file: droppedFile, name: droppedFile.name });
-        setResult(null);
+        setProcessingState('idle');
       } else {
         toast({ title: "Invalid file type", description: "Please select a PDF file.", variant: "destructive" });
       }
@@ -76,19 +67,43 @@ export default function CompressPdfPage() {
         toast({ title: "No file selected", description: "Please select a PDF to compress.", variant: "destructive" });
         return;
     }
-    setIsCompressing(true);
+    setIsProcessing(true);
     setResult(null);
     try {
-      const pdfUri = await fileToDataUri(file.file);
-      const input: CompressPdfInput = { pdfUri };
+      const originalPdfUri = await fileToDataUri(file.file);
       
-      const compressionResult = await compressPdf(input);
-      
-      if (compressionResult) {
-        setResult(compressionResult);
-      } else {
-        throw new Error("Compression returned no data.");
+      // Step 1: Convert PDF to images
+      setProcessingState('convertingToImages');
+      setProgress(10);
+      const { imageUris } = await convertPdfToImages({ pdfUri: originalPdfUri });
+      if (!imageUris || imageUris.length === 0) throw new Error("Could not extract images from PDF.");
+
+      // Step 2: Compress each image
+      setProcessingState('compressing');
+      const compressedImageUris: string[] = [];
+      for (let i = 0; i < imageUris.length; i++) {
+        const compressedResult = await compressImage({ imageUri: imageUris[i] });
+        compressedImageUris.push(compressedResult.compressedImageUri);
+        setProgress(10 + (70 * (i + 1)) / imageUris.length);
       }
+
+      // Step 3: Convert compressed images back to PDF
+      setProcessingState('convertingToPdf');
+      setProgress(90);
+      const { pdfUri: compressedPdfUri } = await convertImagesToPdf({ imageUris: compressedImageUris });
+      
+      const originalSize = file.file.size;
+      const compressedBlob = await (await fetch(compressedPdfUri)).blob();
+      const compressedSize = compressedBlob.size;
+
+      setResult({
+        compressedPdfUri,
+        originalSize,
+        compressedSize,
+      });
+      setProcessingState('done');
+      setProgress(100);
+
     } catch (error: any) {
       console.error("Compression failed:", error);
       toast({
@@ -96,8 +111,9 @@ export default function CompressPdfPage() {
         description: error.message || "Something went wrong while compressing your PDF. Please try again.",
         variant: "destructive"
       });
+      setProcessingState('idle');
     } finally {
-      setIsCompressing(false);
+      setIsProcessing(false);
     }
   };
   
@@ -110,7 +126,7 @@ export default function CompressPdfPage() {
       a.href = result.compressedPdfUri;
       a.download = newFilename;
       document.body.appendChild(a);
-      a.click();
+a.click();
       document.body.removeChild(a);
     }
   };
@@ -118,7 +134,9 @@ export default function CompressPdfPage() {
   const handleReset = () => {
     setFile(null);
     setResult(null);
-    setIsCompressing(false);
+    setIsProcessing(false);
+    setProcessingState('idle');
+    setProgress(0);
   };
 
   const compressionPercentage = useMemo(() => {
@@ -127,6 +145,15 @@ export default function CompressPdfPage() {
     if (reduction <= 0) return 0;
     return Math.round((reduction / result.originalSize) * 100);
   }, [result]);
+  
+  const processingMessage = useMemo(() => {
+    switch (processingState) {
+        case 'convertingToImages': return 'Step 1/3: Analyzing PDF pages...';
+        case 'compressing': return 'Step 2/3: Compressing images...';
+        case 'convertingToPdf': return 'Step 3/3: Rebuilding PDF...';
+        default: return 'Compressing PDF';
+    }
+  }, [processingState]);
 
   return (
     <main className="flex-1 p-6 md:p-8 space-y-8">
@@ -143,8 +170,6 @@ export default function CompressPdfPage() {
             {!file && (
               <div 
                 className="border-2 border-dashed border-primary/50 rounded-lg p-12 text-center cursor-pointer hover:bg-muted transition-colors"
-                onDragOver={handleDragOver}
-                onDrop={handleDrop}
                 onClick={() => document.getElementById('file-upload')?.click()}
               >
                 <UploadCloud className="mx-auto h-12 w-12 text-primary" />
@@ -160,7 +185,7 @@ export default function CompressPdfPage() {
               </div>
             )}
 
-            {file && !result && (
+            {file && !result && !isProcessing && (
               <div className="flex flex-col items-center gap-6">
                 <div className="flex flex-col items-center justify-center bg-muted/50 border rounded-lg p-8 w-full">
                     <FileType className="w-16 h-16 text-primary" />
@@ -170,19 +195,24 @@ export default function CompressPdfPage() {
                 <Button 
                   size="lg" 
                   onClick={handleCompress}
-                  disabled={isCompressing}
+                  disabled={isProcessing}
                 >
-                  {isCompressing ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Compressing...
-                    </>
-                   ) : <><Minimize2 className="mr-2"/>Compress PDF</>}
+                  <Minimize2 className="mr-2"/>Compress PDF
                 </Button>
               </div>
             )}
+            
+             {isProcessing && (
+                <div className="flex flex-col items-center gap-4">
+                    <Loader2 className="h-12 w-12 text-primary animate-spin" />
+                    <p className="text-lg font-semibold">{processingMessage}</p>
+                    <Progress value={progress} className="w-full" />
+                    <p className="text-sm text-muted-foreground">{Math.round(progress)}% complete</p>
+                </div>
+             )}
 
-            {result && file && (
+
+            {result && file && !isProcessing && (
                <div className="text-center flex flex-col items-center gap-4">
                  <CheckCircle className="mx-auto h-16 w-16 text-green-500" />
                  <h2 className="text-2xl font-semibold mt-4">Compression Successful!</h2>

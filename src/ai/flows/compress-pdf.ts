@@ -45,7 +45,6 @@ const compressPdfFlow = ai.defineFlow(
       prompt: `Please re-render the following PDF document. Your goal is to reduce the file size as much as possible without significantly degrading visual quality.
       
       Document: {{media url=pdfUri}}`,
-      input: { pdfUri },
       output: {
         format: 'pdf',
       },

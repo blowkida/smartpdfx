@@ -50,7 +50,7 @@ const convertPdfToImagesFlow = ai.defineFlow(
       },
     });
 
-    if (!output || !output.json.images) {
+    if (!output || !output.json || !output.json.images) {
         throw new Error("The AI model failed to convert the PDF to images.");
     }
     

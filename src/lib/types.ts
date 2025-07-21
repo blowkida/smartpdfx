@@ -372,3 +372,19 @@ export const TrimVideoOutputSchema = z.object({
   trimmedVideoUri: z.string().describe("The trimmed video file as a data URI."),
 });
 export type TrimVideoOutput = z.infer<typeof TrimVideoOutputSchema>;
+
+
+// Crop Video
+export const CropVideoInputSchema = z.object({
+  videoUri: z.string().describe("A video file as a data URI."),
+  width: z.number().int().positive("Width must be a positive integer."),
+  height: z.number().int().positive("Height must be a positive integer."),
+  x: z.number().int().min(0, "X offset cannot be negative."),
+  y: z.number().int().min(0, "Y offset cannot be negative."),
+});
+export type CropVideoInput = z.infer<typeof CropVideoInputSchema>;
+
+export const CropVideoOutputSchema = z.object({
+  croppedVideoUri: z.string().describe("The cropped video file as a data URI."),
+});
+export type CropVideoOutput = z.infer<typeof CropVideoOutputSchema>;

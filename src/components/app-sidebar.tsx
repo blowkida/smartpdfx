@@ -33,6 +33,7 @@ import {
   FileUp,
   FileSignature,
   Compass,
+  Crop,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -173,7 +174,7 @@ const PDFTools = () => {
 }
 
 const VideoTools = () => {
-  const isActive = useIsCategoryActive(['/trim-video']);
+  const isActive = useIsCategoryActive(['/trim-video', '/crop-video']);
   const [isOpen, setIsOpen] = useState(isActive);
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
@@ -188,8 +189,8 @@ const VideoTools = () => {
       </SidebarMenuItem>
       <CollapsibleContent className="pl-8">
         <SidebarMenu className="py-1 gap-0">
-          <SubMenuItem href="/trim-video" label="Trim Video" />
-          <SubMenuItem href="#" label="Crop Video" />
+          <SubMenuItem href="/trim-video" label="Trim Video" icon={Scissors} />
+          <SubMenuItem href="/crop-video" label="Crop Video" icon={Crop}/>
           <SubMenuItem href="#" label="Remove Watermark" />
           <SubMenuItem href="#" label="Blur Face in Video" />
         </SidebarMenu>

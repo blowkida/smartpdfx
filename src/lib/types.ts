@@ -228,4 +228,34 @@ export const ESignPdfOutputSchema = z.object({
 });
 export type ESignPdfOutput = z.infer<typeof ESignPdfOutputSchema>;
 
-    
+
+const PageRangeSchema = z.object({
+  from: z.number().int().min(1),
+  to: z.number().int().min(1),
+});
+export type PageRange = z.infer<typeof PageRangeSchema>;
+
+export const SplitPdfInputSchema = z.object({
+  pdfUri: z
+    .string()
+    .describe(
+      "A PDF as a data URI. Expected format: 'data:application/pdf;base64,<encoded_data>'."
+    ),
+  ranges: z
+    .array(PageRangeSchema)
+    .describe(
+      'An array of page ranges to extract. Each range is an object with "from" and "to" page numbers (1-indexed and inclusive).'
+    ),
+});
+export type SplitPdfInput = z.infer<typeof SplitPdfInputSchema>;
+
+
+const SplitPdfFileSchema = z.object({
+    filename: z.string().describe('The suggested filename for the split PDF.'),
+    pdfUri: z.string().describe('The data URI of the split PDF file.'),
+});
+
+export const SplitPdfOutputSchema = z.object({
+  splitPdfs: z.array(SplitPdfFileSchema).describe('An array of the generated PDF files.'),
+});
+export type SplitPdfOutput = z.infer<typeof SplitPdfOutputSchema>;

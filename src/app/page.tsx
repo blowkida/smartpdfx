@@ -18,7 +18,7 @@ const tools = [
     description: "Split a PDF into multiple files.",
     icon: Scissors,
     color: "text-red-500",
-    href: "#",
+    href: "/split-pdf",
   },
   {
     title: "Merge PDF",

@@ -27,14 +27,11 @@ const pdfToWordFlow = ai.defineFlow(
     outputSchema: PdfToWordOutputSchema,
   },
   async (input) => {
-    const { pdfUri } = input;
-
     const { output } = await ai.generate({
       model: 'googleai/gemini-2.0-flash',
       prompt: `Please convert the following PDF document into a Microsoft Word (DOCX) file. Preserve the layout, text formatting, images, and tables as accurately as possible.
       
       Document: {{media url=pdfUri}}`,
-      input: { pdfUri },
       output: {
         format: 'docx',
       },

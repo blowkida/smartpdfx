@@ -27,14 +27,11 @@ const pdfToExcelFlow = ai.defineFlow(
     outputSchema: PdfToExcelOutputSchema,
   },
   async (input) => {
-    const { pdfUri } = input;
-
     const { output } = await ai.generate({
       model: 'googleai/gemini-2.0-flash',
       prompt: `Please convert the tables within the following PDF document into a Microsoft Excel (XLSX) file. Each table should be placed on a separate sheet. Preserve the data and structure of the tables as accurately as possible.
       
       Document: {{media url=pdfUri}}`,
-      input: { pdfUri },
       output: {
         format: 'xlsx',
       },

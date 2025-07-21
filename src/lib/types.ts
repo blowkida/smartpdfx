@@ -388,3 +388,14 @@ export const CropVideoOutputSchema = z.object({
   croppedVideoUri: z.string().describe("The cropped video file as a data URI."),
 });
 export type CropVideoOutput = z.infer<typeof CropVideoOutputSchema>;
+
+// Remove Watermark in Video
+export const RemoveWatermarkInputSchema = z.object({
+  videoUri: z.string().describe("A video file as a data URI."),
+});
+export type RemoveWatermarkInput = z.infer<typeof RemoveWatermarkInputSchema>;
+
+export const RemoveWatermarkOutputSchema = z.object({
+  processedVideoUri: z.string().describe("The processed video file without a watermark as a data URI."),
+});
+export type RemoveWatermarkOutput = z.infer<typeof RemoveWatermarkOutputSchema>;

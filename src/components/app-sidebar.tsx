@@ -21,19 +21,17 @@ import {
   Image as ImageIcon,
   ChevronDown,
   ShieldCheck,
-  FileText,
-  Video,
   FileCog,
   FilePlus,
   Scissors,
   RotateCcw,
   Minimize2,
-  Type,
-  Share2,
   FileUp,
   FileSignature,
-  Compass,
   Crop,
+  Video,
+  Eraser,
+  Share2,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -68,8 +66,7 @@ const ImageTools = () => {
       <CollapsibleContent className="pl-8">
         <SidebarMenu className="py-1 gap-0">
           <SubMenuItem href="/jpg-to-pdf" label="JPG to PDF" />
-          <SubMenuItem href="/compress-image" label="Images to 100kb" />
-          <SubMenuItem href="#" label="Images to 30kb" />
+          <SubMenuItem href="/compress-image" label="Compress Image" />
           <SubMenuItem href="/blur-face" label="Blur Face" />
           <SubMenuItem href="/face-swap" label="Face Swap" />
           <SubMenuItem href="/image-to-text" label="Image to Text" />
@@ -174,7 +171,7 @@ const PDFTools = () => {
 }
 
 const VideoTools = () => {
-  const isActive = useIsCategoryActive(['/trim-video', '/crop-video']);
+  const isActive = useIsCategoryActive(['/trim-video', '/crop-video', '/remove-watermark']);
   const [isOpen, setIsOpen] = useState(isActive);
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
@@ -189,9 +186,9 @@ const VideoTools = () => {
       </SidebarMenuItem>
       <CollapsibleContent className="pl-8">
         <SidebarMenu className="py-1 gap-0">
-          <SubMenuItem href="/trim-video" label="Trim Video" icon={Scissors} />
-          <SubMenuItem href="/crop-video" label="Crop Video" icon={Crop}/>
-          <SubMenuItem href="#" label="Remove Watermark" />
+          <SubMenuItem href="/trim-video" label="Trim Video" />
+          <SubMenuItem href="/crop-video" label="Crop Video" />
+          <SubMenuItem href="/remove-watermark" label="Remove Watermark" />
           <SubMenuItem href="#" label="Blur Face in Video" />
         </SidebarMenu>
       </CollapsibleContent>
@@ -265,7 +262,7 @@ export function AppSidebar() {
       <SidebarHeader className="p-4">
         <div className="flex items-center gap-3">
           <div className="bg-primary/10 border border-primary/20 text-primary p-2 rounded-lg">
-            <FileText className="w-6 h-6" />
+            <Eraser className="w-6 h-6" />
           </div>
           <h1 className="text-xl font-semibold font-headline">Toolbox</h1>
         </div>

@@ -82,7 +82,7 @@ const PDFTools = () => {
         '/compress-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', 
         '/protect-pdf', '/unlock-pdf', '/unmask-aadhar',
         '/pdf-to-word', '/pdf-to-ppt', '/pdf-to-jpg', '/pdf-to-excel',
-        '/e-sign', '/pdf-scanner'
+        '/e-sign'
     ];
     const isActive = useIsCategoryActive(pdfToolPaths);
     const [isOpen, setIsOpen] = useState(isActive);
@@ -114,8 +114,6 @@ const PDFTools = () => {
                 <SidebarMenu className="py-1 gap-0">
                    {/* e-Sign */}
                    <SubMenuItem href="/e-sign" label="e-Sign PDF" icon={FileSignature} isActive={useIsActive('/e-sign')} isSub />
-                   {/* PDF Scanner */}
-                   <SubMenuItem href="/pdf-scanner" label="PDF Scanner" icon={Compass} isActive={useIsActive('/pdf-scanner')} isSub />
                    {/* Compress */}
                     <Collapsible open={isCompressOpen} onOpenChange={setIsCompressOpen}>
                         <CollapsibleTrigger className="w-full">

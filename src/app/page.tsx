@@ -14,13 +14,6 @@ const tools = [
     href: "/e-sign",
   },
   {
-    title: "PDF Scanner",
-    description: "Scan to PDF from your phone.",
-    icon: Compass,
-    color: "text-green-500",
-    href: "/pdf-scanner",
-  },
-  {
     title: "Split PDF",
     description: "Split a PDF into multiple files.",
     icon: Scissors,

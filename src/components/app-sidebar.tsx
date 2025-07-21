@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import {
@@ -172,12 +173,13 @@ const PDFTools = () => {
 }
 
 const VideoTools = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const isActive = useIsCategoryActive(['/trim-video']);
+  const [isOpen, setIsOpen] = useState(isActive);
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
       <SidebarMenuItem>
         <CollapsibleTrigger asChild>
-          <SidebarMenuButton variant="ghost" className="w-full justify-start">
+          <SidebarMenuButton variant="ghost" className="w-full justify-start" isActive={isActive}>
             <Video className="w-5 h-5" />
             <span>Video</span>
             <ChevronDown className={cn("ml-auto h-4 w-4 transition-transform", isOpen && "rotate-180")} />
@@ -186,7 +188,7 @@ const VideoTools = () => {
       </SidebarMenuItem>
       <CollapsibleContent className="pl-8">
         <SidebarMenu className="py-1 gap-0">
-          <SubMenuItem href="#" label="Trim Video" />
+          <SubMenuItem href="/trim-video" label="Trim Video" />
           <SubMenuItem href="#" label="Crop Video" />
           <SubMenuItem href="#" label="Remove Watermark" />
           <SubMenuItem href="#" label="Blur Face in Video" />

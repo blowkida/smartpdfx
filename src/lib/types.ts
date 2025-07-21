@@ -1,4 +1,5 @@
 
+
 import { z } from 'zod';
 
 export const ConvertImagesToPdfInputSchema = z.object({
@@ -358,3 +359,16 @@ export const PdfToExcelOutputSchema = z.object({
   excelUri: z.string().describe("The converted Excel document as a data URI."),
 });
 export type PdfToExcelOutput = z.infer<typeof PdfToExcelOutputSchema>;
+
+// Trim Video
+export const TrimVideoInputSchema = z.object({
+  videoUri: z.string().describe("A video file as a data URI."),
+  startTime: z.string().regex(/^\d{2}:\d{2}:\d{2}$/, "Invalid time format. Use HH:MM:SS.").describe("The start time for the trim (HH:MM:SS)."),
+  endTime: z.string().regex(/^\d{2}:\d{2}:\d{2}$/, "Invalid time format. Use HH:MM:SS.").describe("The end time for the trim (HH:MM:SS)."),
+});
+export type TrimVideoInput = z.infer<typeof TrimVideoInputSchema>;
+
+export const TrimVideoOutputSchema = z.object({
+  trimmedVideoUri: z.string().describe("The trimmed video file as a data URI."),
+});
+export type TrimVideoOutput = z.infer<typeof TrimVideoOutputSchema>;

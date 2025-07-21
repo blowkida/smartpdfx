@@ -43,12 +43,13 @@ const compressPdfFlow = ai.defineFlow(
       prompt: `Extract all text from the following PDF document. Preserve page breaks by inserting '---PAGE_BREAK---' between the content of each page.
       
       Document: {{media url=pdfUri}}`,
+      input: input, // Pass the flow's input to the generate call
     });
 
     const extractedText = llmResponse.text;
 
-    if (!extractedText.trim()) {
-      throw new Error('Could not extract any text from the PDF. The document might be empty or image-based.');
+    if (!extractedText.trim() || extractedText.includes("I am sorry")) {
+      throw new Error('Could not extract any text from the PDF. The document might be empty, image-based, or unreadable.');
     }
     
     // 2. Rebuild the PDF from scratch using pdf-lib for minimal size.

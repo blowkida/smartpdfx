@@ -32,6 +32,9 @@ const pdfToPptFlow = ai.defineFlow(
       prompt: `Please convert the following PDF document into a Microsoft PowerPoint (PPTX) file. Each page of the PDF should become a separate slide. Preserve the layout, text, images, and tables as accurately as possible.
       
       Document: {{media url=pdfUri}}`,
+      input: {
+        pdfUri: input.pdfUri,
+      },
       output: {
         format: 'pptx',
       },

@@ -32,6 +32,9 @@ const pdfToExcelFlow = ai.defineFlow(
       prompt: `Please convert the tables within the following PDF document into a Microsoft Excel (XLSX) file. Each table should be placed on a separate sheet. Preserve the data and structure of the tables as accurately as possible.
       
       Document: {{media url=pdfUri}}`,
+      input: {
+        pdfUri: input.pdfUri,
+      },
       output: {
         format: 'xlsx',
       },

@@ -32,6 +32,9 @@ const pdfToWordFlow = ai.defineFlow(
       prompt: `Please convert the following PDF document into a Microsoft Word (DOCX) file. Preserve the layout, text formatting, images, and tables as accurately as possible.
       
       Document: {{media url=pdfUri}}`,
+      input: {
+        pdfUri: input.pdfUri,
+      },
       output: {
         format: 'docx',
       },

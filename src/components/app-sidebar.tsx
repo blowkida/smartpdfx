@@ -32,6 +32,7 @@ import {
   Video,
   Eraser,
   Share2,
+  UserX,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -171,7 +172,7 @@ const PDFTools = () => {
 }
 
 const VideoTools = () => {
-  const isActive = useIsCategoryActive(['/trim-video', '/crop-video', '/remove-watermark']);
+  const isActive = useIsCategoryActive(['/trim-video', '/crop-video', '/remove-watermark', '/blur-face-in-video']);
   const [isOpen, setIsOpen] = useState(isActive);
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
@@ -189,7 +190,7 @@ const VideoTools = () => {
           <SubMenuItem href="/trim-video" label="Trim Video" />
           <SubMenuItem href="/crop-video" label="Crop Video" />
           <SubMenuItem href="/remove-watermark" label="Remove Watermark" />
-          <SubMenuItem href="#" label="Blur Face in Video" />
+          <SubMenuItem href="/blur-face-in-video" label="Blur Face in Video" />
         </SidebarMenu>
       </CollapsibleContent>
     </Collapsible>

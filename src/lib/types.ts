@@ -399,3 +399,15 @@ export const RemoveWatermarkOutputSchema = z.object({
   processedVideoUri: z.string().describe("The processed video file without a watermark as a data URI."),
 });
 export type RemoveWatermarkOutput = z.infer<typeof RemoveWatermarkOutputSchema>;
+
+// Blur Face in Video
+export const BlurFaceInVideoInputSchema = z.object({
+  videoUri: z.string().describe("A video file as a data URI."),
+});
+export type BlurFaceInVideoInput = z.infer<typeof BlurFaceInVideoInputSchema>;
+
+export const BlurFaceInVideoOutputSchema = z.object({
+  processedVideoUri: z.string().describe("The processed video file with blurred faces as a data URI."),
+  faceCount: z.number().describe('The number of faces detected and blurred.'),
+});
+export type BlurFaceInVideoOutput = z.infer<typeof BlurFaceInVideoOutputSchema>;

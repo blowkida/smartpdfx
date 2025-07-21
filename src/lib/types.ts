@@ -208,7 +208,7 @@ export type OrganiseWhatsappChatOutput = z.infer<
 >;
 
 const SignaturePlacementSchema = z.object({
-  pageIndex: z.number().describe("The 0-based index of the page to place the signature on."),
+  pageIndex: z.number().int().describe("The 0-based index of the page to place the signature on."),
   x: z.number().describe("The x-coordinate for the signature placement."),
   y: z.number().describe("The y-coordinate for the signature placement."),
   width: z.number().describe("The width of the signature."),
@@ -325,3 +325,47 @@ export const CompressPdfOutputSchema = z.object({
   compressedSize: z.number().describe('The compressed PDF size in bytes.'),
 });
 export type CompressPdfOutput = z.infer<typeof CompressPdfOutputSchema>;
+
+// PDF to Word
+export const PdfToWordInputSchema = z.object({
+  pdfUri: z.string().describe("A PDF as a data URI."),
+});
+export type PdfToWordInput = z.infer<typeof PdfToWordInputSchema>;
+
+export const PdfToWordOutputSchema = z.object({
+  docxUri: z.string().describe("The converted Word document as a data URI."),
+});
+export type PdfToWordOutput = z.infer<typeof PdfToWordOutputSchema>;
+
+// PDF to PPT
+export const PdfToPptInputSchema = z.object({
+  pdfUri: z.string().describe("A PDF as a data URI."),
+});
+export type PdfToPptInput = z.infer<typeof PdfToPptInputSchema>;
+
+export const PdfToPptOutputSchema = z.object({
+  pptxUri: z.string().describe("The converted PowerPoint document as a data URI."),
+});
+export type PdfToPptOutput = z.infer<typeof PdfToPptOutputSchema>;
+
+// PDF to Excel
+export const PdfToExcelInputSchema = z.object({
+  pdfUri: z.string().describe("A PDF as a data URI."),
+});
+export type PdfToExcelInput = z.infer<typeof PdfToExcelInputSchema>;
+
+export const PdfToExcelOutputSchema = z.object({
+  excelUri: z.string().describe("The converted Excel document as a data URI."),
+});
+export type PdfToExcelOutput = z.infer<typeof PdfToExcelOutputSchema>;
+
+// PDF to JPG
+export const PdfToJpgInputSchema = z.object({
+  pdfUri: z.string().describe("A PDF as a data URI."),
+});
+export type PdfToJpgInput = z.infer<typeof PdfToJpgInputSchema>;
+
+export const PdfToJpgOutputSchema = z.object({
+  imageUris: z.array(z.string()).describe("An array of JPG image data URIs, one for each page."),
+});
+export type PdfToJpgOutput = z.infer<typeof PdfToJpgOutputSchema>;

@@ -2,7 +2,7 @@
 "use client";
 
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion, ArrowDownUp, ShieldOff, LockOpen, Users, Type, Share2, Youtube, FileSignature, RotateCcw, Minimize2 } from "lucide-react";
+import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion, ArrowDownUp, ShieldOff, LockOpen, Users, Type, Share2, Youtube, FileSignature, RotateCcw, Minimize2, FileUp } from "lucide-react";
 import Link from "next/link";
 
 const tools = [
@@ -47,6 +47,13 @@ const tools = [
     icon: FileImage,
     color: "text-yellow-500",
     href: "/jpg-to-pdf",
+  },
+  {
+    title: "PDF to JPG",
+    description: "Convert PDF pages to JPG images.",
+    icon: FileImage,
+    color: "text-yellow-600",
+    href: "/pdf-to-jpg",
   },
   {
     title: "Compress Image",
@@ -96,7 +103,28 @@ const tools = [
     icon: Users,
     color: "text-green-500",
     href: "/whatsapp-chat-organiser",
-  }
+  },
+  {
+    title: "PDF to Word",
+    description: "Convert PDF to editable Word document.",
+    icon: FileUp,
+    color: "text-blue-400",
+    href: "/pdf-to-word",
+  },
+  {
+    title: "PDF to PPT",
+    description: "Convert PDF to PowerPoint presentation.",
+    icon: FileUp,
+    color: "text-orange-400",
+    href: "/pdf-to-ppt",
+  },
+  {
+    title: "PDF to Excel",
+    description: "Convert PDF tables to Excel sheets.",
+    icon: FileUp,
+    color: "text-green-400",
+    href: "/pdf-to-excel",
+  },
 ];
 
 export default function Home() {

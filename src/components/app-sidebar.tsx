@@ -132,10 +132,10 @@ const PDFTools = () => {
                         </CollapsibleTrigger>
                         <CollapsibleContent className="pl-8">
                            <SidebarMenu className="py-1 gap-0">
-                                <SubMenuItem href="#" label="PDF to Word" isSubItem />
-                                <SubMenuItem href="#" label="PDF to PPT" isSubItem />
-                                <SubMenuItem href="#" label="PDF to JPG" isSubItem />
-                                <SubMenuItem href="#" label="PDF to Excel" isSubItem />
+                                <SubMenuItem href="/pdf-to-word" label="PDF to Word" isSubItem />
+                                <SubMenuItem href="/pdf-to-ppt" label="PDF to PPT" isSubItem />
+                                <SubMenuItem href="/pdf-to-jpg" label="PDF to JPG" isSubItem />
+                                <SubMenuItem href="/pdf-to-excel" label="PDF to Excel" isSubItem />
                            </SidebarMenu>
                         </CollapsibleContent>
                     </Collapsible>

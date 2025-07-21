@@ -7,14 +7,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { UploadCloud, FileDown, Loader2, ArrowRight, RefreshCw, FileType, CheckCircle, Minimize2 } from "lucide-react";
 import { compressImage } from '@/ai/flows/compress-image';
-import { convertPdfToImages } from '@/ai/flows/convert-pdf-to-images';
 import { convertImagesToPdf } from '@/ai/flows/convert-images-to-pdf';
 import { useToast } from '@/hooks/use-toast';
 import type { CompressPdfOutput } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
+import * as pdfjsLib from 'pdfjs-dist';
 
 export const dynamic = 'force-dynamic';
+
+// It's recommended to host this worker file yourself
+pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.mjs`;
+
 
 interface UploadedFile {
   file: File;
@@ -44,15 +48,6 @@ export default function CompressPdfPage() {
     }
   };
 
-  const fileToDataUri = (file: File): Promise<string> => {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result as string);
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  };
-
   const formatBytes = (bytes: number, decimals = 2) => {
     if (bytes === 0) return '0 Bytes';
     const k = 1024;
@@ -62,6 +57,27 @@ export default function CompressPdfPage() {
     return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
   };
 
+  const convertPdfToImagesClient = async (pdfFile: File): Promise<string[]> => {
+    const images: string[] = [];
+    const fileBuffer = await pdfFile.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: fileBuffer }).promise;
+    
+    for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const viewport = page.getViewport({ scale: 1.5 }); // Use a good scale for quality
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d');
+        canvas.height = viewport.height;
+        canvas.width = viewport.width;
+
+        if (context) {
+            await page.render({ canvasContext: context, viewport: viewport }).promise;
+            images.push(canvas.toDataURL('image/jpeg', 0.9)); // Use JPEG for better compression
+        }
+    }
+    return images;
+  }
+
   const handleCompress = async () => {
     if (!file) {
         toast({ title: "No file selected", description: "Please select a PDF to compress.", variant: "destructive" });
@@ -70,12 +86,11 @@ export default function CompressPdfPage() {
     setIsProcessing(true);
     setResult(null);
     try {
-      const originalPdfUri = await fileToDataUri(file.file);
       
-      // Step 1: Convert PDF to images
+      // Step 1: Convert PDF to images on the client
       setProcessingState('convertingToImages');
       setProgress(10);
-      const { imageUris } = await convertPdfToImages({ pdfUri: originalPdfUri });
+      const imageUris = await convertPdfToImagesClient(file.file);
       if (!imageUris || imageUris.length === 0) throw new Error("Could not extract images from PDF.");
 
       // Step 2: Compress each image
@@ -126,7 +141,7 @@ export default function CompressPdfPage() {
       a.href = result.compressedPdfUri;
       a.download = newFilename;
       document.body.appendChild(a);
-a.click();
+      a.click();
       document.body.removeChild(a);
     }
   };

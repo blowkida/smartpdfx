@@ -108,4 +108,3 @@ export async function compressPdf(
   // The actual logic is now implemented on the client page.
   throw new Error("This flow is not meant to be called directly from the server. See /app/compress-pdf/page.tsx for implementation.");
 }
-

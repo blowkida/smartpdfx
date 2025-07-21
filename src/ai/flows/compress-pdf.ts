@@ -55,7 +55,7 @@ const compressPdfFlow = ai.defineFlow(
       prompt: `You are a PDF processing expert. Extract the content from each page of the following PDF. For each page, provide the text content and a single data URI for the image content if present. If a page is only text, return the text. If it is only an image, return the imageDataUri. If it has both, return both.
       
 Document: {{media url=pdfUri}}`,
-      input: input,
+      input: { pdfUri: input.pdfUri },
     });
     
     if (!output || !output.pages || output.pages.length === 0) {

@@ -148,7 +148,7 @@ const PDFTools = () => {
                            <SidebarMenu className="py-1 gap-0">
                                 <SubMenuItem href="/merge-pdf" label="Merge PDF" isSubItem />
                                 <SubMenuItem href="/split-pdf" label="Split PDF" isSubItem />
-                                <SubMenuItem href="#" label="Rotate PDF" isSubItem />
+                                <SubMenuItem href="/rotate-pdf" label="Rotate PDF" isSubItem />
                            </SidebarMenu>
                         </CollapsibleContent>
                     </Collapsible>

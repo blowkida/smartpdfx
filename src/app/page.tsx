@@ -2,7 +2,7 @@
 "use client";
 
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion, ArrowDownUp, ShieldOff, LockOpen, Users, Type, Share2, Youtube, FileSignature } from "lucide-react";
+import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion, ArrowDownUp, ShieldOff, LockOpen, Users, Type, Share2, Youtube, FileSignature, RotateCcw } from "lucide-react";
 import Link from "next/link";
 
 const tools = [
@@ -26,6 +26,13 @@ const tools = [
     icon: FileJson,
     color: "text-purple-500",
     href: "/merge-pdf",
+  },
+   {
+    title: "Rotate PDF",
+    description: "Rotate pages in your PDF.",
+    icon: RotateCcw,
+    color: "text-teal-500",
+    href: "/rotate-pdf",
   },
   {
     title: "JPG to PDF",

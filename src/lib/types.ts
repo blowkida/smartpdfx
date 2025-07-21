@@ -282,3 +282,30 @@ export const MergePdfOutputSchema = z.object({
     ),
 });
 export type MergePdfOutput = z.infer<typeof MergePdfOutputSchema>;
+
+const RotationSchema = z.object({
+  pageIndex: z.number().int().min(0).describe("The 0-indexed page to rotate."),
+  angle: z.number().refine(val => val % 90 === 0, {
+    message: "Angle must be a multiple of 90",
+  }).describe("The rotation angle in degrees (90, 180, 270)."),
+});
+export type Rotation = z.infer<typeof RotationSchema>;
+
+export const RotatePdfInputSchema = z.object({
+  pdfUri: z
+    .string()
+    .describe(
+      "A PDF as a data URI. Expected format: 'data:application/pdf;base64,<encoded_data>'."
+    ),
+  rotations: z.array(RotationSchema).describe("An array of rotation instructions."),
+});
+export type RotatePdfInput = z.infer<typeof RotatePdfInputSchema>;
+
+export const RotatePdfOutputSchema = z.object({
+  rotatedPdfUri: z
+    .string()
+    .describe(
+      "The rotated PDF file as a data URI. Format: 'data:application/pdf;base64,<encoded_data>'."
+    ),
+});
+export type RotatePdfOutput = z.infer<typeof RotatePdfOutputSchema>;

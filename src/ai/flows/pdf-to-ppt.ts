@@ -27,7 +27,7 @@ const pdfToPptFlow = ai.defineFlow(
     outputSchema: PdfToPptOutputSchema,
   },
   async (input) => {
-    const llmResponse = await ai.generate({
+    const { output } = await ai.generate({
       model: 'googleai/gemini-2.0-flash',
       prompt: [
         {text: `Please convert the following PDF document into a Microsoft PowerPoint (PPTX) file. Each page of the PDF should become a separate slide. Preserve the layout, text, images, and tables as accurately as possible.`},
@@ -37,8 +37,6 @@ const pdfToPptFlow = ai.defineFlow(
         format: 'pptx',
       },
     });
-
-    const output = llmResponse.output();
 
     if (!output || !output.media || !output.media.url) {
         throw new Error("The AI model failed to convert the PDF to a PowerPoint document.");

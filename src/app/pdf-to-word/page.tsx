@@ -2,7 +2,6 @@
 "use client";
 
 import { useState } from 'react';
-import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,7 +9,6 @@ import { UploadCloud, FileDown, Loader2, RefreshCw, FileType, CheckCircle, FileU
 import { useToast } from '@/hooks/use-toast';
 import { pdfToWord } from '@/ai/flows/pdf-to-word';
 import type { PdfToWordInput, PdfToWordOutput } from '@/lib/types';
-import * as pdfjsLib from 'pdfjs-dist';
 
 export default function PdfToWordPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -30,27 +28,14 @@ export default function PdfToWordPage() {
     }
   };
   
-  const convertPdfToImagesClient = async (pdfFile: File): Promise<string[]> => {
-    const images: string[] = [];
-    const fileBuffer = await pdfFile.arrayBuffer();
-    pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.mjs`;
-    const pdf = await pdfjsLib.getDocument({ data: fileBuffer }).promise;
-    
-    for (let i = 1; i <= pdf.numPages; i++) {
-        const page = await pdf.getPage(i);
-        const viewport = page.getViewport({ scale: 2.0 }); // Use a good scale for quality
-        const canvas = document.createElement('canvas');
-        const context = canvas.getContext('2d');
-        canvas.height = viewport.height;
-        canvas.width = viewport.width;
-
-        if (context) {
-            await page.render({ canvasContext: context, viewport: viewport }).promise;
-            images.push(canvas.toDataURL('image/jpeg')); // Use JPEG for smaller size
-        }
-    }
-    return images;
-  }
+  const fileToDataUri = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  };
 
   const handleConvert = async () => {
     if (!file) {
@@ -60,14 +45,9 @@ export default function PdfToWordPage() {
     setIsConverting(true);
     setResult(null);
     try {
-      // Step 1: Convert PDF to images on the client
-      const imageUris = await convertPdfToImagesClient(file);
-      if (!imageUris || imageUris.length === 0) {
-        throw new Error("Could not extract any pages from the PDF.");
-      }
-
-      // Step 2: Send images to the server to be converted to a Word doc
-      const input: PdfToWordInput = { imageUris };
+      const pdfUri = await fileToDataUri(file);
+      const input: PdfToWordInput = { pdfUri };
+      
       const conversionResult = await pdfToWord(input);
       
       if (conversionResult) {

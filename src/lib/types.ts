@@ -329,7 +329,7 @@ export type CompressPdfOutput = z.infer<typeof CompressPdfOutputSchema>;
 
 // PDF to Word
 export const PdfToWordInputSchema = z.object({
-  imageUris: z.array(z.string()).describe("An array of image data URIs."),
+  pdfUri: z.string().describe("A PDF as a data URI."),
 });
 export type PdfToWordInput = z.infer<typeof PdfToWordInputSchema>;
 

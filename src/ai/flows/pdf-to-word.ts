@@ -14,7 +14,6 @@ import {
   type PdfToWordOutput,
 } from '@/lib/types';
 import { Document, Packer, Paragraph } from 'docx';
-import pdf from 'pdf-parse';
 
 export async function pdfToWord(
   input: PdfToWordInput
@@ -33,20 +32,22 @@ const pdfToWordFlow = ai.defineFlow(
       throw new Error('No PDF file was provided.');
     }
 
-    const pdfBuffer = Buffer.from(
-      pdfUri.substring(pdfUri.indexOf(',') + 1),
-      'base64'
-    );
-
-    const pdfData = await pdf(pdfBuffer);
-    const text = pdfData.text;
+    // 1. Use AI to extract text from the PDF
+    const { text } = await ai.generate({
+      model: 'googleai/gemini-2.0-flash',
+      prompt: [
+        { text: 'Extract all text from the following PDF document. Preserve line breaks and paragraph structure as best as possible. If the document is empty or contains no text, return an empty string.' },
+        { media: { url: pdfUri } },
+      ],
+    });
 
     if (!text.trim()) {
       throw new Error(
         'Could not extract any text from the PDF. It might be an image-only PDF.'
       );
     }
-
+    
+    // 2. Build a DOCX file from the extracted text
     const paragraphs = text.split('\n').map(
       (line) =>
         new Paragraph({

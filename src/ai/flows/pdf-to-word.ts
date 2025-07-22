@@ -2,8 +2,8 @@
 'use server';
 
 /**
- * @fileOverview A flow for converting a PDF to a Word document.
- * - pdfToWord - Converts a PDF to a DOCX file.
+ * @fileOverview A flow for converting a PDF to an editable Word document.
+ * - pdfToWord - Converts a PDF to a DOCX file by extracting text.
  */
 
 import { ai } from '@/ai/genkit';
@@ -13,6 +13,8 @@ import {
   type PdfToWordInput,
   type PdfToWordOutput,
 } from '@/lib/types';
+import { Document, Packer, Paragraph } from 'docx';
+import { saveAs } from 'file-saver';
 
 export async function pdfToWord(
   input: PdfToWordInput
@@ -27,30 +29,37 @@ const pdfToWordFlow = ai.defineFlow(
     outputSchema: PdfToWordOutputSchema,
   },
   async (input) => {
-    const { output } = await ai.generate({
+    // Step 1: Use AI to extract text from the PDF
+    const llmResponse = await ai.generate({
       model: 'googleai/gemini-2.0-flash',
       prompt: [
-        {text: `You are an expert document converter. Your task is to convert the provided PDF document into a high-fidelity, editable Microsoft Word (DOCX) file. 
-
-        Please ensure the following:
-        1.  **Preserve Layout**: Maintain the original layout, including columns, headers, footers, and page breaks.
-        2.  **Retain Formatting**: Keep text formatting such as bold, italics, fonts (or the closest match), and colors.
-        3.  **Include Images**: All images from the PDF must be included in their original positions.
-        4.  **Recreate Tables**: Tables should be recreated as editable Word tables, not images.
-        5.  **Full Content**: Ensure all pages and all content from the PDF are included in the final document.`},
+        {text: `Extract all text from the following PDF document. Preserve the paragraph structure and line breaks as accurately as possible.`},
         {media: {url: input.pdfUri}}
       ],
-      output: {
-        format: 'docx',
-      },
     });
 
-    if (!output || !output.media || !output.media.url) {
-        throw new Error("The AI model failed to convert the PDF to a Word document.");
+    const extractedText = llmResponse.text;
+
+    if (!extractedText) {
+        throw new Error("The AI model failed to extract any text from the PDF.");
     }
     
+    // Step 2: Create a Word document from the extracted text
+    const paragraphs = extractedText
+        .split('\n')
+        .map(line => new Paragraph(line));
+
+    const doc = new Document({
+        sections: [{ children: paragraphs }],
+    });
+
+    const buffer = await Packer.toBuffer(doc);
+    const base64 = buffer.toString('base64');
+
+    const docxUri = `data:application/vnd.openxmlformats-officedocument.wordprocessingml.document;base64,${base64}`;
+    
     return {
-      docxUri: output.media.url,
+      docxUri,
     };
   }
 );

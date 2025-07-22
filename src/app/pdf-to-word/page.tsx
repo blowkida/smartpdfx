@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { UploadCloud, FileDown, Loader2, RefreshCw, FileType, CheckCircle, FileUp } from "lucide-react";
 import { useToast } from '@/hooks/use-toast';
 import { pdfToWord } from '@/ai/flows/pdf-to-word';
-import type { PdfToWordOutput } from '@/lib/types';
+import type { PdfToWordInput, PdfToWordOutput } from '@/lib/types';
 
 export default function PdfToWordPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -46,7 +46,8 @@ export default function PdfToWordPage() {
     setResult(null);
     try {
       const pdfUri = await fileToDataUri(file);
-      const conversionResult = await pdfToWord({ pdfUri });
+      const input: PdfToWordInput = { pdfUri };
+      const conversionResult = await pdfToWord(input);
       
       if (conversionResult) {
         setResult(conversionResult);
@@ -90,7 +91,7 @@ export default function PdfToWordPage() {
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">PDF to Word</h1>
         <p className="text-lg text-muted-foreground mt-2">
-          Convert your PDF to an editable DOCX file.
+          Convert your PDF to an editable DOCX file with layout preservation.
         </p>
       </header>
       

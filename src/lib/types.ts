@@ -411,3 +411,14 @@ export const BlurFaceInVideoOutputSchema = z.object({
   faceCount: z.number().describe('The number of faces detected and blurred.'),
 });
 export type BlurFaceInVideoOutput = z.infer<typeof BlurFaceInVideoOutputSchema>;
+
+
+export const ConvertPdfToImagesInputSchema = z.object({
+  pdfUri: z.string().describe("A PDF as a data URI."),
+});
+export type ConvertPdfToImagesInput = z.infer<typeof ConvertPdfToImagesInputSchema>;
+
+export const ConvertPdfToImagesOutputSchema = z.object({
+  imageUris: z.array(z.string()).describe("An array of data URIs for the converted images."),
+});
+export type ConvertPdfToImagesOutput = z.infer<typeof ConvertPdfToImagesOutputSchema>;

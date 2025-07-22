@@ -7,14 +7,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { UploadCloud, FileDown, Loader2, RefreshCw, FileType, CheckCircle, FileUp } from "lucide-react";
 import { useToast } from '@/hooks/use-toast';
-import { pdfToWord } from '@/ai/flows/pdf-to-word';
-import type { PdfToWordInput, PdfToWordOutput } from '@/lib/types';
+import * as pdfjsLib from 'pdfjs-dist';
+import { Document, Packer, Paragraph } from 'docx';
+import { saveAs } from 'file-saver';
+
 
 export default function PdfToWordPage() {
   const [file, setFile] = useState<File | null>(null);
   const [isConverting, setIsConverting] = useState(false);
-  const [result, setResult] = useState<PdfToWordOutput | null>(null);
+  const [result, setResult] = useState<any | null>(null);
   const { toast } = useToast();
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.mjs`;
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files[0]) {
@@ -27,15 +31,6 @@ export default function PdfToWordPage() {
       }
     }
   };
-  
-  const fileToDataUri = (file: File): Promise<string> => {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result as string);
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  };
 
   const handleConvert = async () => {
     if (!file) {
@@ -45,16 +40,28 @@ export default function PdfToWordPage() {
     setIsConverting(true);
     setResult(null);
     try {
-      const pdfUri = await fileToDataUri(file);
-      const input: PdfToWordInput = { pdfUri };
-      
-      const conversionResult = await pdfToWord(input);
-      
-      if (conversionResult) {
-        setResult(conversionResult);
-      } else {
-        throw new Error("Conversion returned no data.");
-      }
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument(new Uint8Array(arrayBuffer)).promise;
+        const numPages = pdf.numPages;
+        let fullText = '';
+
+        for(let i = 1; i <= numPages; i++) {
+            const page = await pdf.getPage(i);
+            const textContent = await page.getTextContent();
+            const pageText = textContent.items.map(item => ('str' in item ? item.str : '')).join(' ');
+            fullText += pageText + '\n\n';
+        }
+        
+        const doc = new Document({
+            sections: [{
+                properties: {},
+                children: fullText.split('\n').map(line => new Paragraph(line)),
+            }],
+        });
+
+        const blob = await Packer.toBlob(doc);
+        setResult({ docxBlob: blob });
+
     } catch (error: any) {
       console.error("Conversion failed:", error);
       toast({
@@ -68,16 +75,10 @@ export default function PdfToWordPage() {
   };
   
   const handleDownload = () => {
-    if (result && file) {
+    if (result && result.docxBlob && file) {
       const originalFilename = file.name.substring(0, file.name.lastIndexOf('.'));
       const newFilename = `${originalFilename}.docx`;
-      
-      const a = document.createElement('a');
-      a.href = result.docxUri;
-      a.download = newFilename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      saveAs(result.docxBlob, newFilename);
     }
   };
 

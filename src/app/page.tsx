@@ -2,7 +2,7 @@
 "use client";
 
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion, ArrowDownUp, ShieldOff, LockOpen, Users, Type, Share2, Youtube, FileSignature, RotateCcw, Minimize2, FileUp } from "lucide-react";
+import { FileText, Compass, Scissors, FileJson, FileImage, ShieldQuestion, ArrowDownUp, ShieldOff, LockOpen, Users, Type, Share2, Youtube, FileSignature, RotateCcw, Minimize2, FileUp, ScanText } from "lucide-react";
 import Link from "next/link";
 
 const tools = [
@@ -54,6 +54,13 @@ const tools = [
     icon: FileImage,
     color: "text-yellow-600",
     href: "/pdf-to-jpg",
+  },
+   {
+    title: "PDF OCR",
+    description: "Extract text from a PDF document.",
+    icon: ScanText,
+    color: "text-indigo-400",
+    href: "/pdf-ocr",
   },
   {
     title: "Compress Image",

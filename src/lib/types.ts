@@ -422,3 +422,17 @@ export const ConvertPdfToImagesOutputSchema = z.object({
   imageUris: z.array(z.string()).describe("An array of data URIs for the converted images."),
 });
 export type ConvertPdfToImagesOutput = z.infer<typeof ConvertPdfToImagesOutputSchema>;
+
+export const PdfOcrInputSchema = z.object({
+  pdfUri: z
+    .string()
+    .describe(
+      "A PDF as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:application/pdf;base64,<encoded_data>'."
+    ),
+});
+export type PdfOcrInput = z.infer<typeof PdfOcrInputSchema>;
+
+export const PdfOcrOutputSchema = z.object({
+  text: z.string().describe('The extracted text from the PDF.'),
+});
+export type PdfOcrOutput = z.infer<typeof PdfOcrOutputSchema>;

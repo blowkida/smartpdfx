@@ -33,6 +33,7 @@ import {
   Eraser,
   Share2,
   UserX,
+  ScanText,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -82,7 +83,7 @@ const PDFTools = () => {
         '/compress-pdf', '/merge-pdf', '/split-pdf', '/rotate-pdf', 
         '/protect-pdf', '/unlock-pdf', '/unmask-aadhar',
         '/pdf-to-word', '/pdf-to-ppt', '/pdf-to-jpg', '/pdf-to-excel',
-        '/e-sign'
+        '/e-sign', '/pdf-ocr'
     ];
     const isActive = useIsCategoryActive(pdfToolPaths);
     const [isOpen, setIsOpen] = useState(isActive);
@@ -98,6 +99,9 @@ const PDFTools = () => {
     
     const isConvertFromPdfActive = useIsCategoryActive(['/pdf-to-word', '/pdf-to-ppt', '/pdf-to-jpg', '/pdf-to-excel']);
     const [isConvertFromPdfOpen, setIsConvertFromPdfOpen] = useState(isConvertFromPdfActive);
+    
+    const isOcrActive = useIsCategoryActive(['/pdf-ocr']);
+    const [isOcrOpen, setIsOcrOpen] = useState(isOcrActive);
 
     return (
         <Collapsible open={isOpen} onOpenChange={setIsOpen}>
@@ -136,6 +140,17 @@ const PDFTools = () => {
                                 <SubMenuItem href="/pdf-to-ppt" label="PDF to PPT" isSubItem />
                                 <SubMenuItem href="/pdf-to-jpg" label="PDF to JPG" isSubItem />
                                 <SubMenuItem href="/pdf-to-excel" label="PDF to Excel" isSubItem />
+                           </SidebarMenu>
+                        </CollapsibleContent>
+                    </Collapsible>
+                     {/* OCR */}
+                    <Collapsible open={isOcrOpen} onOpenChange={setIsOcrOpen}>
+                        <CollapsibleTrigger className="w-full">
+                           <SubMenuItem href="#" label="OCR" icon={ScanText} hasSubmenu isOpen={isOcrOpen} isActive={isOcrActive} isSub />
+                        </CollapsibleTrigger>
+                        <CollapsibleContent className="pl-8">
+                           <SidebarMenu className="py-1 gap-0">
+                                <SubMenuItem href="/pdf-ocr" label="PDF OCR" isSubItem />
                            </SidebarMenu>
                         </CollapsibleContent>
                     </Collapsible>

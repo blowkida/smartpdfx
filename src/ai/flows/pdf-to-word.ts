@@ -13,7 +13,6 @@ import {
   type PdfToWordInput,
   type PdfToWordOutput,
 } from '@/lib/types';
-import { convertPdfToImages } from './convert-pdf-to-images';
 import { Document, Packer, Paragraph, ImageRun } from 'docx';
 import sharp from 'sharp';
 
@@ -29,18 +28,17 @@ const pdfToWordFlow = ai.defineFlow(
     inputSchema: PdfToWordInputSchema,
     outputSchema: PdfToWordOutputSchema,
   },
-  async (input) => {
-    // 1. Convert PDF to images
-    const { imageUris } = await convertPdfToImages({ pdfUri: input.pdfUri });
+  async ({ imageUris }) => {
     if (!imageUris || imageUris.length === 0) {
-      throw new Error("Could not extract any pages from the PDF.");
+      throw new Error("No images were provided to create the Word document.");
     }
 
     const doc = new Document({
       sections: [],
     });
     
-    const sections = await Promise.all(imageUris.map(async (imageUri) => {
+    // Create a section for each image
+    const sections = await Promise.all(imageUris.map(async (imageUri, index) => {
         const imageBuffer = Buffer.from(
           imageUri.substring(imageUri.indexOf(',') + 1),
           'base64'
@@ -48,19 +46,23 @@ const pdfToWordFlow = ai.defineFlow(
         
         const image = sharp(imageBuffer);
         const metadata = await image.metadata();
+        const width = metadata.width!;
+        const height = metadata.height!;
 
         return {
             properties: {
-                page: {
-                    margin: {
+                 // A4 page size in twips (1/1440 inch)
+                 // Let's use the image dimensions to set the page size for better fit
+                 page: {
+                    size: {
+                        width: width * (1440 / 96), // Assuming 96 DPI
+                        height: height * (1440 / 96),
+                    },
+                     margin: {
                         top: 720,
                         right: 720,
                         bottom: 720,
                         left: 720,
-                    },
-                     size: {
-                        width: metadata.width! * (720 / 96), // Convert pixels to twips (assuming 96 DPI)
-                        height: metadata.height! * (720 / 96),
                     },
                 },
             },
@@ -70,8 +72,9 @@ const pdfToWordFlow = ai.defineFlow(
                         new ImageRun({
                             data: imageBuffer,
                             transformation: {
-                                width: metadata.width!,
-                                height: metadata.height!,
+                                // Fit image to page width, considering margins
+                                width: (width * (1440 / 96)) - (720 * 2),
+                                height: (height * (1440 / 96)) - (720 * 2),
                             },
                         }),
                     ],
@@ -79,7 +82,8 @@ const pdfToWordFlow = ai.defineFlow(
             ],
         };
     }));
-    
+
+    // Add all sections to the document
     doc.addSection(sections[0]);
     for(let i = 1; i < sections.length; i++) {
         doc.addSection(sections[i]);

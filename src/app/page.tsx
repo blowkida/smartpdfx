@@ -25,7 +25,7 @@ export default function Home() {
           <div className="grid gap-6 lg:grid-cols-2 lg:gap-12 xl:gap-16">
             <div className="flex flex-col justify-center space-y-4">
               <div className="space-y-4">
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter bg-gradient-to-r from-primary via-fuchsia-500 to-indigo-600 bg-clip-text text-transparent">
+                <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tighter max-w-xl">
                   Free Compress, Convert & Customize Files Online with SmartPDFx
                 </h1>
                 <p className="max-w-[600px] text-muted-foreground md:text-xl">

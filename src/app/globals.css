@@ -62,3 +62,9 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer components {
+    .icon-orange {
+        @apply text-orange-500;
+    }
+}

@@ -6,44 +6,46 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from '@/components/ui/sheet';
-import { Menu, Eraser } from 'lucide-react';
+import { Menu, Eraser, Heart } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { tools, toolCategories } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from './ui/scroll-area';
 
-const NavLink = ({ href, children }: { href: string; children: React.ReactNode }) => {
+const NavLink = ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) => {
     const pathname = usePathname();
     const isActive = pathname === href;
     return (
-        <Link href={href} className={cn("text-sm font-medium transition-colors hover:text-primary", isActive ? "text-primary" : "text-muted-foreground")}>
+        <Link href={href} className={cn("text-sm font-medium transition-colors hover:text-primary", isActive ? "text-primary" : "text-muted-foreground", className)}>
             {children}
         </Link>
     );
 };
 
-const CategoryDropdown = () => {
+const ToolsDropdown = () => {
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="text-sm font-medium text-muted-foreground hover:text-primary">
+                <Button variant="ghost" className="text-sm font-medium text-muted-foreground hover:text-primary hover:bg-transparent -ml-3">
                     All Tools
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-64">
-                {toolCategories.map(category => (
-                    <DropdownMenuGroup key={category.id}>
-                         <h3 className="px-2 py-1.5 text-sm font-semibold text-foreground">{category.name}</h3>
-                        {tools.filter(tool => tool.category === category.id).map(tool => (
-                            <Link href={tool.href} key={tool.title} passHref>
-                                <DropdownMenuItem className="flex items-center gap-2 cursor-pointer">
-                                    <tool.icon className={`h-4 w-4 ${tool.color}`} />
-                                    <span>{tool.title}</span>
-                                </DropdownMenuItem>
-                            </Link>
-                        ))}
-                    </DropdownMenuGroup>
-                ))}
+                <ScrollArea className="h-96">
+                    {toolCategories.map(category => (
+                        <DropdownMenuGroup key={category.id}>
+                            <h3 className="px-2 py-1.5 text-sm font-semibold text-foreground">{category.name}</h3>
+                            {tools.filter(tool => tool.category === category.id).map(tool => (
+                                <Link href={tool.href} key={tool.title} passHref>
+                                    <DropdownMenuItem className="flex items-center gap-2 cursor-pointer hover:!text-orange-500">
+                                        <tool.icon className="h-4 w-4 text-orange-500 icon-orange" />
+                                        <span>{tool.title}</span>
+                                    </DropdownMenuItem>
+                                </Link>
+                            ))}
+                        </DropdownMenuGroup>
+                    ))}
+                </ScrollArea>
             </DropdownMenuContent>
         </DropdownMenu>
     );
@@ -75,7 +77,7 @@ const MobileNav = () => {
                                 <div className="flex flex-col space-y-2">
                                 {tools.filter(tool => tool.category === category.id).map(tool => (
                                     <Link href={tool.href} key={tool.title} onClick={() => setIsOpen(false)} className="flex items-center gap-3 rounded-md p-2 text-muted-foreground hover:bg-accent hover:text-accent-foreground">
-                                        <tool.icon className={`h-5 w-5 ${tool.color}`} />
+                                        <tool.icon className="h-5 w-5 text-orange-500" />
                                         <span>{tool.title}</span>
                                     </Link>
                                 ))}
@@ -98,9 +100,13 @@ export function AppHeader() {
                         <Eraser className="h-6 w-6 text-primary" />
                         <span className="hidden font-bold sm:inline-block">Toolbox</span>
                     </Link>
-                    <nav className="flex items-center space-x-6 text-sm font-medium">
-                        <NavLink href="/">Home</NavLink>
-                        <CategoryDropdown />
+                    <nav className="flex items-center space-x-4 text-sm font-medium">
+                        <ToolsDropdown />
+                        <NavLink href="/compress-image">Compress</NavLink>
+                        <NavLink href="/jpg-to-pdf">Convert</NavLink>
+                        <NavLink href="/compress-image">100Kb Image</NavLink>
+                        <NavLink href="/pdf-ocr">OCR PDF</NavLink>
+                        <NavLink href="/e-sign">Sign</NavLink>
                     </nav>
                 </div>
 
@@ -108,15 +114,11 @@ export function AppHeader() {
                     <MobileNav />
                 </div>
                 
-                <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
-                     <div className="w-full flex-1 md:w-auto md:flex-none">
-                        {/* Could be a search bar in the future */}
-                    </div>
-                    <nav className="flex items-center">
-                         <Button>
-                            Get Started
-                         </Button>
-                    </nav>
+                <div className="flex flex-1 items-center justify-end">
+                     <Button>
+                        <Heart className="mr-2 h-4 w-4 fill-current"/>
+                        Donate ₹ 1
+                     </Button>
                 </div>
             </div>
         </header>

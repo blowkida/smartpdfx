@@ -23,6 +23,43 @@ const NavLink = ({ href, children, className }: { href: string; children: React.
     );
 };
 
+const MegaMenuItem = ({ tool }: { tool: (typeof tools)[number] }) => {
+  const [isHovered, setIsHovered] = useState(false);
+
+  const customStyle = {
+    '--icon-color': tool.color,
+    '--icon-hover-bg': tool.color,
+  } as React.CSSProperties;
+
+  return (
+    <Link
+      href={tool.href}
+      passHref
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <div
+        style={customStyle}
+        className={cn(
+          'mega-menu-item group cursor-pointer',
+        )}
+      >
+        <tool.icon
+          className="h-5 w-5 transition-colors"
+          style={{ color: isHovered ? '#fff' : tool.color }}
+        />
+        <span
+          className="text-sm font-medium transition-colors"
+          style={{ color: isHovered ? '#fff' : 'hsl(var(--foreground))' }}
+        >
+          {tool.title}
+        </span>
+      </div>
+    </Link>
+  );
+};
+
+
 const ToolsMegaMenu = () => {
     return (
         <NavigationMenu>
@@ -32,16 +69,33 @@ const ToolsMegaMenu = () => {
                         <Grid className="mr-2 h-4 w-4" /> All Tools
                     </NavigationMenuTrigger>
                     <NavigationMenuContent>
-                         <ScrollArea className="h-[70vh] w-auto">
-                            <div className="p-4 w-[calc(100vw-2rem)] md:w-[680px] lg:w-[920px] grid md:grid-cols-3 lg:grid-cols-4 gap-4">
+                         <ScrollArea className="h-auto max-h-[70vh]">
+                            <div className="p-4 w-[calc(100vw-2rem)] md:w-auto lg:w-[1200px] grid md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-x-4 gap-y-2">
                                 {toolCategories.map(category => (
-                                    <div key={category.id} className="flex flex-col space-y-2">
+                                    <div key={category.id} className="flex flex-col space-y-1">
                                         <h3 className="px-2 py-1.5 text-sm font-semibold text-foreground">{category.name}</h3>
                                         {tools.filter(tool => tool.category === category.id).map(tool => (
-                                            <Link href={tool.href} key={tool.title} passHref>
-                                                <div className={cn("mega-menu-item cursor-pointer", tool.highlight && "mega-menu-item-highlight")}>
-                                                    <tool.icon className={cn("h-5 w-5", tool.highlight ? 'icon-red' : 'icon-orange')} />
-                                                    <span className="text-sm font-medium">{tool.title}</span>
+                                            <Link
+                                              href={tool.href}
+                                              key={tool.title}
+                                              passHref
+                                            >
+                                                <div
+                                                    className="mega-menu-item cursor-pointer"
+                                                    style={{ '--icon-color': tool.color } as React.CSSProperties}
+                                                    onMouseEnter={(e) => {
+                                                        e.currentTarget.style.backgroundColor = tool.color;
+                                                        (e.currentTarget.querySelector('svg') as HTMLElement).style.color = 'white';
+                                                        (e.currentTarget.querySelector('span') as HTMLElement).style.color = 'white';
+                                                    }}
+                                                    onMouseLeave={(e) => {
+                                                        e.currentTarget.style.backgroundColor = 'transparent';
+                                                        (e.currentTarget.querySelector('svg') as HTMLElement).style.color = tool.color;
+                                                        (e.currentTarget.querySelector('span') as HTMLElement).style.color = 'hsl(var(--foreground))';
+                                                    }}
+                                                >
+                                                    <tool.icon className="h-5 w-5 transition-colors" style={{ color: tool.color }} />
+                                                    <span className="text-sm font-medium transition-colors">{tool.title}</span>
                                                 </div>
                                             </Link>
                                         ))}
@@ -83,7 +137,7 @@ const MobileNav = () => {
                                 <div className="flex flex-col space-y-2">
                                 {tools.filter(tool => tool.category === category.id).map(tool => (
                                     <Link href={tool.href} key={tool.title} onClick={() => setIsOpen(false)} className="flex items-center gap-3 rounded-md p-2 text-muted-foreground hover:bg-accent hover:text-accent-foreground">
-                                        <tool.icon className="h-5 w-5 icon-orange" />
+                                        <tool.icon className="h-5 w-5" style={{ color: tool.color }} />
                                         <span>{tool.title}</span>
                                     </Link>
                                 ))}

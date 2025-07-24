@@ -64,22 +64,7 @@
 }
 
 @layer components {
-    .icon-orange {
-        @apply text-primary;
-    }
     .mega-menu-item {
         @apply flex items-center gap-3 rounded-md p-2 text-sm font-medium text-foreground hover:bg-accent hover:text-accent-foreground;
-    }
-    .mega-menu-item:hover .icon-orange {
-        @apply text-primary;
-    }
-    .mega-menu-item-highlight .icon-red {
-        @apply text-red-500;
-    }
-    .mega-menu-item-highlight:hover {
-        @apply bg-red-500 text-white;
-    }
-    .mega-menu-item-highlight:hover .icon-red {
-        @apply text-white;
     }
 }

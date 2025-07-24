@@ -33,7 +33,7 @@ const ToolsMegaMenu = () => {
                     </NavigationMenuTrigger>
                     <NavigationMenuContent>
                          <ScrollArea className="h-auto max-h-[70vh]">
-                            <div className="p-4 w-[calc(100vw-2rem)] md:w-auto lg:max-w-7xl lg:w-full grid md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-x-4 gap-y-2">
+                            <div className="p-6 w-[calc(100vw-2rem)] lg:w-auto grid lg:grid-cols-4 xl:grid-cols-6 gap-x-6 gap-y-4">
                                 {toolCategories.map(category => (
                                     <div key={category.id} className="flex flex-col space-y-1">
                                         <h3 className="px-2 py-1.5 text-sm font-semibold text-foreground">{category.name}</h3>

@@ -5,20 +5,31 @@ import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/ca
 import Link from "next/link";
 import { tools } from "@/lib/data";
 import Image from "next/image";
+import { ArrowDownUp, FileSignature, Scissors, FileJson, RotateCcw } from "lucide-react";
 
 export default function Home() {
   return (
     <main className="flex-1">
-      <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48">
+      <section className="relative w-full py-12 md:py-24 lg:py-32 xl:py-48 overflow-hidden">
+        {/* Floating Icons */}
+        <div className="absolute inset-0 -z-10">
+            <ArrowDownUp className="absolute top-[10%] left-[5%] h-8 w-8 text-primary/30 rotate-12" />
+            <FileSignature className="absolute top-[20%] right-[10%] h-10 w-10 text-blue-400/30 -rotate-6" />
+            <Scissors className="absolute bottom-[15%] left-[20%] h-7 w-7 text-fuchsia-400/30 rotate-3" />
+            <FileJson className="absolute bottom-[25%] right-[25%] h-9 w-9 text-indigo-400/30 rotate-12" />
+            <RotateCcw className="absolute top-[60%] right-[15%] h-8 w-8 text-primary/30 -rotate-12" />
+            <ArrowDownUp className="absolute top-[70%] left-[10%] h-6 w-6 text-fuchsia-400/30 rotate-6" />
+        </div>
+
         <div className="container px-4 md:px-6">
           <div className="grid gap-6 lg:grid-cols-2 lg:gap-12 xl:gap-16">
             <div className="flex flex-col justify-center space-y-4">
-              <div className="space-y-2">
-                <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
-                  Online File Conversion Tools
+              <div className="space-y-4">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter bg-gradient-to-r from-primary via-fuchsia-500 to-indigo-600 bg-clip-text text-transparent">
+                  Free Compress, Convert & Customize Files Online with SmartPDFx
                 </h1>
                 <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                  Your one-stop shop for all file conversion and manipulation needs. Fast, secure, and easy to use.
+                  Edit PDFs, Mask Aadhaar, Remove Backgrounds, Convert, Compress, Sign & Edit – Smarter
                 </p>
               </div>
             </div>

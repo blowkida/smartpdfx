@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -6,8 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from '@/components/ui/sheet';
-import { Menu, Eraser, Grid, Heart } from 'lucide-react';
-import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from '@/components/ui/navigation-menu';
+import { Menu, Eraser, Grid, Heart, ChevronDown } from 'lucide-react';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { tools, toolCategories } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from './ui/scroll-area';
@@ -24,54 +23,52 @@ const NavLink = ({ href, children, className }: { href: string; children: React.
 };
 
 const ToolsMegaMenu = () => {
+    const [isOpen, setIsOpen] = useState(false);
     return (
-        <NavigationMenu>
-            <NavigationMenuList>
-                <NavigationMenuItem>
-                    <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-primary bg-transparent hover:bg-transparent focus:bg-transparent data-[state=open]:bg-transparent">
-                        <Grid className="mr-2 h-4 w-4" /> All Tools
-                    </NavigationMenuTrigger>
-                    <NavigationMenuContent>
-                        <div className="w-full p-6 lg:p-8">
-                             <ScrollArea className="h-auto max-h-[70vh]">
-                                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-x-6 gap-y-4 pr-6">
-                                    {toolCategories.map(category => (
-                                        <div key={category.id} className="flex flex-col space-y-1">
-                                            <h3 className="px-2 py-1.5 text-sm font-semibold text-foreground">{category.name}</h3>
-                                            {tools.filter(tool => tool.category === category.id).map(tool => (
-                                                <Link
-                                                  href={tool.href}
-                                                  key={tool.title}
-                                                  passHref
-                                                >
-                                                    <div
-                                                        className="mega-menu-item cursor-pointer"
-                                                        style={{ '--icon-color': tool.color } as React.CSSProperties}
-                                                        onMouseEnter={(e) => {
-                                                            e.currentTarget.style.backgroundColor = tool.color;
-                                                            (e.currentTarget.querySelector('svg') as HTMLElement).style.color = 'white';
-                                                            (e.currentTarget.querySelector('span') as HTMLElement).style.color = 'white';
-                                                        }}
-                                                        onMouseLeave={(e) => {
-                                                            e.currentTarget.style.backgroundColor = 'transparent';
-                                                            (e.currentTarget.querySelector('svg') as HTMLElement).style.color = tool.color;
-                                                            (e.currentTarget.querySelector('span') as HTMLElement).style.color = 'hsl(var(--foreground))';
-                                                        }}
-                                                    >
-                                                        <tool.icon className="h-5 w-5 transition-colors" style={{ color: tool.color }} />
-                                                        <span className="text-sm font-medium transition-colors">{tool.title}</span>
-                                                    </div>
-                                                </Link>
-                                            ))}
+        <Popover open={isOpen} onOpenChange={setIsOpen}>
+            <PopoverTrigger asChild>
+                <Button variant="ghost" className="text-sm font-medium text-muted-foreground hover:text-primary data-[state=open]:bg-accent data-[state=open]:text-accent-foreground">
+                    <Grid className="mr-2 h-4 w-4" /> All Tools <ChevronDown className={cn("ml-1 h-4 w-4 transition-transform", isOpen && "rotate-180")} />
+                </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-screen max-w-screen-lg p-6 lg:p-8" align="center">
+                <ScrollArea className="h-auto max-h-[70vh]">
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-6 gap-y-4 pr-6">
+                        {toolCategories.map(category => (
+                            <div key={category.id} className="flex flex-col space-y-1">
+                                <h3 className="px-2 py-1.5 text-sm font-semibold text-foreground">{category.name}</h3>
+                                {tools.filter(tool => tool.category === category.id).map(tool => (
+                                    <Link
+                                        href={tool.href}
+                                        key={tool.title}
+                                        passHref
+                                        onClick={() => setIsOpen(false)}
+                                    >
+                                        <div
+                                            className="mega-menu-item cursor-pointer"
+                                            onMouseEnter={(e) => {
+                                                e.currentTarget.style.backgroundColor = tool.color;
+                                                (e.currentTarget.querySelector('svg') as HTMLElement).style.color = 'white';
+                                                (e.currentTarget.querySelector('span') as HTMLElement).style.color = 'white';
+                                            }}
+                                            onMouseLeave={(e) => {
+                                                e.currentTarget.style.backgroundColor = 'transparent';
+                                                const icon = e.currentTarget.querySelector('svg') as HTMLElement;
+                                                if (icon) icon.style.color = tool.color;
+                                                (e.currentTarget.querySelector('span') as HTMLElement).style.color = 'hsl(var(--foreground))';
+                                            }}
+                                        >
+                                            <tool.icon className="h-5 w-5 transition-colors" style={{ color: tool.color }} />
+                                            <span className="text-sm font-medium transition-colors">{tool.title}</span>
                                         </div>
-                                    ))}
-                                </div>
-                            </ScrollArea>
-                        </div>
-                    </NavigationMenuContent>
-                </NavigationMenuItem>
-            </NavigationMenuList>
-        </NavigationMenu>
+                                    </Link>
+                                ))}
+                            </div>
+                        ))}
+                    </div>
+                </ScrollArea>
+            </PopoverContent>
+        </Popover>
     );
 };
 

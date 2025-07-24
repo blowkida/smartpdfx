@@ -33,8 +33,8 @@ const ToolsMegaMenu = () => {
                 </Button>
             </PopoverTrigger>
             <PopoverContent className="w-screen max-w-7xl mx-auto p-6 lg:p-8" align="center">
-                <ScrollArea className="h-auto max-h-[80vh]">
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-6 gap-y-4 pr-6">
+                <ScrollArea className="max-h-[80vh]">
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-6 gap-y-8 pr-6">
                         {toolCategories.map(category => (
                             <div key={category.id} className="flex flex-col space-y-1">
                                 <h3 className="px-2 py-1.5 text-sm font-semibold text-foreground">{category.name}</h3>

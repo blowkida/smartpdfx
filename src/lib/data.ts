@@ -1,21 +1,21 @@
-import { FileSignature, Scissors, FileJson, RotateCcw, Minimize2, LockOpen, ShieldQuestion, ShieldOff, FileUp, ScanText, FileImage, Users, Type, Video, Eraser, UserX, Share2, ArrowDownUp, Crop } from "lucide-react";
+import { FileSignature, Scissors, FileJson, RotateCcw, Minimize2, LockOpen, ShieldQuestion, ShieldOff, FileUp, ScanText, FileImage, Users, Type, Video, Eraser, UserX, Share2, ArrowDownUp, Crop, Grid } from "lucide-react";
 
 export const tools = [
   {
-    title: "e-Sign PDF",
-    description: "Sign a PDF online.",
-    icon: FileSignature,
-    color: "text-blue-500",
-    href: "/e-sign",
-    category: 'pdf'
+    title: "Compress PDF",
+    description: "Reduce the size of your PDF.",
+    icon: Minimize2,
+    color: "text-red-500",
+    href: "/compress-pdf",
+    category: 'compress'
   },
   {
-    title: "Split PDF",
-    description: "Split a PDF into multiple files.",
-    icon: Scissors,
-    color: "text-red-500",
-    href: "/split-pdf",
-    category: 'pdf'
+    title: "Compress Image",
+    description: "Compress an image to a smaller size.",
+    icon: ArrowDownUp,
+    color: "text-indigo-500",
+    href: "/compress-image",
+    category: 'compress'
   },
   {
     title: "Merge PDF",
@@ -23,7 +23,15 @@ export const tools = [
     icon: FileJson,
     color: "text-purple-500",
     href: "/merge-pdf",
-    category: 'pdf'
+    category: 'organize'
+  },
+  {
+    title: "Split PDF",
+    description: "Split a PDF into multiple files.",
+    icon: Scissors,
+    color: "text-red-500",
+    href: "/split-pdf",
+    category: 'organize'
   },
    {
     title: "Rotate PDF",
@@ -31,71 +39,15 @@ export const tools = [
     icon: RotateCcw,
     color: "text-teal-500",
     href: "/rotate-pdf",
-    category: 'pdf'
-  },
-   {
-    title: "Compress PDF",
-    description: "Reduce the size of your PDF.",
-    icon: Minimize2,
-    color: "text-green-500",
-    href: "/compress-pdf",
-    category: 'pdf'
+    category: 'organize'
   },
   {
-    title: "JPG to PDF",
-    description: "Convert JPG images to PDF.",
-    icon: FileImage,
-    color: "text-yellow-500",
-    href: "/jpg-to-pdf",
-    category: 'pdf'
-  },
-  {
-    title: "PDF to JPG",
-    description: "Convert PDF pages to JPG images.",
-    icon: FileImage,
-    color: "text-yellow-600",
-    href: "/pdf-to-jpg",
-    category: 'pdf'
-  },
-   {
-    title: "PDF OCR",
-    description: "Extract text from a PDF document.",
-    icon: ScanText,
-    color: "text-indigo-400",
-    href: "/pdf-ocr",
-    category: 'pdf'
-  },
-   {
-    title: "Unlock PDF",
-    description: "Remove password from a PDF.",
-    icon: LockOpen,
-    color: "text-cyan-500",
-    href: "/unlock-pdf",
-    category: 'pdf'
-  },
-   {
-    title: "Protect PDF",
-    description: "Add a password to your PDF.",
-    icon: ShieldQuestion,
-    color: "text-orange-500",
-    href: "/protect-pdf",
-    category: 'pdf'
-  },
-  {
-    title: "Mask Aadhar in PDF",
-    description: "Mask Aadhar card in a PDF.",
-    icon: ShieldOff,
-    color: "text-pink-500",
-    href: "/unmask-aadhar",
-    category: 'pdf'
-  },
-    {
     title: "PDF to Word",
     description: "Convert PDF to editable Word.",
     icon: FileUp,
     color: "text-blue-400",
     href: "/pdf-to-word",
-    category: 'pdf'
+    category: 'convert_from_pdf'
   },
   {
     title: "PDF to PPT",
@@ -103,7 +55,7 @@ export const tools = [
     icon: FileUp,
     color: "text-orange-400",
     href: "/pdf-to-ppt",
-    category: 'pdf'
+    category: 'convert_from_pdf'
   },
   {
     title: "PDF to Excel",
@@ -111,15 +63,71 @@ export const tools = [
     icon: FileUp,
     color: "text-green-400",
     href: "/pdf-to-excel",
-    category: 'pdf'
+    category: 'convert_from_pdf'
+  },
+  {
+    title: "PDF to JPG",
+    description: "Convert PDF pages to JPG images.",
+    icon: FileImage,
+    color: "text-yellow-600",
+    href: "/pdf-to-jpg",
+    category: 'convert_from_pdf'
+  },
+  {
+    title: "JPG to PDF",
+    description: "Convert JPG images to PDF.",
+    icon: FileImage,
+    color: "text-yellow-500",
+    href: "/jpg-to-pdf",
+    category: 'convert_to_pdf'
+  },
+  {
+    title: "Image to Text (OCR)",
+    description: "Extract text from an image.",
+    icon: ScanText,
+    color: "text-lime-500",
+    href: "/image-to-text",
+    category: 'convert_to_pdf'
   },
    {
-    title: "Compress Image",
-    description: "Compress an image to a smaller size.",
-    icon: ArrowDownUp,
-    color: "text-indigo-500",
-    href: "/compress-image",
-    category: 'image'
+    title: "PDF OCR",
+    description: "Extract text from a PDF document.",
+    icon: ScanText,
+    color: "text-indigo-400",
+    href: "/pdf-ocr",
+    category: 'convert_to_pdf'
+  },
+  {
+    title: "e-Sign PDF",
+    description: "Sign a PDF online.",
+    icon: FileSignature,
+    color: "text-blue-500",
+    href: "/e-sign",
+    category: 'sign'
+  },
+  {
+    title: "Unlock PDF",
+    description: "Remove password from a PDF.",
+    icon: LockOpen,
+    color: "text-cyan-500",
+    href: "/unlock-pdf",
+    category: 'security'
+  },
+   {
+    title: "Protect PDF",
+    description: "Add a password to your PDF.",
+    icon: ShieldQuestion,
+    color: "text-orange-500",
+    href: "/protect-pdf",
+    category: 'security'
+  },
+  {
+    title: "Mask Aadhar",
+    description: "Mask Aadhar in PDF or Image.",
+    icon: ShieldOff,
+    color: "text-pink-500",
+    href: "/unmask-aadhar",
+    category: 'security'
   },
   {
     title: "Blur Face in Image",
@@ -127,7 +135,7 @@ export const tools = [
     icon: UserX,
     color: "text-slate-500",
     href: "/blur-face",
-    category: 'image'
+    category: 'edit'
   },
   {
     title: "Face Swap",
@@ -135,31 +143,7 @@ export const tools = [
     icon: Users,
     color: "text-teal-500",
     href: "/face-swap",
-    category: 'image'
-  },
-  {
-    title: "Image to Text",
-    description: "Extract text from an image.",
-    icon: Type,
-    color: "text-lime-500",
-    href: "/image-to-text",
-    category: 'image'
-  },
-   {
-    title: "Mask Aadhar in Image",
-    description: "Mask Aadhar card in an image.",
-    icon: ShieldOff,
-    color: "text-pink-600",
-    href: "/unmask-aadhar", // Note: This might need a separate page if functionality differs
-    category: 'image'
-  },
-  {
-    title: "Trim Video",
-    description: "Cut your video files.",
-    icon: Scissors,
-    color: "text-red-600",
-    href: "/trim-video",
-    category: 'video'
+    category: 'edit'
   },
   {
     title: "Crop Video",
@@ -167,7 +151,15 @@ export const tools = [
     icon: Crop,
     color: "text-yellow-600",
     href: "/crop-video",
-    category: 'video'
+    category: 'edit'
+  },
+  {
+    title: "Trim Video",
+    description: "Cut your video files.",
+    icon: Scissors,
+    color: "text-red-600",
+    href: "/trim-video",
+    category: 'edit'
   },
    {
     title: "Remove Watermark",
@@ -175,7 +167,7 @@ export const tools = [
     icon: Eraser,
     color: "text-purple-600",
     href: "/remove-watermark",
-    category: 'video'
+    category: 'edit'
   },
   {
     title: "Blur Face in Video",
@@ -183,7 +175,7 @@ export const tools = [
     icon: UserX,
     color: "text-slate-600",
     href: "/blur-face-in-video",
-    category: 'video'
+    category: 'edit'
   },
   {
     title: "WhatsApp Chat Organiser",
@@ -196,8 +188,12 @@ export const tools = [
 ];
 
 export const toolCategories = [
-    { id: 'pdf', name: 'PDF Tools' },
-    { id: 'image', name: 'Image Tools' },
-    { id: 'video', name: 'Video Tools' },
-    { id: 'social', name: 'Social Media Tools' }
+    { id: 'compress', name: 'Compress' },
+    { id: 'organize', name: 'Organize' },
+    { id: 'convert_from_pdf', name: 'Convert from PDF' },
+    { id: 'convert_to_pdf', name: 'Convert to PDF' },
+    { id: 'sign', name: 'Sign' },
+    { id: 'security', name: 'Security' },
+    { id: 'edit', name: 'View & Edit' },
+    { id: 'social', name: 'Social Media Tools' },
 ];

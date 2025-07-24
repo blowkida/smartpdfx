@@ -24,10 +24,10 @@ export default function Home() {
             >
               <CardHeader className="flex flex-row items-center gap-4">
                 <div className="p-3 bg-muted rounded-lg">
-                  <tool.icon className={`h-6 w-6 ${tool.color}`} />
+                  <tool.icon className="h-6 w-6 text-primary" />
                 </div>
                 <div className="flex-1">
-                  <CardTitle className="text-base">{tool.title}</CardTitle>
+                  <CardTitle className="text-base font-semibold">{tool.title}</CardTitle>
                   <CardDescription className="mt-1 text-xs">{tool.description}</CardDescription>
                 </div>
               </CardHeader>

@@ -6,11 +6,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from '@/components/ui/sheet';
-import { Menu, Eraser, Heart } from 'lucide-react';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { Menu, Eraser, Grid, Heart } from 'lucide-react';
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from '@/components/ui/navigation-menu';
 import { tools, toolCategories } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from './ui/scroll-area';
+import { ThemeSwitcher } from './theme-switcher';
 
 const NavLink = ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) => {
     const pathname = usePathname();
@@ -22,34 +23,37 @@ const NavLink = ({ href, children, className }: { href: string; children: React.
     );
 };
 
-const ToolsDropdown = () => {
+const ToolsMegaMenu = () => {
     return (
-        <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="text-sm font-medium text-muted-foreground hover:text-primary hover:bg-transparent -ml-3">
-                    All Tools
-                </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-64">
-                <ScrollArea className="h-96">
-                    {toolCategories.map(category => (
-                        <DropdownMenuGroup key={category.id}>
-                            <h3 className="px-2 py-1.5 text-sm font-semibold text-foreground">{category.name}</h3>
-                            {tools.filter(tool => tool.category === category.id).map(tool => (
-                                <Link href={tool.href} key={tool.title} passHref>
-                                    <DropdownMenuItem className="flex items-center gap-2 cursor-pointer hover:!text-orange-500">
-                                        <tool.icon className="h-4 w-4 text-orange-500 icon-orange" />
-                                        <span>{tool.title}</span>
-                                    </DropdownMenuItem>
-                                </Link>
+        <NavigationMenu>
+            <NavigationMenuList>
+                <NavigationMenuItem>
+                    <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-primary bg-transparent hover:bg-transparent focus:bg-transparent data-[state=open]:bg-transparent">
+                        <Grid className="mr-2 h-4 w-4" /> All Tools
+                    </NavigationMenuTrigger>
+                    <NavigationMenuContent>
+                        <div className="p-4 w-[calc(100vw-2rem)] md:w-auto md:grid md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                            {toolCategories.map(category => (
+                                <div key={category.id} className="flex flex-col space-y-2">
+                                    <h3 className="px-2 py-1.5 text-sm font-semibold text-foreground">{category.name}</h3>
+                                    {tools.filter(tool => tool.category === category.id).map(tool => (
+                                        <Link href={tool.href} key={tool.title} passHref>
+                                            <div className="mega-menu-item cursor-pointer">
+                                                <tool.icon className="h-5 w-5 icon-orange" />
+                                                <span className="text-sm font-medium">{tool.title}</span>
+                                            </div>
+                                        </Link>
+                                    ))}
+                                </div>
                             ))}
-                        </DropdownMenuGroup>
-                    ))}
-                </ScrollArea>
-            </DropdownMenuContent>
-        </DropdownMenu>
+                        </div>
+                    </NavigationMenuContent>
+                </NavigationMenuItem>
+            </NavigationMenuList>
+        </NavigationMenu>
     );
 };
+
 
 const MobileNav = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -73,11 +77,11 @@ const MobileNav = () => {
                         <Link href="/" onClick={() => setIsOpen(false)} className="text-lg font-medium">Home</Link>
                         {toolCategories.map(category => (
                              <div key={category.id}>
-                                <h3 className="font-semibold text-foreground mb-2">{category.name}</h3>
+                                <h3 className="font-semibold text-foreground mb-2 mt-4">{category.name}</h3>
                                 <div className="flex flex-col space-y-2">
                                 {tools.filter(tool => tool.category === category.id).map(tool => (
                                     <Link href={tool.href} key={tool.title} onClick={() => setIsOpen(false)} className="flex items-center gap-3 rounded-md p-2 text-muted-foreground hover:bg-accent hover:text-accent-foreground">
-                                        <tool.icon className="h-5 w-5 text-orange-500" />
+                                        <tool.icon className="h-5 w-5 icon-orange" />
                                         <span>{tool.title}</span>
                                     </Link>
                                 ))}
@@ -100,13 +104,13 @@ export function AppHeader() {
                         <Eraser className="h-6 w-6 text-primary" />
                         <span className="hidden font-bold sm:inline-block">Toolbox</span>
                     </Link>
-                    <nav className="flex items-center space-x-4 text-sm font-medium">
-                        <ToolsDropdown />
-                        <NavLink href="/compress-image">Compress</NavLink>
-                        <NavLink href="/jpg-to-pdf">Convert</NavLink>
-                        <NavLink href="/compress-image">100Kb Image</NavLink>
-                        <NavLink href="/pdf-ocr">OCR PDF</NavLink>
-                        <NavLink href="/e-sign">Sign</NavLink>
+                    <nav className="flex items-center space-x-1 text-sm font-medium">
+                        <ToolsMegaMenu />
+                        <NavLink href="/compress-image" className="px-3 py-2">Compress</NavLink>
+                        <NavLink href="/jpg-to-pdf" className="px-3 py-2">Convert</NavLink>
+                        <NavLink href="/compress-image" className="px-3 py-2">100Kb Image</NavLink>
+                        <NavLink href="/pdf-ocr" className="px-3 py-2">OCR PDF</NavLink>
+                        <NavLink href="/e-sign" className="px-3 py-2">Sign</NavLink>
                     </nav>
                 </div>
 
@@ -114,7 +118,8 @@ export function AppHeader() {
                     <MobileNav />
                 </div>
                 
-                <div className="flex flex-1 items-center justify-end">
+                <div className="flex flex-1 items-center justify-end gap-4">
+                     <ThemeSwitcher />
                      <Button>
                         <Heart className="mr-2 h-4 w-4 fill-current"/>
                         Donate ₹ 1

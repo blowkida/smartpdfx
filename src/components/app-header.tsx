@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
@@ -33,11 +33,11 @@ const ToolsMegaMenu = () => {
                 </Button>
             </PopoverTrigger>
             <PopoverContent className="w-screen max-w-7xl mx-auto p-6 lg:p-8" align="center">
-                <ScrollArea className="max-h-[80vh]">
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-6 gap-y-8 pr-6">
+                <ScrollArea className="max-h-[80vh] h-[550px]">
+                    <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-4 pr-6">
                         {toolCategories.map(category => (
-                            <div key={category.id} className="flex flex-col space-y-1">
-                                <h3 className="px-2 py-1.5 text-sm font-semibold text-foreground">{category.name}</h3>
+                            <React.Fragment key={category.id}>
+                                <h3 className="text-sm font-semibold text-foreground mb-2 col-span-1">{category.name}</h3>
                                 {tools.filter(tool => tool.category === category.id).map(tool => (
                                     <Link
                                         href={tool.href}
@@ -64,7 +64,7 @@ const ToolsMegaMenu = () => {
                                         </div>
                                     </Link>
                                 ))}
-                            </div>
+                            </React.Fragment>
                         ))}
                     </div>
                 </ScrollArea>
@@ -88,7 +88,7 @@ const MobileNav = () => {
                 <SheetHeader>
                     <SheetTitle className="flex items-center gap-2">
                         <Eraser className="h-6 w-6 text-primary" />
-                        <span>Toolbox</span>
+                        <span>SmartPDFx</span>
                     </SheetTitle>
                 </SheetHeader>
                 <ScrollArea className="h-[calc(100vh-80px)] w-full pr-4">
@@ -121,7 +121,7 @@ export function AppHeader() {
                 <div className="mr-4 hidden md:flex">
                     <Link href="/" className="mr-6 flex items-center space-x-2">
                         <Eraser className="h-6 w-6 text-primary" />
-                        <span className="hidden font-bold sm:inline-block">Toolbox</span>
+                        <span className="hidden font-bold sm:inline-block">SmartPDFx</span>
                     </Link>
                     <nav className="flex items-center space-x-1 text-sm font-medium">
                         <ToolsMegaMenu />

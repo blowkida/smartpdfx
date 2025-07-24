@@ -5,7 +5,7 @@ import { MainLayout } from '@/components/main-layout';
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
-  title: 'PDF Toolbox',
+  title: 'SmartPDFx',
   description: 'A collection of useful tools to manage your PDF files.',
 };
 

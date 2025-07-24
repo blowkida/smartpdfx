@@ -32,7 +32,7 @@ const ToolsMegaMenu = () => {
                         <Grid className="mr-2 h-4 w-4" /> All Tools
                     </NavigationMenuTrigger>
                     <NavigationMenuContent>
-                        <div className="w-full p-6 lg:p-8">
+                        <div className="w-full p-6 lg:p-8 md:w-[calc(100vw-4rem)]">
                              <ScrollArea className="h-auto max-h-[70vh]">
                                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-x-6 gap-y-4">
                                     {toolCategories.map(category => (

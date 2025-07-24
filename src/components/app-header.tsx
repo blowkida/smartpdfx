@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -31,8 +32,8 @@ const ToolsMegaMenu = () => {
                     <Grid className="mr-2 h-4 w-4" /> All Tools <ChevronDown className={cn("ml-1 h-4 w-4 transition-transform", isOpen && "rotate-180")} />
                 </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-screen max-w-screen-lg p-6 lg:p-8" align="center">
-                <ScrollArea className="h-auto max-h-[70vh]">
+            <PopoverContent className="w-screen max-w-7xl mx-auto p-6 lg:p-8" align="center">
+                <ScrollArea className="h-auto max-h-[80vh]">
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-6 gap-y-4 pr-6">
                         {toolCategories.map(category => (
                             <div key={category.id} className="flex flex-col space-y-1">

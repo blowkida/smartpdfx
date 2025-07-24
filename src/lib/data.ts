@@ -27,56 +27,63 @@ export const tools = [
     description: "Reduce the size of your PDF.",
     icon: Minimize2,
     href: "/compress-pdf",
-    category: 'organize'
+    category: 'organize',
+    highlight: true,
   },
   {
     title: "PDF to Word",
     description: "Convert PDF to editable Word.",
     icon: FileUp,
     href: "/pdf-to-word",
-    category: 'convert_from_pdf'
+    category: 'convert_from_pdf',
+    highlight: true,
   },
   {
     title: "PDF to PPT",
     description: "Convert PDF to PowerPoint.",
     icon: FileUp,
     href: "/pdf-to-ppt",
-    category: 'convert_from_pdf'
+    category: 'convert_from_pdf',
+    highlight: true,
   },
   {
     title: "PDF to Excel",
     description: "Convert PDF tables to Excel.",
     icon: FileUp,
     href: "/pdf-to-excel",
-    category: 'convert_from_pdf'
+    category: 'convert_from_pdf',
+    highlight: true,
   },
   {
     title: "PDF to JPG",
     description: "Convert PDF pages to JPG images.",
     icon: FileImage,
     href: "/pdf-to-jpg",
-    category: 'convert_from_pdf'
+    category: 'convert_from_pdf',
   },
   {
     title: "JPG to PDF",
     description: "Convert JPG images to PDF.",
     icon: FileImage,
     href: "/jpg-to-pdf",
-    category: 'convert_to_pdf'
+    category: 'convert_to_pdf',
+    highlight: true,
   },
    {
     title: "PDF OCR",
     description: "Extract text from a PDF document.",
     icon: ScanText,
     href: "/pdf-ocr",
-    category: 'convert_to_pdf'
+    category: 'convert_to_pdf',
+    highlight: true,
   },
     {
     title: "Image to Text (OCR)",
     description: "Extract text from an image.",
     icon: ScanText,
     href: "/image-to-text",
-    category: 'convert_to_pdf'
+    category: 'convert_to_pdf',
+    highlight: true,
   },
   {
     title: "e-Sign PDF",
@@ -153,7 +160,8 @@ export const tools = [
     description: "Compress an image to a smaller size.",
     icon: ArrowDownUp,
     href: "/compress-image",
-    category: 'social'
+    category: 'social',
+    highlight: true,
   },
   {
     title: "WhatsApp Chat Organiser",

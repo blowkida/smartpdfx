@@ -73,4 +73,13 @@
     .mega-menu-item:hover .icon-orange {
         @apply text-primary;
     }
+    .mega-menu-item-highlight .icon-red {
+        @apply text-red-500;
+    }
+    .mega-menu-item-highlight:hover {
+        @apply bg-red-500 text-white;
+    }
+    .mega-menu-item-highlight:hover .icon-red {
+        @apply text-white;
+    }
 }

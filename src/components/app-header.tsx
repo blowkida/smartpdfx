@@ -39,8 +39,8 @@ const ToolsMegaMenu = () => {
                                         <h3 className="px-2 py-1.5 text-sm font-semibold text-foreground">{category.name}</h3>
                                         {tools.filter(tool => tool.category === category.id).map(tool => (
                                             <Link href={tool.href} key={tool.title} passHref>
-                                                <div className="mega-menu-item cursor-pointer">
-                                                    <tool.icon className="h-5 w-5 icon-orange" />
+                                                <div className={cn("mega-menu-item cursor-pointer", tool.highlight && "mega-menu-item-highlight")}>
+                                                    <tool.icon className={cn("h-5 w-5", tool.highlight ? 'icon-red' : 'icon-orange')} />
                                                     <span className="text-sm font-medium">{tool.title}</span>
                                                 </div>
                                             </Link>

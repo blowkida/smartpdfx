@@ -23,43 +23,6 @@ const NavLink = ({ href, children, className }: { href: string; children: React.
     );
 };
 
-const MegaMenuItem = ({ tool }: { tool: (typeof tools)[number] }) => {
-  const [isHovered, setIsHovered] = useState(false);
-
-  const customStyle = {
-    '--icon-color': tool.color,
-    '--icon-hover-bg': tool.color,
-  } as React.CSSProperties;
-
-  return (
-    <Link
-      href={tool.href}
-      passHref
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      <div
-        style={customStyle}
-        className={cn(
-          'mega-menu-item group cursor-pointer',
-        )}
-      >
-        <tool.icon
-          className="h-5 w-5 transition-colors"
-          style={{ color: isHovered ? '#fff' : tool.color }}
-        />
-        <span
-          className="text-sm font-medium transition-colors"
-          style={{ color: isHovered ? '#fff' : 'hsl(var(--foreground))' }}
-        >
-          {tool.title}
-        </span>
-      </div>
-    </Link>
-  );
-};
-
-
 const ToolsMegaMenu = () => {
     return (
         <NavigationMenu>
@@ -70,7 +33,7 @@ const ToolsMegaMenu = () => {
                     </NavigationMenuTrigger>
                     <NavigationMenuContent>
                          <ScrollArea className="h-auto max-h-[70vh]">
-                            <div className="p-4 w-[calc(100vw-2rem)] md:w-auto lg:w-[1200px] grid md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-x-4 gap-y-2">
+                            <div className="p-4 w-[calc(100vw-2rem)] md:w-auto lg:max-w-7xl lg:w-full grid md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-x-4 gap-y-2">
                                 {toolCategories.map(category => (
                                     <div key={category.id} className="flex flex-col space-y-1">
                                         <h3 className="px-2 py-1.5 text-sm font-semibold text-foreground">{category.name}</h3>
@@ -164,7 +127,7 @@ export function AppHeader() {
                         <ToolsMegaMenu />
                         <NavLink href="/compress-image" className="px-3 py-2">Compress</NavLink>
                         <NavLink href="/jpg-to-pdf" className="px-3 py-2">Convert</NavLink>
-                        <NavLink href="/compress-image" className="px-3 py-2">100Kb Image</NavLink>
+                        <NavLink href="/under-100kb-image" className="px-3 py-2">100Kb Image</NavLink>
                         <NavLink href="/pdf-ocr" className="px-3 py-2">OCR PDF</NavLink>
                         <NavLink href="/e-sign" className="px-3 py-2">Sign</NavLink>
                     </nav>

@@ -32,21 +32,23 @@ const ToolsMegaMenu = () => {
                         <Grid className="mr-2 h-4 w-4" /> All Tools
                     </NavigationMenuTrigger>
                     <NavigationMenuContent>
-                        <div className="p-4 w-[calc(100vw-2rem)] md:w-[680px] lg:w-[920px] grid md:grid-cols-3 lg:grid-cols-4 gap-4">
-                            {toolCategories.map(category => (
-                                <div key={category.id} className="flex flex-col space-y-2">
-                                    <h3 className="px-2 py-1.5 text-sm font-semibold text-foreground">{category.name}</h3>
-                                    {tools.filter(tool => tool.category === category.id).map(tool => (
-                                        <Link href={tool.href} key={tool.title} passHref>
-                                            <div className="mega-menu-item cursor-pointer">
-                                                <tool.icon className="h-5 w-5 icon-orange" />
-                                                <span className="text-sm font-medium">{tool.title}</span>
-                                            </div>
-                                        </Link>
-                                    ))}
-                                </div>
-                            ))}
-                        </div>
+                         <ScrollArea className="h-[70vh] w-auto">
+                            <div className="p-4 w-[calc(100vw-2rem)] md:w-[680px] lg:w-[920px] grid md:grid-cols-3 lg:grid-cols-4 gap-4">
+                                {toolCategories.map(category => (
+                                    <div key={category.id} className="flex flex-col space-y-2">
+                                        <h3 className="px-2 py-1.5 text-sm font-semibold text-foreground">{category.name}</h3>
+                                        {tools.filter(tool => tool.category === category.id).map(tool => (
+                                            <Link href={tool.href} key={tool.title} passHref>
+                                                <div className="mega-menu-item cursor-pointer">
+                                                    <tool.icon className="h-5 w-5 icon-orange" />
+                                                    <span className="text-sm font-medium">{tool.title}</span>
+                                                </div>
+                                            </Link>
+                                        ))}
+                                    </div>
+                                ))}
+                            </div>
+                        </ScrollArea>
                     </NavigationMenuContent>
                 </NavigationMenuItem>
             </NavigationMenuList>

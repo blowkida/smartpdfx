@@ -118,7 +118,7 @@ export function AppHeader() {
                     <MobileNav />
                 </div>
                 
-                <div className="flex flex-1 items-center justify-end gap-4">
+                <div className="flex flex-1 items-center justify-end gap-2">
                      <ThemeSwitcher />
                      <Button>
                         <Heart className="mr-2 h-4 w-4 fill-current"/>

@@ -9,6 +9,8 @@ import Image from "next/image";
 import { ArrowDownUp, FileSignature, Scissors, FileJson, RotateCcw, Copy, Check, Heart, Grid, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 function DonateDialog({ isOpen, onOpenChange }: { isOpen: boolean, onOpenChange: (open: boolean) => void }) {
   const [upiCopied, setUpiCopied] = useState(false);
@@ -159,5 +161,3 @@ export default function Home() {
     </main>
   );
 }
-
-    

@@ -1,1 +1,43 @@
-[]
+
+[
+  {
+    "slug": "mastering-pdf-compression",
+    "title": "Mastering PDF Compression: A Guide to Smaller Files",
+    "content": "Learn the best techniques to compress your PDF files without losing quality. We'll explore various tools and methods that can help you reduce file sizes for easy sharing and storage. This is essential for students, professionals, and anyone dealing with large documents.",
+    "imageUrl": "https://placehold.co/600x400.png",
+    "author": "Jane Doe",
+    "date": "2024-05-15T10:00:00.000Z"
+  },
+  {
+    "slug": "why-you-should-e-sign-documents",
+    "title": "Why You Should Switch to E-Signatures Today",
+    "content": "Electronic signatures are more than just a convenience; they are a secure and efficient way to handle documents. Discover the benefits of e-signing, from saving time and money to enhancing security. We'll show you how to get started with SmartPDFx's e-sign tool.",
+    "imageUrl": "https://placehold.co/600x400.png",
+    "author": "John Smith",
+    "date": "2024-05-10T14:30:00.000Z"
+  },
+  {
+    "slug": "unlocking-the-power-of-ocr",
+    "title": "Unlocking the Power of OCR for Your Documents",
+    "content": "Optical Character Recognition (OCR) technology can transform your scanned documents and images into searchable and editable text. This guide explores how OCR works and how you can use it to digitize your archives, streamline your workflow, and make your information more accessible.",
+    "imageUrl": "https://placehold.co/600x400.png",
+    "author": "Alice Johnson",
+    "date": "2024-05-05T09:00:00.000Z"
+  },
+  {
+    "slug": "a-deep-dive-into-image-conversion",
+    "title": "A Deep Dive into Image Conversion: JPG, PNG, and More",
+    "content": "Choosing the right image format can be tricky. This post breaks down the differences between popular formats like JPG, PNG, and WEBP. Understand the pros and cons of each, and learn how to convert between them easily using online tools.",
+    "imageUrl": "https://placehold.co/600x400.png",
+    "author": "Mike Brown",
+    "date": "2024-04-28T11:00:00.000Z"
+  },
+  {
+    "slug": "protecting-your-sensitive-data",
+    "title": "Protecting Your Sensitive Data with Aadhar Masking",
+    "content": "In an age of digital information, protecting your personal data is paramount. Learn why masking your Aadhar number on documents is a crucial security step and how our tool can help you do it effortlessly on both images and PDFs.",
+    "imageUrl": "https://placehold.co/600x400.png",
+    "author": "Priya Sharma",
+    "date": "2024-04-22T16:00:00.000Z"
+  }
+]

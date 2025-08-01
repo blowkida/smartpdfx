@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import Image from "next/image";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { UploadCloud, FileDown, Loader2, RefreshCw, ShieldCheck, FileType, CheckCircle } from "lucide-react";
@@ -11,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { maskAadharInPdf } from '@/ai/flows/mask-aadhar-in-pdf';
 import { maskAadharInImage } from '@/ai/flows/mask-aadhar-in-image';
 import { AllTools } from '@/components/all-tools';
+import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,6 +20,25 @@ interface UploadedFile {
   preview: string;
   type: 'pdf' | 'image';
 }
+
+const ToolDescription = () => (
+    <div className="max-w-4xl mx-auto my-12 text-center">
+        <Card className="p-6 md:p-8">
+            <CardTitle className="text-2xl font-bold mb-4">Secure Your Identity: Mask Aadhar Numbers</CardTitle>
+            <CardContent className="space-y-4 text-muted-foreground">
+                <p>
+                    Protecting your personal information is more important than ever. Our Aadhar Masking tool provides a crucial layer of security by automatically detecting and blacking out the first 8 digits of the Aadhar number on any uploaded document, whether it's an image or a PDF. This leaves only the last 4 digits visible, which is sufficient for verification purposes in most cases, while safeguarding your full identity.
+                </p>
+                <p>
+                    <strong>How it Works:</strong> Upload a JPG, PNG, or PDF file containing an Aadhar card. Our AI model will locate the 12-digit number and apply a precise black mask over the first two blocks of digits. The processed, secure file is then available for immediate download. If you need to remove protection, you can try our <Link href="/unlock-pdf" className="text-primary hover:underline">Unlock PDF</Link> tool.
+                </p>
+                <p className="text-sm">
+                    This privacy tool is free for everyone. To help us maintain this service, please consider a <Link href="#" className="text-primary font-bold hover:underline">Donation of just ₹1</Link>. Your support is invaluable.
+                </p>
+            </CardContent>
+        </Card>
+    </div>
+);
 
 export default function MaskAadharPage() {
   const [file, setFile] = useState<UploadedFile | null>(null);
@@ -259,6 +279,7 @@ a.click();
           </CardContent>
         </Card>
       </div>
+      <ToolDescription />
     </main>
     <AllTools />
     </>

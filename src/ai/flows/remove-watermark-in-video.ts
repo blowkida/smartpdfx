@@ -15,13 +15,10 @@ import {
   type RemoveWatermarkOutput,
 } from '@/lib/types';
 import ffmpeg from 'fluent-ffmpeg';
-import ffmpegInstaller from '@ffmpeg-installer/ffmpeg';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { z } from 'zod';
-
-ffmpeg.setFfmpegPath(ffmpegInstaller.path);
 
 const WatermarkLocationSchema = z.object({
   x: z.number().describe('The x-coordinate of the top-left corner of the watermark.'),

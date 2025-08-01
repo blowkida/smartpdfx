@@ -12,6 +12,7 @@ import { useToast } from '@/hooks/use-toast';
 import type { CompressImageInput, CompressImageOutput } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
 import { AllTools } from '@/components/all-tools';
+import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,6 +20,25 @@ interface UploadedFile {
   file: File;
   preview: string;
 }
+
+const ToolDescription = () => (
+    <div className="max-w-4xl mx-auto my-12 text-center">
+        <Card className="p-6 md:p-8">
+            <CardTitle className="text-2xl font-bold mb-4">Smart Image Compression</CardTitle>
+            <CardContent className="space-y-4 text-muted-foreground">
+                <p>
+                    Our Image Compressor uses a smart, lossy compression technique to significantly reduce the file size of your JPG, PNG, and WEBP images. By intelligently decreasing the number of colors in the image, we can shrink the file size dramatically while maintaining excellent visual quality. This is perfect for optimizing images for your website, sharing them via email, or saving storage space.
+                </p>
+                <p>
+                    <strong>How to Use:</strong> Upload your image, and our tool automatically finds the best balance between file size and quality to get it under 99KB. You'll see the original size, the compressed size, and the percentage reduction. For even smaller sizes, try our dedicated <Link href="/under-30kb-image" className="text-primary hover:underline">Under 30KB Image</Link> tool.
+                </p>
+                <p className="text-sm">
+                    Enjoy our free tools? Please consider a <Link href="#" className="text-primary font-bold hover:underline">Donation of just ₹1</Link> to help us cover server costs and continue development.
+                </p>
+            </CardContent>
+        </Card>
+    </div>
+);
 
 export default function CompressImagePage() {
   const [file, setFile] = useState<UploadedFile | null>(null);
@@ -244,6 +264,7 @@ export default function CompressImagePage() {
           </CardContent>
         </Card>
       </div>
+      <ToolDescription />
     </main>
     <AllTools />
     </>

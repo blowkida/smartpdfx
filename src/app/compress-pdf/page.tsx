@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useMemo } from 'react';
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { UploadCloud, FileDown, Loader2, ArrowRight, RefreshCw, FileType, CheckCircle, Minimize2 } from "lucide-react";
@@ -15,6 +15,7 @@ import { Progress } from '@/components/ui/progress';
 import * as pdfjsLib from 'pdfjs-dist';
 import { AllTools } from '@/components/all-tools';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,6 +29,25 @@ interface UploadedFile {
 }
 
 type ProcessingState = 'idle' | 'convertingToImages' | 'compressing' | 'convertingToPdf' | 'done';
+
+const ToolDescription = () => (
+    <div className="max-w-4xl mx-auto my-12 text-center">
+        <Card className="p-6 md:p-8">
+            <CardTitle className="text-2xl font-bold mb-4">Advanced PDF Compression Technology</CardTitle>
+            <CardContent className="space-y-4 text-muted-foreground">
+                <p>
+                    Our PDF Compressor provides a powerful solution to drastically reduce the file size of your documents without sacrificing readability. We use a sophisticated, client-side process: the tool first deconstructs your PDF into individual high-quality images, then our powerful <Link href="/compress-image" className="text-primary hover:underline">image compression</Link> engine optimizes each one. Finally, it reassembles them into a new, lightweight PDF.
+                </p>
+                <p>
+                    <strong>Features:</strong> This method is perfect for large documents with many images, ensuring they become easy to share via email or upload to the web. Your files are processed in your browser, offering maximum privacy and security.
+                </p>
+                <p className="text-sm">
+                    This service is free to use. To support our work, please consider a <Link href="#" className="text-primary font-bold hover:underline">Donation of just ₹1</Link>. It helps us keep the lights on!
+                </p>
+            </CardContent>
+        </Card>
+    </div>
+);
 
 
 const FAQ = () => (
@@ -290,6 +310,7 @@ export default function CompressPdfPage() {
           </CardContent>
         </Card>
       </div>
+      <ToolDescription />
       <FAQ />
     </main>
     <AllTools />

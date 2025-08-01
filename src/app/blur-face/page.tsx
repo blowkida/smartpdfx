@@ -13,6 +13,7 @@ import { blurFaceInImage } from '@/ai/flows/blur-face-in-image';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AllTools } from '@/components/all-tools';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,6 +21,26 @@ interface UploadedFile {
   file: File;
   preview: string;
 }
+
+const ToolDescription = () => (
+    <div className="max-w-4xl mx-auto my-12 text-center">
+        <Card className="p-6 md:p-8">
+            <CardTitle className="text-2xl font-bold mb-4">Protect Privacy with AI-Powered Face Blurring</CardTitle>
+            <CardContent className="space-y-4 text-muted-foreground">
+                <p>
+                    Our free online tool uses advanced artificial intelligence to automatically detect and blur faces in any image. Whether you're sharing photos on social media, protecting the identities of individuals in a group photo, or complying with privacy regulations, our tool makes it simple to obscure faces with a single click. The elliptical blur effect provides a professional and effective way to maintain anonymity.
+                </p>
+                <p>
+                    <strong>How to Use:</strong> Simply upload your image, click the "Blur Faces" button, and our AI will handle the rest. You'll see a before-and-after preview, and you can download the high-quality, blurred image instantly. For video files, try our <Link href="/blur-face-in-video" className="text-primary hover:underline">Blur Face in Video tool</Link>.
+                </p>
+                <p className="text-sm">
+                    Support our efforts to provide these free tools. Your <Link href="#" className="text-primary font-bold hover:underline">Donation of just ₹1</Link> helps us keep the service running.
+                </p>
+            </CardContent>
+        </Card>
+    </div>
+);
+
 
 const FAQ = () => (
     <div className="max-w-4xl mx-auto mt-12">
@@ -255,6 +276,7 @@ export default function BlurFacePage() {
           </CardContent>
         </Card>
       </div>
+      <ToolDescription />
       <FAQ />
     </main>
     <AllTools />

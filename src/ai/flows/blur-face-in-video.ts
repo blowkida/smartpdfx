@@ -15,13 +15,10 @@ import {
   type BlurFaceInVideoOutput,
 } from '@/lib/types';
 import ffmpeg from 'fluent-ffmpeg';
-import ffmpegInstaller from '@ffmpeg-installer/ffmpeg';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { z } from 'zod';
-
-ffmpeg.setFfmpegPath(ffmpegInstaller.path);
 
 // Schema for face location detection, reused from image blurring
 const BoundingBoxSchema = z.object({

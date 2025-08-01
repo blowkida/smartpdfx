@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from 'react';
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { UploadCloud, FileDown, Loader2, RefreshCw, Wand2, Video as VideoIcon, CheckCircle } from "lucide-react";
@@ -12,6 +12,26 @@ import type { BlurFaceInVideoInput, BlurFaceInVideoOutput } from '@/lib/types';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { AllTools } from '@/components/all-tools';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import Link from 'next/link';
+
+const ToolDescription = () => (
+    <div className="max-w-4xl mx-auto my-12 text-center">
+        <Card className="p-6 md:p-8">
+            <CardTitle className="text-2xl font-bold mb-4">Anonymize Videos by Blurring Faces</CardTitle>
+            <CardContent className="space-y-4 text-muted-foreground">
+                <p>
+                    Protect the privacy of individuals in your videos with our intelligent face blurring tool. Ideal for journalists, researchers, or anyone sharing videos publicly, our service automatically detects face locations and applies a consistent blur throughout the video. This ensures identities remain confidential without complex video editing software.
+                </p>
+                <p>
+                    <strong>How It Works:</strong> Upload your video file (MP4, WEBM, etc.). Our AI analyzes the footage to identify faces and then processes the video to apply a blur effect. You'll get a high-quality, ready-to-download video with all faces obscured. For still images, use our <Link href="/blur-face" className="text-primary hover:underline">Face Blur for Images</Link> tool.
+                </p>
+                <p className="text-sm">
+                    This free service is made possible by user support. A <Link href="#" className="text-primary font-bold hover:underline">Donation of just ₹1</Link> helps us maintain and improve these tools for everyone.
+                </p>
+            </CardContent>
+        </Card>
+    </div>
+);
 
 const FAQ = () => (
     <div className="max-w-4xl mx-auto mt-12">
@@ -202,6 +222,7 @@ export default function BlurFaceInVideoPage() {
           </CardContent>
         </Card>
       </div>
+      <ToolDescription />
       <FAQ />
     </main>
     <AllTools />

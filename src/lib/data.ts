@@ -1,4 +1,4 @@
-import { FileSignature, Scissors, FileJson, RotateCcw, Minimize2, LockOpen, ShieldQuestion, ShieldOff, FileUp, ScanText, FileImage, Users, Type, Video, Eraser, UserX, Share2, ArrowDownUp, Crop, Grid, Heart } from "lucide-react";
+import { FileSignature, Scissors, FileJson, RotateCcw, Minimize2, LockOpen, ShieldQuestion, ShieldOff, FileUp, ScanText, FileImage, Users, Type, Video, Eraser, UserX, Share2, ArrowDownUp, Crop, Grid, Heart, MessageSquare } from "lucide-react";
 
 export const toolCategories = [
     { id: 'compress', name: 'Compress' },
@@ -7,6 +7,7 @@ export const toolCategories = [
     { id: 'convert_to_pdf', name: 'Convert to PDF' },
     { id: 'edit', name: 'Edit PDF & Video' },
     { id: 'security', name: 'PDF Security' },
+    { id: 'ai_tools', name: 'AI Tools' },
 ];
 
 export const tools = [
@@ -236,5 +237,14 @@ export const tools = [
     href: "/blur-face",
     category: 'security',
     color: '#ec4899' // pink
+  },
+  // AI Tools
+   {
+    title: "Whatsapp Chat Organizer",
+    description: "Analyze and summarize chats.",
+    icon: MessageSquare,
+    href: "/whatsapp-chat-organiser",
+    category: 'ai_tools',
+    color: '#10b981' // emerald
   },
 ];

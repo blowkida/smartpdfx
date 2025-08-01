@@ -12,11 +12,11 @@ export function AppFooter() {
                         <span className="font-bold text-lg text-foreground">SmartPDFx</span>
                     </div>
                     <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-                        <Link href="#" className="hover:text-primary transition-colors">About Us</Link>
+                        <Link href="/about" className="hover:text-primary transition-colors">About Us</Link>
                         <Link href="/blog" className="hover:text-primary transition-colors">Blog</Link>
-                        <Link href="#" className="hover:text-primary transition-colors">Contact Us</Link>
-                        <Link href="#" className="hover:text-primary transition-colors">Privacy Policy</Link>
-                        <Link href="#" className="hover:text-primary transition-colors">Terms & Conditions</Link>
+                        <Link href="/contact" className="hover:text-primary transition-colors">Contact Us</Link>
+                        <Link href="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link>
+                        <Link href="/terms-and-conditions" className="hover:text-primary transition-colors">Terms & Conditions</Link>
                     </nav>
                 </div>
                 <div className="mt-8 text-center text-xs border-t border-border pt-4">

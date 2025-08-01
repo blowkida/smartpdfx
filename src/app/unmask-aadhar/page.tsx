@@ -10,6 +10,7 @@ import { UploadCloud, FileDown, Loader2, RefreshCw, ShieldCheck, FileType, Check
 import { useToast } from '@/hooks/use-toast';
 import { maskAadharInPdf } from '@/ai/flows/mask-aadhar-in-pdf';
 import { maskAadharInImage } from '@/ai/flows/mask-aadhar-in-image';
+import { AllTools } from '@/components/all-tools';
 
 export const dynamic = 'force-dynamic';
 
@@ -190,6 +191,7 @@ a.click();
 
 
   return (
+    <>
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">Mask Aadhar Number</h1>
@@ -258,5 +260,7 @@ a.click();
         </Card>
       </div>
     </main>
+    <AllTools />
+    </>
   );
 }

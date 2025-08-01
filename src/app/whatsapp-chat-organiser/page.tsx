@@ -15,6 +15,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Packer, Document, Paragraph, HeadingLevel, TextRun, AlignmentType } from 'docx';
 import Link from 'next/link';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { AllTools } from '@/components/all-tools';
 
 export default function WhatsappChatOrganiserPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -168,6 +169,7 @@ export default function WhatsappChatOrganiserPage() {
 
 
   return (
+    <>
     <main className="flex-1 p-4 md:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">WhatsApp Chat Analyzer</h1>
@@ -372,5 +374,7 @@ export default function WhatsappChatOrganiserPage() {
          </div>
       </div>
     </main>
+    <AllTools />
+    </>
   );
 }

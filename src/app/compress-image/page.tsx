@@ -11,6 +11,7 @@ import { compressImage } from '@/ai/flows/compress-image';
 import { useToast } from '@/hooks/use-toast';
 import type { CompressImageInput, CompressImageOutput } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
+import { AllTools } from '@/components/all-tools';
 
 export const dynamic = 'force-dynamic';
 
@@ -143,6 +144,7 @@ export default function CompressImagePage() {
   }, [result]);
 
   return (
+    <>
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">Image Compressor</h1>
@@ -243,5 +245,7 @@ export default function CompressImagePage() {
         </Card>
       </div>
     </main>
+    <AllTools />
+    </>
   );
 }

@@ -58,7 +58,7 @@ export default function PdfToJpgPage() {
         canvas.width = viewport.width;
 
         if (context) {
-          await page.render({ canvasContext: context, viewport }).promise;
+          await page.render({ canvasContext: context, viewport: viewport }).promise;
           const imageUri = canvas.toDataURL('image/jpeg', 0.9); // 0.9 quality
           imageUris.push(imageUri);
         }

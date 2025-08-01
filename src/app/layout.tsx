@@ -5,8 +5,12 @@ import { MainLayout } from '@/components/main-layout';
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
-  title: 'SmartPDFx',
-  description: 'A collection of useful tools to manage your PDF files.',
+  title: {
+    default: 'SmartPDFx - Free PDF & Image Tools',
+    template: '%s | SmartPDFx',
+  },
+  description: 'A free online suite of tools to compress, convert, edit, and secure your PDF and image files. Fast, private, and easy to use.',
+  keywords: ['PDF tools', 'image compressor', 'PDF converter', 'e-sign PDF', 'mask aadhar', 'online tools', 'free'],
 };
 
 export default function RootLayout({

@@ -8,6 +8,11 @@ import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import type { Metadata, ResolvingMetadata } from 'next';
+
+type Props = {
+  params: { slug: string }
+}
 
 async function getPost(slug: string): Promise<BlogPost | undefined> {
     const filePath = path.join(process.cwd(), 'blogs.json');
@@ -18,6 +23,31 @@ async function getPost(slug: string): Promise<BlogPost | undefined> {
     } catch (error) {
         return undefined;
     }
+}
+
+export async function generateMetadata(
+  { params }: Props,
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const post = await getPost(params.slug);
+
+  if (!post) {
+    return {
+      title: 'Post Not Found',
+    }
+  }
+
+  const description = post.content.substring(0, 155).trim() + '...';
+
+  return {
+    title: post.title,
+    description: description,
+    openGraph: {
+      title: post.title,
+      description: description,
+      images: [post.imageUrl],
+    },
+  }
 }
 
 export async function generateStaticParams() {

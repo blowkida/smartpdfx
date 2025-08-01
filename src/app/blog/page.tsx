@@ -6,6 +6,12 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import Link from "next/link";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Blog',
+  description: 'Insights, updates, and stories from the SmartPDFx team. Learn more about our PDF and image tools.',
+};
 
 async function getBlogs(): Promise<BlogPost[]> {
     const filePath = path.join(process.cwd(), 'blogs.json');

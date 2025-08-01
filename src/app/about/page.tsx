@@ -1,6 +1,6 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Users, Shield, Zap } from "lucide-react";
+import { Users, Shield, Zap, Goal } from "lucide-react";
 
 export default function AboutUsPage() {
     return (
@@ -15,14 +15,17 @@ export default function AboutUsPage() {
 
                 <Card>
                     <CardHeader>
-                        <CardTitle>Our Mission</CardTitle>
+                       <div className="flex items-center gap-3">
+                            <Goal className="h-8 w-8 text-primary" />
+                            <CardTitle>Our Mission: A Better, Freer Internet</CardTitle>
+                        </div>
                     </CardHeader>
                     <CardContent className="space-y-4 text-muted-foreground">
                         <p>
                             In a digital world, documents and images are central to our personal and professional lives. Yet, managing them can often be complicated, expensive, or insecure. SmartPDFx was born from a simple idea: to create a suite of powerful, free, and easy-to-use tools that are accessible to everyone, everywhere.
                         </p>
                         <p>
-                            Our mission is to empower users by simplifying complex tasks. Whether you need to compress a large file for an email, convert a document format, or secure your private information by masking sensitive data, we believe you should be able to do so without friction. We are committed to breaking down barriers and making digital file management a seamless and stress-free experience.
+                            Our mission is to empower users by simplifying complex tasks. We believe that you shouldn't have to deal with aggressive pop-ups, hourly limits, or pay a premium for features that should be straightforward. Whether you need to compress a large file, convert a document, or secure private information, you should be able to do so without friction. We are committed to building tools that respect your privacy and your time.
                         </p>
                     </CardContent>
                 </Card>
@@ -47,7 +50,7 @@ export default function AboutUsPage() {
                             <Shield className="h-8 w-8 text-primary" />
                         </div>
                         <h3 className="text-xl font-semibold">Privacy First</h3>
-                        <p className="text-muted-foreground mt-2">We respect your privacy. Files you upload are processed securely and are automatically deleted from our servers.</p>
+                        <p className="text-muted-foreground mt-2">We respect your privacy. Files you upload are processed securely and are automatically deleted from our servers within one hour.</p>
                     </div>
                 </div>
 

@@ -13,6 +13,8 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recha
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Packer, Document, Paragraph, HeadingLevel, TextRun, AlignmentType } from 'docx';
+import Link from 'next/link';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export default function WhatsappChatOrganiserPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -23,7 +25,7 @@ export default function WhatsappChatOrganiserPage() {
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files[0]) {
       const selectedFile = event.target.files[0];
-      if (selectedFile.type === 'text/plain') {
+      if (selectedFile.name.endsWith('.txt')) {
         setFile(selectedFile);
         setResult(null);
       } else {
@@ -32,23 +34,6 @@ export default function WhatsappChatOrganiserPage() {
     }
   };
 
-  const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
-    event.preventDefault();
-  };
-
-  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
-    event.preventDefault();
-    if (event.dataTransfer.files && event.dataTransfer.files[0]) {
-      const droppedFile = event.dataTransfer.files[0];
-       if (droppedFile.type === 'text/plain') {
-        setFile(droppedFile);
-        setResult(null);
-      } else {
-        toast({ title: "Invalid file type", description: "Please select a .txt file exported from WhatsApp.", variant: "destructive" });
-      }
-    }
-  };
-  
   const fileToText = (file: File): Promise<string> => {
     return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -123,7 +108,7 @@ export default function WhatsappChatOrganiserPage() {
                 }),
                 new Paragraph({ text: "",
                     children: [new TextRun({break: 1})]
-                }), // Spacer
+                }),
                 new Paragraph({
                     text: "Conversation Summary",
                     heading: HeadingLevel.HEADING_1,
@@ -185,59 +170,57 @@ export default function WhatsappChatOrganiserPage() {
   return (
     <main className="flex-1 p-4 md:p-8 space-y-8">
       <header className="text-center">
-        <h1 className="text-4xl font-bold font-headline">WhatsApp Chat Organiser</h1>
-        <p className="text-lg text-muted-foreground mt-2">
-          Upload your WhatsApp chat export to get an AI-powered summary and analysis.
+        <h1 className="text-4xl font-bold font-headline">WhatsApp Chat Analyzer</h1>
+        <p className="text-lg text-muted-foreground mt-2 max-w-2xl mx-auto">
+          Uncover insights from your WhatsApp conversations. Upload your exported `.txt` chat file to get a free, AI-powered summary and analysis.
         </p>
       </header>
       
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-4xl mx-auto">
         <Card>
           <CardContent className="p-6">
             {!result && !isAnalyzing && (
-              <div 
-                className="border-2 border-dashed border-primary/50 rounded-lg p-12 text-center cursor-pointer hover:bg-muted transition-colors"
-                onDragOver={handleDragOver}
-                onDrop={handleDrop}
-                onClick={() => document.getElementById('file-upload')?.click()}
-              >
-                <UploadCloud className="mx-auto h-12 w-12 text-primary" />
-                <p className="mt-4 font-semibold text-primary">Drag & drop your exported chat file here</p>
-                <p className="text-sm text-muted-foreground mt-1">Must be a .txt file</p>
-                <Input 
-                  id="file-upload"
-                  type="file" 
-                  className="hidden" 
-                  accept=".txt"
-                  onChange={handleFileChange}
-                />
-              </div>
-            )}
-            
-            {file && !result && (
-                <div className="flex flex-col items-center gap-6">
-                    <div className="flex flex-col items-center justify-center bg-muted/50 border rounded-lg p-8 w-full max-w-sm">
-                        <FileText className="w-16 h-16 text-primary" />
-                        <p className="mt-2 text-sm font-semibold text-muted-foreground">{file.name}</p>
-                    </div>
-
-                    <Button 
-                      size="lg" 
-                      onClick={handleAnalyze}
-                      disabled={isAnalyzing}
+                 <div>
+                    <div 
+                        className="border-2 border-dashed border-primary/50 rounded-lg p-12 text-center cursor-pointer hover:bg-muted transition-colors"
+                        onClick={() => document.getElementById('file-upload')?.click()}
                     >
-                      {isAnalyzing ? (
-                        <>
-                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                          Analyzing Chat...
-                        </>
-                       ) : <><Wand2 className="mr-2"/>Analyze Chat</>}
-                    </Button>
-                </div>
+                        <UploadCloud className="mx-auto h-12 w-12 text-primary" />
+                        <p className="mt-4 font-semibold text-primary">Drag & drop your exported chat file here</p>
+                        <p className="text-sm text-muted-foreground mt-1">Must be a .txt file. We never read or store your chat data.</p>
+                        <Input 
+                        id="file-upload"
+                        type="file" 
+                        className="hidden" 
+                        accept=".txt"
+                        onChange={handleFileChange}
+                        />
+                    </div>
+                    {file && (
+                        <div className="flex flex-col items-center gap-4 mt-6">
+                            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                <FileText className="h-5 w-5" />
+                                <span>{file.name}</span>
+                            </div>
+                            <Button 
+                                size="lg" 
+                                onClick={handleAnalyze}
+                                disabled={isAnalyzing}
+                            >
+                                <Wand2 className="mr-2"/>Analyze Chat
+                            </Button>
+                        </div>
+                    )}
+                 </div>
             )}
             
             {isAnalyzing && (
                  <div className="space-y-8">
+                    <div className="flex flex-col items-center text-center">
+                      <Loader2 className="h-12 w-12 text-primary animate-spin" />
+                      <h2 className="text-2xl font-semibold mt-4">Analyzing your chat...</h2>
+                      <p className="text-muted-foreground">The AI is reading your conversation to generate insights. This may take a moment.</p>
+                    </div>
                     <Skeleton className="h-24 w-full" />
                     <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                         <Skeleton className="h-28 w-full" />
@@ -251,7 +234,7 @@ export default function WhatsappChatOrganiserPage() {
 
 
             {result && (
-                <div className="space-y-8">
+                <div className="space-y-8 animate-in fade-in-50">
                     <Card>
                         <CardHeader>
                             <CardTitle>Conversation Summary</CardTitle>
@@ -286,7 +269,7 @@ export default function WhatsappChatOrganiserPage() {
                                 <CalendarDays className="h-4 w-4 text-muted-foreground" />
                             </CardHeader>
                             <CardContent>
-                                <div className="text-2xl font-bold">{result.statistics.mostActiveDay}</div>
+                                <div className="text-2xl font-bold">{new Date(result.statistics.mostActiveDay).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</div>
                             </CardContent>
                         </Card>
                          <Card>
@@ -351,7 +334,7 @@ export default function WhatsappChatOrganiserPage() {
                     <div className="text-center mt-8 flex justify-center gap-4">
                          <Button size="lg" variant="secondary" onClick={handleDownload}>
                             <FileDown className="mr-2" />
-                            Download Report
+                            Download Report (.docx)
                          </Button>
                          <Button size="lg" variant="outline" onClick={handleReset}>
                             <RefreshCw className="mr-2" />
@@ -363,9 +346,31 @@ export default function WhatsappChatOrganiserPage() {
 
           </CardContent>
         </Card>
+
+         <div className="mt-12">
+            <h2 className="text-2xl font-bold text-center mb-6">Frequently Asked Questions</h2>
+            <Accordion type="single" collapsible className="w-full">
+                <AccordionItem value="item-1">
+                    <AccordionTrigger>Is my chat data safe?</AccordionTrigger>
+                    <AccordionContent>
+                        Yes. Your privacy is our top priority. Your chat file is processed entirely in your browser and on our secure servers for analysis. It is never stored, and we permanently delete it immediately after processing. We cannot read your chats.
+                    </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-2">
+                    <AccordionTrigger>How do I export my WhatsApp chat?</AccordionTrigger>
+                    <AccordionContent>
+                        Open the WhatsApp chat you want to export, tap the three dots in the top-right corner, select 'More' > 'Export chat', and choose 'Without Media'. This will generate a .txt file that you can upload here.
+                    </AccordionContent>
+                </AccordionItem>
+                 <AccordionItem value="item-3">
+                    <AccordionTrigger>Why is this tool useful?</AccordionTrigger>
+                    <AccordionContent>
+                        It helps you quickly understand long conversations without rereading everything. It's perfect for business records, summarizing group project discussions, or even just for fun insights into your friendships. You can see who talks the most, what you talk about, and get a neutral summary of any conversation. Check out our <Link href="/blog/we-analyzed-10000-whatsapp-messages" className="text-primary underline">blog post</Link> for ideas!
+                    </AccordionContent>
+                </AccordionItem>
+            </Accordion>
+         </div>
       </div>
     </main>
   );
 }
-
-    

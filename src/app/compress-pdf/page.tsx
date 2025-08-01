@@ -13,6 +13,8 @@ import type { CompressPdfOutput } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import * as pdfjsLib from 'pdfjs-dist';
+import { AllTools } from '@/components/all-tools';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,6 +28,34 @@ interface UploadedFile {
 }
 
 type ProcessingState = 'idle' | 'convertingToImages' | 'compressing' | 'convertingToPdf' | 'done';
+
+
+const FAQ = () => (
+    <div className="max-w-4xl mx-auto mt-12">
+        <h2 className="text-2xl font-bold text-center mb-6">Frequently Asked Questions</h2>
+        <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1">
+                <AccordionTrigger>How does the PDF compression work?</AccordionTrigger>
+                <AccordionContent>
+                    Our tool uses a multi-step process for optimal compression. First, we convert each page of your PDF into a high-quality JPEG image. Then, we run our advanced image compression algorithm on each of these images. Finally, we rebuild a new PDF document from the compressed images. This method significantly reduces file size while maintaining good visual quality.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+                <AccordionTrigger>Will I lose quality when compressing my PDF?</AccordionTrigger>
+                <AccordionContent>
+                    There will be a slight reduction in quality, as our method involves image compression. However, we've optimized the process to ensure the text remains sharp and readable, and images are clear. For most documents, the quality difference is barely noticeable, but the file size reduction is significant.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-3">
+                <AccordionTrigger>Are my files safe?</AccordionTrigger>
+                <AccordionContent>
+                    Yes, your privacy is our priority. Your files are processed securely on our servers and are automatically and permanently deleted one hour after processing. We do not store or access your files.
+                </AccordionContent>
+            </AccordionItem>
+        </Accordion>
+    </div>
+);
+
 
 export default function CompressPdfPage() {
   const [file, setFile] = useState<UploadedFile | null>(null);
@@ -171,6 +201,7 @@ export default function CompressPdfPage() {
   }, [processingState]);
 
   return (
+    <>
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">Compress PDF</h1>
@@ -259,6 +290,9 @@ export default function CompressPdfPage() {
           </CardContent>
         </Card>
       </div>
+      <FAQ />
     </main>
+    <AllTools />
+    </>
   );
 }

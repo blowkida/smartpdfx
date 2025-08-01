@@ -12,6 +12,8 @@ import { UploadCloud, Loader2, RefreshCw, Wand2, Clipboard, ClipboardCheck, File
 import { useToast } from '@/hooks/use-toast';
 import type { ImageToTextInput, ImageToTextOutput } from '@/lib/types';
 import { imageToText } from '@/ai/flows/image-to-text';
+import { AllTools } from '@/components/all-tools';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,6 +21,33 @@ interface UploadedFile {
   file: File;
   preview: string;
 }
+
+const FAQ = () => (
+    <div className="max-w-4xl mx-auto mt-12">
+        <h2 className="text-2xl font-bold text-center mb-6">Frequently Asked Questions</h2>
+        <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1">
+                <AccordionTrigger>What is OCR (Optical Character Recognition)?</AccordionTrigger>
+                <AccordionContent>
+                    OCR is a technology that converts different types of documents, such as scanned paper documents, PDF files or images captured by a digital camera into editable and searchable data. Our tool uses an advanced AI model to perform OCR on your images.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+                <AccordionTrigger>How accurate is the text extraction?</AccordionTrigger>
+                <AccordionContent>
+                    Our AI-powered OCR is highly accurate, especially for clear, high-resolution images with standard fonts. However, accuracy can be affected by factors like image quality, complex fonts, or handwritten text. We recommend reviewing the extracted text for any critical applications.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-3">
+                <AccordionTrigger>What happens to my images after I upload them?</AccordionTrigger>
+                <AccordionContent>
+                    Your privacy is our priority. Images are uploaded to our secure servers for processing and are permanently deleted one hour after the text has been extracted. We do not store or share your data.
+                </AccordionContent>
+            </AccordionItem>
+        </Accordion>
+    </div>
+);
+
 
 export default function ImageToTextPage() {
   const [file, setFile] = useState<UploadedFile | null>(null);
@@ -120,6 +149,7 @@ export default function ImageToTextPage() {
   };
 
   return (
+    <>
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">Image to Text</h1>
@@ -219,6 +249,9 @@ export default function ImageToTextPage() {
           </CardContent>
         </Card>
       </div>
+      <FAQ />
     </main>
+    <AllTools />
+    </>
   );
 }

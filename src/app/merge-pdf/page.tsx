@@ -9,6 +9,8 @@ import { UploadCloud, X, FileType, FileDown, Loader2, RefreshCw, FileJson } from
 import { mergePdfs } from '@/ai/flows/merge-pdf';
 import { useToast } from '@/hooks/use-toast';
 import type { MergePdfInput } from '@/lib/types';
+import { AllTools } from '@/components/all-tools';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +18,33 @@ interface UploadedFile {
   file: File;
   name: string;
 }
+
+const FAQ = () => (
+    <div className="max-w-4xl mx-auto mt-12">
+        <h2 className="text-2xl font-bold text-center mb-6">Frequently Asked Questions</h2>
+        <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1">
+                <AccordionTrigger>How many PDF files can I merge at once?</AccordionTrigger>
+                <AccordionContent>
+                    You can upload and merge multiple PDF files at once. While there's no strict limit, we recommend merging a reasonable number of files for faster processing. For very large batches, performance may vary.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+                <AccordionTrigger>In what order will the PDFs be merged?</AccordionTrigger>
+                <AccordionContent>
+                    The PDFs will be merged in the order they are listed on the screen after you upload them. To change the order, you can remove the files and re-upload them in the desired sequence.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-3">
+                <AccordionTrigger>Are my files and their content secure?</AccordionTrigger>
+                <AccordionContent>
+                    Yes, your security is our priority. All files are uploaded over a secure (HTTPS) connection. We process your files on our servers and permanently delete them one hour after the merge is complete. We never share your files with third parties.
+                </AccordionContent>
+            </AccordionItem>
+        </Accordion>
+    </div>
+);
+
 
 export default function MergePdfPage() {
   const [files, setFiles] = useState<UploadedFile[]>([]);
@@ -113,6 +142,7 @@ export default function MergePdfPage() {
   }
 
   return (
+    <>
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">Merge PDF</h1>
@@ -201,6 +231,9 @@ export default function MergePdfPage() {
           </CardContent>
         </Card>
       </div>
+      <FAQ />
     </main>
+    <AllTools />
+    </>
   );
 }

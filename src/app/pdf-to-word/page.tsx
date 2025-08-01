@@ -9,6 +9,34 @@ import { UploadCloud, FileDown, Loader2, RefreshCw, FileType, CheckCircle, FileU
 import { useToast } from '@/hooks/use-toast';
 import { pdfToWord } from '@/ai/flows/pdf-to-word';
 import type { PdfToWordInput } from '@/lib/types';
+import { AllTools } from '@/components/all-tools';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+
+const FAQ = () => (
+    <div className="max-w-4xl mx-auto mt-12">
+        <h2 className="text-2xl font-bold text-center mb-6">Frequently Asked Questions</h2>
+        <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1">
+                <AccordionTrigger>How does the PDF to Word conversion work?</AccordionTrigger>
+                <AccordionContent>
+                    Our tool uses an advanced AI model with Optical Character Recognition (OCR) to scan your PDF. It extracts the text while trying to preserve the original paragraph and line break structure. This text is then used to generate a new, editable Microsoft Word (.docx) document.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+                <AccordionTrigger>Will my formatting (bold, italics, etc.) and images be kept?</AccordionTrigger>
+                <AccordionContent>
+                    This version of our tool focuses on accurately extracting the text content and basic structure. It does not transfer complex formatting like font styles, colors, or embedded images. The output will be a clean Word document with unformatted text, perfect for when you need to copy or edit the content of a PDF.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-3">
+                <AccordionTrigger>Is there a file size limit?</AccordionTrigger>
+                <AccordionContent>
+                    For best performance, we recommend uploading PDFs under 50MB. While larger files may work, processing time will be longer. All uploaded files are handled securely and are deleted from our servers one hour after processing to protect your privacy.
+                </AccordionContent>
+            </AccordionItem>
+        </Accordion>
+    </div>
+);
 
 export default function PdfToWordPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -79,6 +107,7 @@ export default function PdfToWordPage() {
   };
 
   return (
+    <>
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">PDF to Word</h1>
@@ -137,6 +166,9 @@ export default function PdfToWordPage() {
           </CardContent>
         </Card>
       </div>
+      <FAQ />
     </main>
+    <AllTools />
+    </>
   );
 }

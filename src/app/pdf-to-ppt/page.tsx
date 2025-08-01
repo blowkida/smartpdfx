@@ -9,6 +9,35 @@ import { UploadCloud, FileDown, Loader2, RefreshCw, FileType, CheckCircle, FileU
 import { useToast } from '@/hooks/use-toast';
 import { pdfToPpt } from '@/ai/flows/pdf-to-ppt';
 import type { PdfToPptInput, PdfToPptOutput } from '@/lib/types';
+import { AllTools } from '@/components/all-tools';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+
+const FAQ = () => (
+    <div className="max-w-4xl mx-auto mt-12">
+        <h2 className="text-2xl font-bold text-center mb-6">Frequently Asked Questions</h2>
+        <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1">
+                <AccordionTrigger>How does the PDF to PowerPoint conversion work?</AccordionTrigger>
+                <AccordionContent>
+                    Our tool uses an advanced AI model that analyzes your PDF page by page. It identifies text, images, and layout elements, and then reconstructs them into editable slides in a Microsoft PowerPoint (.pptx) file. Each page of the PDF becomes a separate slide in the presentation.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+                <AccordionTrigger>Will the text and images be editable in the final PPTX file?</AccordionTrigger>
+                <AccordionContent>
+                    Yes, absolutely. The goal of this tool is to create a fully editable PowerPoint presentation. Text will be in editable text boxes, and images will be individual elements that you can move, resize, or replace within PowerPoint.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-3">
+                <AccordionTrigger>How accurate is the layout conversion?</AccordionTrigger>
+                <AccordionContent>
+                    The AI strives to preserve the original layout as closely as possible. For standard layouts, the conversion is highly accurate. However, for PDFs with very complex or unconventional designs, some manual adjustments in PowerPoint may be needed to perfect the final presentation.
+                </AccordionContent>
+            </AccordionItem>
+        </Accordion>
+    </div>
+);
+
 
 export default function PdfToPptPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -88,6 +117,7 @@ export default function PdfToPptPage() {
   };
 
   return (
+    <>
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">PDF to PowerPoint</h1>
@@ -157,6 +187,9 @@ export default function PdfToPptPage() {
           </CardContent>
         </Card>
       </div>
+      <FAQ />
     </main>
+    <AllTools />
+    </>
   );
 }

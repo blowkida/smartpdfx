@@ -5,12 +5,41 @@ import { useState, useRef } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label';
+import { Label } from "@/components/ui/label";
 import { UploadCloud, FileDown, Loader2, RefreshCw, Scissors, Video as VideoIcon } from "lucide-react";
 import { useToast } from '@/hooks/use-toast';
 import { trimVideo } from '@/ai/flows/trim-video';
 import type { TrimVideoInput, TrimVideoOutput } from '@/lib/types';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { AllTools } from '@/components/all-tools';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+
+const FAQ = () => (
+    <div className="max-w-4xl mx-auto mt-12">
+        <h2 className="text-2xl font-bold text-center mb-6">Frequently Asked Questions</h2>
+        <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1">
+                <AccordionTrigger>What format should I use for the start and end times?</AccordionTrigger>
+                <AccordionContent>
+                    You must use the HH:MM:SS format (Hours:Minutes:Seconds). For example, to start a video at 25 seconds, you would enter `00:00:25`. To trim a section from 1 minute 30 seconds to 2 minutes, you would use `00:01:30` as the start time and `00:02:00` as the end time.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+                <AccordionTrigger>Does trimming the video reduce its quality?</AccordionTrigger>
+                <AccordionContent>
+                    No. Our trimming tool cuts the video stream without re-encoding it, so there is no loss of quality. The output video will have the exact same quality as the original file, just shorter.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-3">
+                <AccordionTrigger>Is there a limit on the length or size of the video I can trim?</AccordionTrigger>
+                <AccordionContent>
+                    While the tool is very efficient, uploading very large video files can take time depending on your internet connection. For best results, we recommend using files under 1GB. All processing is secure, and your files are deleted from our servers one hour after processing.
+                </AccordionContent>
+            </AccordionItem>
+        </Accordion>
+    </div>
+);
+
 
 export default function TrimVideoPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -104,6 +133,7 @@ export default function TrimVideoPage() {
   };
 
   return (
+    <>
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">Trim Video</h1>
@@ -186,6 +216,9 @@ export default function TrimVideoPage() {
           </CardContent>
         </Card>
       </div>
+      <FAQ />
     </main>
+    <AllTools />
+    </>
   );
 }

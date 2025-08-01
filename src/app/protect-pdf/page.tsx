@@ -10,6 +10,8 @@ import { protectPdf } from '@/ai/flows/protect-pdf';
 import { useToast } from '@/hooks/use-toast';
 import type { ProtectPdfInput, ProtectPdfOutput } from '@/lib/types';
 import { Label } from '@/components/ui/label';
+import { AllTools } from '@/components/all-tools';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,6 +19,33 @@ interface UploadedFile {
   file: File;
   name: string;
 }
+
+const FAQ = () => (
+    <div className="max-w-4xl mx-auto mt-12">
+        <h2 className="text-2xl font-bold text-center mb-6">Frequently Asked Questions</h2>
+        <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1">
+                <AccordionTrigger>How strong is the password protection?</AccordionTrigger>
+                <AccordionContent>
+                    Our tool uses standard PDF encryption to protect your file. It's strong enough to prevent unauthorized users who don't have the password from opening and viewing the document. For maximum security, we recommend using a long, complex password with a mix of letters, numbers, and symbols.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+                <AccordionTrigger>What happens if I forget my password?</AccordionTrigger>
+                <AccordionContent>
+                    We do not store your password or your files on our servers. This means that if you forget the password you set, we cannot help you recover it. Please make sure to store your password in a safe place. You can use our <a href="/unlock-pdf" className="text-primary underline">Unlock PDF</a> tool if you have the password.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-3">
+                <AccordionTrigger>Are my uploaded files secure?</AccordionTrigger>
+                <AccordionContent>
+                    Yes. We take your privacy very seriously. Your PDF is uploaded over a secure connection (HTTPS), processed on our server to apply the password, and then permanently deleted one hour later.
+                </AccordionContent>
+            </AccordionItem>
+        </Accordion>
+    </div>
+);
+
 
 export default function ProtectPdfPage() {
   const [file, setFile] = useState<UploadedFile | null>(null);
@@ -132,6 +161,7 @@ export default function ProtectPdfPage() {
   };
 
   return (
+    <>
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">Protect PDF</h1>
@@ -239,6 +269,9 @@ export default function ProtectPdfPage() {
           </CardContent>
         </Card>
       </div>
+      <FAQ />
     </main>
+    <AllTools />
+    </>
   );
 }

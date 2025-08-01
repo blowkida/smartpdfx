@@ -10,6 +10,8 @@ import { UploadCloud, FileDown, Loader2, RefreshCw, Wand2, ArrowRight } from "lu
 import { useToast } from '@/hooks/use-toast';
 import type { SwapFaceInput, SwapFaceOutput } from '@/lib/types';
 import { swapFace } from '@/ai/flows/swap-face';
+import { AllTools } from '@/components/all-tools';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,6 +19,33 @@ interface UploadedFile {
   file: File;
   preview: string;
 }
+
+const FAQ = () => (
+    <div className="max-w-4xl mx-auto mt-12">
+        <h2 className="text-2xl font-bold text-center mb-6">Frequently Asked Questions</h2>
+        <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1">
+                <AccordionTrigger>How does AI Face Swap work?</AccordionTrigger>
+                <AccordionContent>
+                    Our tool uses a generative AI model. You provide a 'source' image with the face you want to use, and a 'target' image where you want to place that face. The AI identifies the face in the source image and intelligently blends it onto the main subject of the target image, matching lighting, skin tone, and perspective.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+                <AccordionTrigger>Are my photos stored on your servers?</AccordionTrigger>
+                <AccordionContent>
+                    No, your privacy is extremely important. Your images are uploaded for processing and are immediately deleted from our servers after the face swap is complete. We do not store or share your photos.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-3">
+                <AccordionTrigger>What kind of images work best for face swapping?</AccordionTrigger>
+                <AccordionContent>
+                    For the best results, use clear, high-quality images where the faces are well-lit and looking towards the camera. The AI works best when the angle and lighting of the source face are similar to the target image. Blurry or low-resolution images may produce less accurate results.
+                </AccordionContent>
+            </AccordionItem>
+        </Accordion>
+    </div>
+);
+
 
 export default function FaceSwapPage() {
   const [sourceFile, setSourceFile] = useState<UploadedFile | null>(null);
@@ -133,6 +162,7 @@ export default function FaceSwapPage() {
   );
 
   return (
+    <>
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">AI Face Swap</h1>
@@ -200,6 +230,9 @@ export default function FaceSwapPage() {
           </CardContent>
         </Card>
       </div>
+      <FAQ />
     </main>
+    <AllTools />
+    </>
   );
 }

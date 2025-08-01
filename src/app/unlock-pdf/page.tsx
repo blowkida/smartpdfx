@@ -10,6 +10,8 @@ import { unlockPdf } from '@/ai/flows/unlock-pdf';
 import { useToast } from '@/hooks/use-toast';
 import type { UnlockPdfInput, UnlockPdfOutput } from '@/lib/types';
 import { Label } from '@/components/ui/label';
+import { AllTools } from '@/components/all-tools';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,6 +19,33 @@ interface UploadedFile {
   file: File;
   name: string;
 }
+
+const FAQ = () => (
+    <div className="max-w-4xl mx-auto mt-12">
+        <h2 className="text-2xl font-bold text-center mb-6">Frequently Asked Questions</h2>
+        <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1">
+                <AccordionTrigger>What kind of PDF protection can this tool remove?</AccordionTrigger>
+                <AccordionContent>
+                    This tool is designed to remove the "user password" or "open password," which is the password required to open and view a PDF file. It does not remove "owner passwords" or permission restrictions (like restrictions on printing or copying) if no open password is set.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+                <AccordionTrigger>Is it legal to remove a password from a PDF?</AccordionTrigger>
+                <AccordionContent>
+                    You should only use this tool on PDFs that you own or have the legal right to decrypt. Removing a password from a document that you are not authorized to access may be illegal. Please use this service responsibly.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-3">
+                <AccordionTrigger>Are my files secure during the unlock process?</AccordionTrigger>
+                <AccordionContent>
+                    Yes. We use a secure HTTPS connection for all file uploads. Your PDF is processed on our servers and then permanently deleted one hour later. We do not store your files or your password.
+                </AccordionContent>
+            </AccordionItem>
+        </Accordion>
+    </div>
+);
+
 
 export default function UnlockPdfPage() {
   const [file, setFile] = useState<UploadedFile | null>(null);
@@ -123,6 +152,7 @@ export default function UnlockPdfPage() {
   };
 
   return (
+    <>
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">Unlock PDF</h1>
@@ -218,6 +248,9 @@ export default function UnlockPdfPage() {
           </CardContent>
         </Card>
       </div>
+      <FAQ />
     </main>
+    <AllTools />
+    </>
   );
 }

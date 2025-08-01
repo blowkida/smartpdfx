@@ -11,6 +11,35 @@ import { useToast } from '@/hooks/use-toast';
 import { cropVideo } from '@/ai/flows/crop-video';
 import type { CropVideoInput, CropVideoOutput } from '@/lib/types';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { AllTools } from '@/components/all-tools';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+
+const FAQ = () => (
+    <div className="max-w-4xl mx-auto mt-12">
+        <h2 className="text-2xl font-bold text-center mb-6">Frequently Asked Questions</h2>
+        <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1">
+                <AccordionTrigger>How do the crop coordinates work?</AccordionTrigger>
+                <AccordionContent>
+                    The crop coordinates (X and Y) and dimensions (Width and Height) are measured in pixels. The X and Y offsets define the top-left corner of your desired crop area, starting from the top-left of the original video. The width and height define the size of the final video.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+                <AccordionTrigger>Is my video file secure?</AccordionTrigger>
+                <AccordionContent>
+                    Yes. Your privacy is paramount. Your video is uploaded securely over HTTPS to our server for processing. The file is temporarily stored while the cropping effect is applied and is permanently deleted from our servers one hour after processing is complete. We do not watch or share your content.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-3">
+                <AccordionTrigger>Will cropping the video reduce its quality?</AccordionTrigger>
+                <AccordionContent>
+                    No, the cropping process itself does not reduce the quality of the video pixels. It simply cuts out a section of the video frame. The resolution of the output video will be the width and height you specify.
+                </AccordionContent>
+            </AccordionItem>
+        </Accordion>
+    </div>
+);
+
 
 export default function CropVideoPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -119,6 +148,7 @@ export default function CropVideoPage() {
   }
 
   return (
+    <>
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">Crop Video</h1>
@@ -209,6 +239,9 @@ export default function CropVideoPage() {
           </CardContent>
         </Card>
       </div>
+      <FAQ />
     </main>
+    <AllTools />
+    </>
   );
 }

@@ -9,6 +9,36 @@ import { UploadCloud, FileDown, Loader2, RefreshCw, FileType, CheckCircle, FileU
 import { useToast } from '@/hooks/use-toast';
 import { pdfToExcel } from '@/ai/flows/pdf-to-excel';
 import type { PdfToExcelInput, PdfToExcelOutput } from '@/lib/types';
+import { AllTools } from '@/components/all-tools';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+
+
+const FAQ = () => (
+    <div className="max-w-4xl mx-auto mt-12">
+        <h2 className="text-2xl font-bold text-center mb-6">Frequently Asked Questions</h2>
+        <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1">
+                <AccordionTrigger>How does the PDF to Excel conversion work?</AccordionTrigger>
+                <AccordionContent>
+                    Our tool uses a powerful AI model to analyze the content of your PDF. It specifically looks for tabular data structures. Once it identifies tables, it extracts the data and reconstructs it into a Microsoft Excel (.xlsx) file, placing each detected table onto a separate sheet for clarity.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+                <AccordionTrigger>Will complex tables with merged cells be converted correctly?</AccordionTrigger>
+                <AccordionContent>
+                    The AI does its best to preserve the original structure of the tables, including columns and rows. However, extremely complex tables with many merged cells or irregular layouts might have some conversion inaccuracies. We always recommend reviewing the output file for correctness.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-3">
+                <AccordionTrigger>Are my financial documents safe?</AccordionTrigger>
+                <AccordionContent>
+                    Absolutely. We prioritize your privacy and security. Your PDF files are uploaded over an encrypted connection (HTTPS), processed automatically by the AI, and then permanently deleted from our servers one hour after the conversion is complete. We never store or share your data.
+                </AccordionContent>
+            </AccordionItem>
+        </Accordion>
+    </div>
+);
+
 
 export default function PdfToExcelPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -88,6 +118,7 @@ export default function PdfToExcelPage() {
   };
 
   return (
+    <>
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">PDF to Excel</h1>
@@ -157,6 +188,9 @@ export default function PdfToExcelPage() {
           </CardContent>
         </Card>
       </div>
+      <FAQ />
     </main>
+    <AllTools />
+    </>
   );
 }

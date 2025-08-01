@@ -11,12 +11,41 @@ import { UploadCloud, Loader2, RefreshCw, Wand2, Clipboard, ClipboardCheck, File
 import { useToast } from '@/hooks/use-toast';
 import type { PdfOcrInput, PdfOcrOutput } from '@/lib/types';
 import { pdfOcr } from '@/ai/flows/pdf-ocr';
+import { AllTools } from '@/components/all-tools';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export const dynamic = 'force-dynamic';
 
 interface UploadedFile {
   file: File;
 }
+
+const FAQ = () => (
+    <div className="max-w-4xl mx-auto mt-12">
+        <h2 className="text-2xl font-bold text-center mb-6">Frequently Asked Questions</h2>
+        <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1">
+                <AccordionTrigger>What kind of PDFs work best for OCR?</AccordionTrigger>
+                <AccordionContent>
+                    Our PDF OCR tool works best with scanned documents and PDFs that contain clear, machine-readable text. For PDFs that were created from a text document (like a Word file), the text extraction will be nearly perfect. For scanned documents, higher resolution and clear text will yield better results.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+                <AccordionTrigger>Can it read handwritten text in a PDF?</AccordionTrigger>
+                <AccordionContent>
+                    Currently, our AI model is optimized for printed text. While it may pick up some clear, printed-style handwriting, it is not designed to accurately transcribe cursive or messy handwriting.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-3">
+                <AccordionTrigger>Is there a limit to the PDF file size or number of pages?</AccordionTrigger>
+                <AccordionContent>
+                    While our tool is powerful, processing very large PDFs with hundreds of pages can be time-consuming. For best performance, we recommend using PDFs of a reasonable size (e.g., under 50 MB and fewer than 100 pages). Your files are always handled securely and deleted after one hour.
+                </AccordionContent>
+            </AccordionItem>
+        </Accordion>
+    </div>
+);
+
 
 export default function PdfOcrPage() {
   const [file, setFile] = useState<UploadedFile | null>(null);
@@ -115,6 +144,7 @@ export default function PdfOcrPage() {
   };
 
   return (
+    <>
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">PDF OCR</h1>
@@ -214,6 +244,9 @@ export default function PdfOcrPage() {
           </CardContent>
         </Card>
       </div>
+      <FAQ />
     </main>
+    <AllTools />
+    </>
   );
 }

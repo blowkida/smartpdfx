@@ -11,6 +11,8 @@ import { useToast } from '@/hooks/use-toast';
 import type { BlurFaceInImageInput, BlurFaceInImageOutput } from '@/lib/types';
 import { blurFaceInImage } from '@/ai/flows/blur-face-in-image';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { AllTools } from '@/components/all-tools';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,6 +20,33 @@ interface UploadedFile {
   file: File;
   preview: string;
 }
+
+const FAQ = () => (
+    <div className="max-w-4xl mx-auto mt-12">
+        <h2 className="text-2xl font-bold text-center mb-6">Frequently Asked Questions</h2>
+        <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1">
+                <AccordionTrigger>How does the face blurring tool work?</AccordionTrigger>
+                <AccordionContent>
+                    Our tool uses an advanced AI model to automatically detect human faces in your uploaded image. Once detected, it applies an elliptical blur effect over each face to ensure privacy. The process is completely automated.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+                <AccordionTrigger>Is my image data secure?</AccordionTrigger>
+                <AccordionContent>
+                    Absolutely. We prioritize your privacy. Your images are uploaded securely via HTTPS, processed on our servers, and then permanently deleted within one hour. We do not view, share, or store your images longer than necessary to perform the blurring.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-3">
+                <AccordionTrigger>Does this tool work with multiple faces in one photo?</AccordionTrigger>
+                <AccordionContent>
+                    Yes, our AI is designed to detect and blur all faces it finds in a single image, whether it's a group photo or a solo portrait. The `faceCount` result will tell you how many faces were found and blurred.
+                </AccordionContent>
+            </AccordionItem>
+        </Accordion>
+    </div>
+);
+
 
 export default function BlurFacePage() {
   const [file, setFile] = useState<UploadedFile | null>(null);
@@ -127,6 +156,7 @@ export default function BlurFacePage() {
   };
 
   return (
+    <>
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">Blur Faces in Image</h1>
@@ -225,6 +255,9 @@ export default function BlurFacePage() {
           </CardContent>
         </Card>
       </div>
+      <FAQ />
     </main>
+    <AllTools />
+    </>
   );
 }

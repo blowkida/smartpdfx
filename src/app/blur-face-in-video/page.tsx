@@ -10,6 +10,35 @@ import { useToast } from '@/hooks/use-toast';
 import { blurFaceInVideo } from '@/ai/flows/blur-face-in-video';
 import type { BlurFaceInVideoInput, BlurFaceInVideoOutput } from '@/lib/types';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+import { AllTools } from '@/components/all-tools';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+
+const FAQ = () => (
+    <div className="max-w-4xl mx-auto mt-12">
+        <h2 className="text-2xl font-bold text-center mb-6">Frequently Asked Questions</h2>
+        <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1">
+                <AccordionTrigger>How does the video face blurring work?</AccordionTrigger>
+                <AccordionContent>
+                    Our tool uses an AI model to analyze the first frame of your video to identify the locations of faces. It then applies a blur filter to those specific regions throughout the entire duration of the video using FFMPEG, a powerful video processing library.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+                <AccordionTrigger>Is my video file secure?</AccordionTrigger>
+                <AccordionContent>
+                    Yes. Your privacy is paramount. Your video is uploaded securely over HTTPS to our server for processing. The file is temporarily stored while the blurring effect is applied and is permanently deleted from our servers one hour after processing is complete. We do not watch or share your content.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-3">
+                <AccordionTrigger>What happens if the faces move around in the video?</AccordionTrigger>
+                <AccordionContent>
+                    Currently, our AI identifies face locations based on an initial frame analysis. The blur is applied to these fixed regions for the entire video. For best results, it works well with videos where the subjects are relatively stationary, like interviews or presentations. We are working on a more advanced version with frame-by-frame tracking.
+                </AccordionContent>
+            </AccordionItem>
+        </Accordion>
+    </div>
+);
+
 
 export default function BlurFaceInVideoPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -95,6 +124,7 @@ export default function BlurFaceInVideoPage() {
   };
   
   return (
+    <>
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">Blur Faces in Video</h1>
@@ -172,6 +202,9 @@ export default function BlurFaceInVideoPage() {
           </CardContent>
         </Card>
       </div>
+      <FAQ />
     </main>
+    <AllTools />
+    </>
   );
 }

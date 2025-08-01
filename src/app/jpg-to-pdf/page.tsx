@@ -9,6 +9,8 @@ import { UploadCloud, X, FileImage, FileDown, Loader2 } from "lucide-react";
 import { convertImagesToPdf } from '@/ai/flows/convert-images-to-pdf';
 import { useToast } from '@/hooks/use-toast';
 import type { ConvertImagesToPdfInput } from '@/lib/types';
+import { AllTools } from '@/components/all-tools';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +18,33 @@ interface UploadedFile {
   file: File;
   preview: string;
 }
+
+const FAQ = () => (
+    <div className="max-w-4xl mx-auto mt-12">
+        <h2 className="text-2xl font-bold text-center mb-6">Frequently Asked Questions</h2>
+        <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1">
+                <AccordionTrigger>Can I convert other image formats besides JPG?</AccordionTrigger>
+                <AccordionContent>
+                    Yes! Although the tool is named "JPG to PDF", it supports a variety of image formats including PNG, GIF, WEBP, and BMP. You can upload a mix of different image types, and they will all be converted into a single PDF.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+                <AccordionTrigger>Will my images be compressed or lose quality?</AccordionTrigger>
+                <AccordionContent>
+                    No, we prioritize quality. Your images are embedded into the PDF document without any additional compression. The quality of the images in the PDF will be the same as the original files you uploaded.
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-3">
+                <AccordionTrigger>How are the images ordered in the PDF?</AccordionTrigger>
+                <AccordionContent>
+                    The images will appear in the PDF in the same order that you see them on the screen after uploading. If you want to reorder them, you will need to remove the files and upload them in your desired sequence.
+                </AccordionContent>
+            </AccordionItem>
+        </Accordion>
+    </div>
+);
+
 
 export default function JpgToPdfPage() {
   const [files, setFiles] = useState<UploadedFile[]>([]);
@@ -117,6 +146,7 @@ export default function JpgToPdfPage() {
   }
 
   return (
+    <>
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
         <h1 className="text-4xl font-bold font-headline">Image to PDF Converter</h1>
@@ -203,6 +233,9 @@ export default function JpgToPdfPage() {
           </CardContent>
         </Card>
       </div>
+      <FAQ />
     </main>
+    <AllTools />
+    </>
   );
 }

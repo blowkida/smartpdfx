@@ -255,4 +255,12 @@ export const tools = [
     category: 'ai_tools',
     color: '#10b981' // emerald
   },
+  {
+    title: "Face Swap",
+    description: "Swap faces between two images.",
+    icon: Share2,
+    href: "/face-swap",
+    category: 'ai_tools',
+    color: '#10b981' // emerald
+  }
 ];

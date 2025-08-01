@@ -16,6 +16,7 @@ const MenubarItem = ({ children }: { children: React.ReactNode }) => (
 
 export function CreatePostForm() {
     const [isLoading, setIsLoading] = useState(false);
+    const [content, setContent] = useState('');
     const { toast } = useToast();
     const formRef = useRef<HTMLFormElement>(null);
 
@@ -24,6 +25,9 @@ export function CreatePostForm() {
         setIsLoading(true);
 
         const formData = new FormData(event.currentTarget);
+        // We need to append the content manually because contentEditable is not a standard form input
+        formData.set('content', content);
+
         const result = await createPost(formData);
 
         if (result?.error) {
@@ -38,10 +42,15 @@ export function CreatePostForm() {
                 description: "Your blog post has been created!",
             });
             formRef.current?.reset();
+            setContent(''); // Clear the editor content
         }
 
         setIsLoading(false);
     };
+    
+    const handleFormat = (command: string) => {
+        document.execCommand(command, false);
+    }
 
     return (
         <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
@@ -50,7 +59,7 @@ export function CreatePostForm() {
                 <Input id="title" name="title" required />
             </div>
              <div className="space-y-4">
-                <Label htmlFor="content">Content</Label>
+                <Label htmlFor="content-editor">Content</Label>
                 <div className="flex items-center gap-2">
                     <Button type="button" variant="outline"><ImageIcon className="mr-2 h-4 w-4"/> Add Image</Button>
                     <Button type="button" variant="outline"><Sparkles className="mr-2 h-4 w-4"/> AI Writer</Button>
@@ -70,26 +79,33 @@ export function CreatePostForm() {
                              <Button type="button" variant="ghost" size="icon" className="h-8 w-8"><Code className="h-4 w-4"/></Button>
                              <Button type="button" variant="ghost" size="icon" className="h-8 w-8"><Eye className="h-4 w-4"/></Button>
                              <div className="h-6 border-l mx-2"></div>
-                             <Button type="button" variant="ghost" size="icon" className="h-8 w-8"><Bold className="h-4 w-4"/></Button>
-                             <Button type="button" variant="ghost" size="icon" className="h-8 w-8"><Italic className="h-4 w-4"/></Button>
-                             <Button type="button" variant="ghost" size="icon" className="h-8 w-8"><Underline className="h-4 w-4"/></Button>
-                             <Button type="button" variant="ghost" size="icon" className="h-8 w-8"><Strikethrough className="h-4 w-4"/></Button>
+                             <Button type="button" variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleFormat('bold')}><Bold className="h-4 w-4"/></Button>
+                             <Button type="button" variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleFormat('italic')}><Italic className="h-4 w-4"/></Button>
+                             <Button type="button" variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleFormat('underline')}><Underline className="h-4 w-4"/></Button>
+                             <Button type="button" variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleFormat('strikeThrough')}><Strikethrough className="h-4 w-4"/></Button>
                              <div className="h-6 border-l mx-2"></div>
-                             <Button type="button" variant="ghost" size="icon" className="h-8 w-8"><AlignLeft className="h-4 w-4"/></Button>
-                             <Button type="button" variant="ghost" size="icon" className="h-8 w-8"><AlignCenter className="h-4 w-4"/></Button>
-                             <Button type="button" variant="ghost" size="icon" className="h-8 w-8"><AlignRight className="h-4 w-4"/></Button>
-                             <Button type="button" variant="ghost" size="icon" className="h-8 w-8"><AlignJustify className="h-4 w-4"/></Button>
+                             <Button type="button" variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleFormat('justifyLeft')}><AlignLeft className="h-4 w-4"/></Button>
+                             <Button type="button" variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleFormat('justifyCenter')}><AlignCenter className="h-4 w-4"/></Button>
+                             <Button type="button" variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleFormat('justifyRight')}><AlignRight className="h-4 w-4"/></Button>
+                             <Button type="button" variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleFormat('justifyFull')}><AlignJustify className="h-4 w-4"/></Button>
                              <div className="h-6 border-l mx-2"></div>
                              <Button type="button" variant="ghost" size="icon" className="h-8 w-8"><MoreHorizontal className="h-4 w-4"/></Button>
                         </div>
                     </div>
+                     <div 
+                        id="content-editor"
+                        contentEditable={true}
+                        onInput={e => setContent(e.currentTarget.innerHTML)}
+                        className="w-full min-h-[300px] p-4 focus:outline-none rounded-b-lg"
+                        dangerouslySetInnerHTML={{ __html: content }}
+                     >
+                     </div>
+                     {/* Hidden textarea to hold the HTML content for form submission */}
                      <Textarea 
-                        id="content" 
                         name="content" 
-                        required 
-                        rows={15} 
-                        className="w-full border-0 focus-visible:ring-0 focus-visible:ring-offset-0 rounded-t-none"
-                        placeholder="Start writing your amazing content here..."
+                        value={content} 
+                        readOnly
+                        className="hidden"
                      />
                 </div>
             </div>

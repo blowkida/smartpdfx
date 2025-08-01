@@ -56,7 +56,6 @@ export default function AdminLoginPage() {
                             <Input
                                 id="username"
                                 type="text"
-                                placeholder="blowkida"
                                 value={username}
                                 onChange={(e) => setUsername(e.target.value)}
                                 required
@@ -68,7 +67,6 @@ export default function AdminLoginPage() {
                             <Input
                                 id="password"
                                 type="password"
-                                placeholder="*********"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 required

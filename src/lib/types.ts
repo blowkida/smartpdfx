@@ -447,3 +447,29 @@ export const BlogPostSchema = z.object({
     date: z.string().datetime(),
 })
 export type BlogPost = z.infer<typeof BlogPostSchema>;
+
+
+// PDF Editor
+export const PdfEditSchema = z.object({
+    type: z.enum(['text', 'image']),
+    pageIndex: z.number().int().min(0),
+    content: z.string().describe('Text content or image data URI'),
+    x: z.number(),
+    y: z.number(),
+    width: z.number(),
+    height: z.number(),
+    fontSize: z.number().optional(),
+    rotation: z.number().optional(),
+});
+export type PdfEdit = z.infer<typeof PdfEditSchema>;
+
+export const EditPdfInputSchema = z.object({
+  pdfUri: z.string().describe("The PDF to edit as a data URI."),
+  edits: z.array(PdfEditSchema),
+});
+export type EditPdfInput = z.infer<typeof EditPdfInputSchema>;
+
+export const EditPdfOutputSchema = z.object({
+  editedPdfUri: z.string().describe("The edited PDF as a data URI."),
+});
+export type EditPdfOutput = z.infer<typeof EditPdfOutputSchema>;

@@ -436,3 +436,14 @@ export const PdfOcrOutputSchema = z.object({
   text: z.string().describe('The extracted text from the PDF.'),
 });
 export type PdfOcrOutput = z.infer<typeof PdfOcrOutputSchema>;
+
+// Blog Post
+export const BlogPostSchema = z.object({
+    slug: z.string(),
+    title: z.string(),
+    content: z.string(),
+    imageUrl: z.string(),
+    author: z.string(),
+    date: z.string().datetime(),
+})
+export type BlogPost = z.infer<typeof BlogPostSchema>;

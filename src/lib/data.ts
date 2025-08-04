@@ -1,4 +1,4 @@
-import { FileSignature, Scissors, FileJson, RotateCcw, Minimize2, LockOpen, ShieldQuestion, ShieldOff, FileUp, ScanText, FileImage, Users, Type, Video, Eraser, UserX, Share2, ArrowDownUp, Crop, Grid, Heart, MessageSquare, Pencil, Sparkles, UserFocus } from "lucide-react";
+import { FileSignature, Scissors, FileJson, RotateCcw, Minimize2, LockOpen, ShieldQuestion, ShieldOff, FileUp, ScanText, FileImage, Users, Type, Video, Eraser, UserX, Share2, ArrowDownUp, Crop, Grid, Heart, MessageSquare, Pencil, Sparkles, Aperture } from "lucide-react";
 
 export const toolCategories = [
     { id: 'compress', name: 'Compress' },
@@ -274,7 +274,7 @@ export const tools = [
   {
     title: "Background Blur",
     description: "Blur photo background.",
-    icon: UserFocus,
+    icon: Aperture,
     href: "/background-blur",
     category: 'ai_tools',
     color: '#10b981' // emerald

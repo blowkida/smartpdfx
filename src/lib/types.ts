@@ -502,18 +502,3 @@ export const TextToImageOutputSchema = z.object({
   imageUri: z.string().describe('The generated image as a data URI.'),
 });
 export type TextToImageOutput = z.infer<typeof TextToImageOutputSchema>;
-
-// Remove Background
-export const RemoveBackgroundInputSchema = z.object({
-  imageUri: z
-    .string()
-    .describe(
-      "An image as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
-    ),
-});
-export type RemoveBackgroundInput = z.infer<typeof RemoveBackgroundInputSchema>;
-
-export const RemoveBackgroundOutputSchema = z.object({
-  processedImageUri: z.string().describe('The image with the background removed as a data URI (PNG).'),
-});
-export type RemoveBackgroundOutput = z.infer<typeof RemoveBackgroundOutputSchema>;

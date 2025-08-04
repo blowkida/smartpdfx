@@ -278,13 +278,5 @@ export const tools = [
     href: "/text-to-image",
     category: 'ai_tools',
     color: '#10b981' // emerald
-  },
-  {
-    title: "Remove Background",
-    description: "Erase background from images.",
-    icon: Eraser,
-    href: "/remove-background",
-    category: 'ai_tools',
-    color: '#10b981' // emerald
   }
 ];

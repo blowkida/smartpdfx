@@ -125,11 +125,11 @@ export function AppHeader() {
                     </Link>
                     <nav className="flex items-center space-x-1 text-sm font-medium">
                         <ToolsMegaMenu />
-                        <NavLink href="/compress-image" className="px-3 py-2">Compress</NavLink>
-                        <NavLink href="/jpg-to-pdf" className="px-3 py-2">Convert</NavLink>
-                        <NavLink href="/under-100kb-image" className="px-3 py-2">100Kb Image</NavLink>
-                        <NavLink href="/pdf-ocr" className="px-3 py-2">OCR PDF</NavLink>
-                        <NavLink href="/e-sign" className="px-3 py-2">Sign</NavLink>
+                        <NavLink href="/edit-pdf" className="px-3 py-2">Edit PDF</NavLink>
+                        <NavLink href="/compress-pdf" className="px-3 py-2">Compress PDF</NavLink>
+                        <NavLink href="/pdf-to-word" className="px-3 py-2">PDF to Word</NavLink>
+                        <NavLink href="/unmask-aadhar" className="px-3 py-2">Mask Aadhar</NavLink>
+                        <NavLink href="/text-to-image" className="px-3 py-2">AI Image</NavLink>
                     </nav>
                 </div>
 

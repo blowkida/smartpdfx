@@ -489,3 +489,16 @@ export const EnhancePhotoOutputSchema = z.object({
   enhancedPhotoUri: z.string().describe('The enhanced photo as a data URI.'),
 });
 export type EnhancePhotoOutput = z.infer<typeof EnhancePhotoOutputSchema>;
+
+// Text to Image
+export const TextToImageInputSchema = z.object({
+  prompt: z
+    .string()
+    .describe('A text description of the image to generate.'),
+});
+export type TextToImageInput = z.infer<typeof TextToImageInputSchema>;
+
+export const TextToImageOutputSchema = z.object({
+  imageUri: z.string().describe('The generated image as a data URI.'),
+});
+export type TextToImageOutput = z.infer<typeof TextToImageOutputSchema>;

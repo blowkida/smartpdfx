@@ -270,13 +270,5 @@ export const tools = [
     href: "/photo-enhancer",
     category: 'ai_tools',
     color: '#10b981' // emerald
-  },
-  {
-    title: "Text to Image",
-    description: "Generate images from text.",
-    icon: ImageIconLucide,
-    href: "/text-to-image",
-    category: 'ai_tools',
-    color: '#10b981' // emerald
   }
 ];

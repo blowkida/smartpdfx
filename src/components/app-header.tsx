@@ -129,7 +129,6 @@ export function AppHeader() {
                         <NavLink href="/compress-pdf" className="px-3 py-2">Compress PDF</NavLink>
                         <NavLink href="/pdf-to-word" className="px-3 py-2">PDF to Word</NavLink>
                         <NavLink href="/unmask-aadhar" className="px-3 py-2">Mask Aadhar</NavLink>
-                        <NavLink href="/text-to-image" className="px-3 py-2">AI Image</NavLink>
                     </nav>
                 </div>
 

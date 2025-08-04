@@ -198,7 +198,7 @@ export const OrganiseWhatsappChatOutputSchema = z.object({
       .describe('An array mapping participant names to their message count.'),
     mediaSharedCount: z
       .number()
-      .describe('The total number of media items shared.'),
+      .describe('The total count of shared media items shared.'),
     mostActiveDay: z
       .string()
       .describe('The date with the most messages (YYYY-MM-DD).'),
@@ -490,15 +490,23 @@ export const EnhancePhotoOutputSchema = z.object({
 });
 export type EnhancePhotoOutput = z.infer<typeof EnhancePhotoOutputSchema>;
 
-// Text to Image
-export const TextToImageInputSchema = z.object({
-  prompt: z
+// Remove Background
+export const RemoveBackgroundInputSchema = z.object({
+  imageUri: z
     .string()
-    .describe('A text description of the image to generate.'),
+    .describe(
+      "An image as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+    ),
 });
-export type TextToImageInput = z.infer<typeof TextToImageInputSchema>;
+export type RemoveBackgroundInput = z.infer<
+  typeof RemoveBackgroundInputSchema
+>;
 
-export const TextToImageOutputSchema = z.object({
-  imageUri: z.string().describe('The generated image as a data URI.'),
+export const RemoveBackgroundOutputSchema = z.object({
+  imageUri: z
+    .string()
+    .describe('The image with the background removed as a data URI.'),
 });
-export type TextToImageOutput = z.infer<typeof TextToImageOutputSchema>;
+export type RemoveBackgroundOutput = z.infer<
+  typeof RemoveBackgroundOutputSchema
+>;

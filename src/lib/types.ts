@@ -473,3 +473,19 @@ export const EditPdfOutputSchema = z.object({
   editedPdfUri: z.string().describe("The edited PDF as a data URI."),
 });
 export type EditPdfOutput = z.infer<typeof EditPdfOutputSchema>;
+
+
+// Photo Enhancer
+export const EnhancePhotoInputSchema = z.object({
+  photoUri: z
+    .string()
+    .describe(
+      "An image as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+    ),
+});
+export type EnhancePhotoInput = z.infer<typeof EnhancePhotoInputSchema>;
+
+export const EnhancePhotoOutputSchema = z.object({
+  enhancedPhotoUri: z.string().describe('The enhanced photo as a data URI.'),
+});
+export type EnhancePhotoOutput = z.infer<typeof EnhancePhotoOutputSchema>;

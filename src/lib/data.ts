@@ -1,4 +1,4 @@
-import { FileSignature, Scissors, FileJson, RotateCcw, Minimize2, LockOpen, ShieldQuestion, ShieldOff, FileUp, ScanText, FileImage, Users, Type, Video, Eraser, UserX, Share2, ArrowDownUp, Crop, Grid, Heart, MessageSquare, Pencil } from "lucide-react";
+import { FileSignature, Scissors, FileJson, RotateCcw, Minimize2, LockOpen, ShieldQuestion, ShieldOff, FileUp, ScanText, FileImage, Users, Type, Video, Eraser, UserX, Share2, ArrowDownUp, Crop, Grid, Heart, MessageSquare, Pencil, Sparkles } from "lucide-react";
 
 export const toolCategories = [
     { id: 'compress', name: 'Compress' },
@@ -260,6 +260,14 @@ export const tools = [
     description: "Swap faces between two images.",
     icon: Share2,
     href: "/face-swap",
+    category: 'ai_tools',
+    color: '#10b981' // emerald
+  },
+  {
+    title: "Photo Enhancer",
+    description: "Improve photo quality with AI.",
+    icon: Sparkles,
+    href: "/photo-enhancer",
     category: 'ai_tools',
     color: '#10b981' // emerald
   }

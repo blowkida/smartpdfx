@@ -1,4 +1,4 @@
-import { FileSignature, Scissors, FileJson, RotateCcw, Minimize2, LockOpen, ShieldQuestion, ShieldOff, FileUp, ScanText, FileImage, Users, Type, Video, Eraser, UserX, Share2, ArrowDownUp, Crop, Grid, Heart, MessageSquare, Pencil, Sparkles, Image as ImageIconLucide } from "lucide-react";
+import { FileSignature, Scissors, FileJson, RotateCcw, Minimize2, LockOpen, ShieldQuestion, ShieldOff, FileUp, ScanText, FileImage, Users, Type, Video, Eraser, UserX, Share2, ArrowDownUp, Crop, Grid, Heart, MessageSquare, Pencil, Sparkles, Image as ImageIconLucide, Aperture } from "lucide-react";
 
 export const toolCategories = [
     { id: 'compress', name: 'Compress' },
@@ -276,6 +276,14 @@ export const tools = [
     description: "Generate images from text.",
     icon: ImageIconLucide,
     href: "/text-to-image",
+    category: 'ai_tools',
+    color: '#10b981' // emerald
+  },
+  {
+    title: "Remove Background",
+    description: "Erase background from images.",
+    icon: Eraser,
+    href: "/remove-background",
     category: 'ai_tools',
     color: '#10b981' // emerald
   }

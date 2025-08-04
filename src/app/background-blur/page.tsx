@@ -26,7 +26,7 @@ const FAQ = () => (
             <AccordionItem value="item-1">
                 <AccordionTrigger>How does the AI Background Blur work?</AccordionTrigger>
                 <AccordionContent>
-                    Our tool uses a multi-step AI process. First, it identifies the main person in your photo. Then, it creates a blurred version of your entire image. Finally, it intelligently places the clear, sharp version of the person back onto the blurred background and applies an HDR enhancement, creating a professional-looking portrait effect.
+                    Our tool uses a generative AI model to create a professional portrait effect. When you upload your photo, the AI intelligently identifies the main person and separates them from the background. It then applies a beautiful, realistic blur to the background, making the subject pop, just like a photo taken with a DSLR camera.
                 </AccordionContent>
             </AccordionItem>
             <AccordionItem value="item-2">
@@ -130,9 +130,9 @@ export default function BackgroundBlurPage() {
     <>
     <main className="flex-1 p-6 md:p-8 space-y-8">
       <header className="text-center">
-        <h1 className="text-4xl font-bold font-headline">AI Background Blur & HDR</h1>
+        <h1 className="text-4xl font-bold font-headline">AI Background Blur</h1>
         <p className="text-lg text-muted-foreground mt-2">
-          Create professional portrait photos with a blurred background and realistic lighting.
+          Create professional portrait photos by instantly blurring the background.
         </p>
       </header>
       

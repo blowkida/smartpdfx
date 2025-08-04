@@ -489,3 +489,18 @@ export const EnhancePhotoOutputSchema = z.object({
   enhancedPhotoUri: z.string().describe('The enhanced photo as a data URI.'),
 });
 export type EnhancePhotoOutput = z.infer<typeof EnhancePhotoOutputSchema>;
+
+// Background Blur
+export const BlurBackgroundInputSchema = z.object({
+  imageUri: z
+    .string()
+    .describe(
+      "An image as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+    ),
+});
+export type BlurBackgroundInput = z.infer<typeof BlurBackgroundInputSchema>;
+
+export const BlurBackgroundOutputSchema = z.object({
+  processedImageUri: z.string().describe('The processed image with a blurred background as a data URI.'),
+});
+export type BlurBackgroundOutput = z.infer<typeof BlurBackgroundOutputSchema>;

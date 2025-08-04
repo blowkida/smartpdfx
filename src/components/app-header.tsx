@@ -36,8 +36,8 @@ const ToolsMegaMenu = () => {
                 <ScrollArea className="max-h-[80vh] h-[550px]">
                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-4 pr-6">
                         {toolCategories.map(category => (
-                            <React.Fragment key={category.id}>
-                                <h3 className="text-sm font-semibold text-foreground mb-2 col-span-1">{category.name}</h3>
+                            <div key={category.id} className="flex flex-col space-y-2">
+                                <h3 className="text-sm font-semibold text-foreground mb-2">{category.name}</h3>
                                 {tools.filter(tool => tool.category === category.id).map(tool => (
                                     <Link
                                         href={tool.href}
@@ -64,7 +64,7 @@ const ToolsMegaMenu = () => {
                                         </div>
                                     </Link>
                                 ))}
-                            </React.Fragment>
+                            </div>
                         ))}
                     </div>
                 </ScrollArea>

@@ -91,17 +91,30 @@ const blurFaceInVideoFlow = ai.defineFlow(
 
       // 4. Use ffmpeg to blur all detected faces
       await new Promise<void>((resolve, reject) => {
-        const filterComplex = faceLocations.map((loc, i) => {
+        let filterComplex = '';
+        let lastStream = '[0:v]'; // Start with the original video stream
+
+        faceLocations.forEach((loc, i) => {
             const x = Math.round(loc.x);
             const y = Math.round(loc.y);
             const w = Math.round(loc.width);
             const h = Math.round(loc.height);
-            // Create a blurred version of the crop and overlay it
-            return `[0:v]crop=${w}:${h}:${x}:${y},boxblur=20[b${i}];[0:v][b${i}]overlay=${x}:${y}`;
-        }).join(';');
+            
+            // For each face, create a blurred crop and then overlay it.
+            // Chain the overlays together.
+            filterComplex += `${lastStream}crop=${w}:${h}:${x}:${y},boxblur=50[b${i}];`;
+            filterComplex += `[${i === 0 ? '0:v' : `v${i-1}`}]` // Use original video for first overlay, then the result of the previous overlay
+            filterComplex += `[b${i}]overlay=${x}:${y}[v${i}];`;
+            lastStream = `[v${i}]`; // The output of this overlay is the input for the next
+        });
+        
+        // The final stream must be mapped to the output.
+        // We remove the trailing semicolon from the last command.
+        filterComplex = filterComplex.slice(0, -1);
 
         ffmpeg(tempInputPath)
           .complexFilter(filterComplex)
+          .outputOptions([`-map`, `${lastStream}`]) // Map the final video stream to the output
           .output(tempOutputPath)
           .on('end', resolve)
           .on('error', (err) => reject(new Error(`Video blurring failed: ${err.message}`)));

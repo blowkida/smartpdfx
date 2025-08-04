@@ -376,11 +376,11 @@ export type TrimVideoOutput = z.infer<typeof TrimVideoOutputSchema>;
 
 // Crop Video
 export const CropVideoInputSchema = z.object({
-  videoUri: z.string().describe("A video file as a data URI."),
   width: z.number().int().positive("Width must be a positive integer."),
   height: z.number().int().positive("Height must be a positive integer."),
   x: z.number().int().min(0, "X offset cannot be negative."),
   y: z.number().int().min(0, "Y offset cannot be negative."),
+  videoUri: z.string().describe("A video file as a data URI."),
 });
 export type CropVideoInput = z.infer<typeof CropVideoInputSchema>;
 
@@ -489,30 +489,3 @@ export const EnhancePhotoOutputSchema = z.object({
   enhancedPhotoUri: z.string().describe('The enhanced photo as a data URI.'),
 });
 export type EnhancePhotoOutput = z.infer<typeof EnhancePhotoOutputSchema>;
-
-// Background Blur
-const BoundingBoxSchema = z.object({
-  x: z.number().describe('The x-coordinate of the top-left corner.'),
-  y: z.number().describe('The y-coordinate of the top-left corner.'),
-  width: z.number().describe('The width of the bounding box.'),
-  height: z.number().describe('The height of the bounding box.'),
-});
-const PersonLocationSchema = z.object({
-  box: BoundingBoxSchema,
-});
-export const PeopleLocationsSchema = z.array(PersonLocationSchema);
-
-
-export const BlurBackgroundInputSchema = z.object({
-  imageUri: z
-    .string()
-    .describe(
-      "An image as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
-    ),
-});
-export type BlurBackgroundInput = z.infer<typeof BlurBackgroundInputSchema>;
-
-export const BlurBackgroundOutputSchema = z.object({
-  processedImageUri: z.string().describe('The processed image with a blurred background as a data URI.'),
-});
-export type BlurBackgroundOutput = z.infer<typeof BlurBackgroundOutputSchema>;

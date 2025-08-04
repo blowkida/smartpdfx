@@ -15,13 +15,27 @@ import {
   BlurBackgroundOutputSchema,
   type BlurBackgroundInput,
   type BlurBackgroundOutput,
+  PeopleLocationsSchema,
 } from '@/lib/types';
+import sharp from 'sharp';
+import { z } from 'zod';
 
 export async function blurBackground(
   input: BlurBackgroundInput
 ): Promise<BlurBackgroundOutput> {
   return blurBackgroundFlow(input);
 }
+
+const locatePeoplePrompt = ai.definePrompt({
+  name: 'locatePeoplePrompt',
+  model: 'googleai/gemini-2.0-flash',
+  input: {schema: z.object({imageUri: z.string()})},
+  output: {schema: PeopleLocationsSchema},
+  prompt: `You are an expert at finding people in images. Find the bounding box of every person in the image. Provide the exact pixel coordinates (x, y, width, height) for each bounding box. If you do not find any people, return an empty array.
+  
+Image: {{media url=imageUri}}`,
+});
+
 
 const blurBackgroundFlow = ai.defineFlow(
   {
@@ -30,39 +44,51 @@ const blurBackgroundFlow = ai.defineFlow(
     outputSchema: BlurBackgroundOutputSchema,
   },
   async ({imageUri}) => {
-    const {media} = await ai.generate({
-      model: 'googleai/gemini-2.0-flash-preview-image-generation',
-      prompt: [
-        {text: 'Apply a professional portrait mode effect to this photo. Blur the background significantly while keeping the main subject perfectly sharp and in focus. Do not change the subject\'s appearance, clothing, or pose.'},
-        {media: {url: imageUri}},
-      ],
-      config: {
-        responseModalities: ['TEXT', 'IMAGE'],
-         safetySettings: [
-          {
-            category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
-            threshold: 'BLOCK_NONE',
-          },
-          {
-            category: 'HARM_CATEGORY_HARASSMENT',
-            threshold: 'BLOCK_NONE',
-          },
-          {
-            category: 'HARM_CATEGORY_HATE_SPEECH',
-            threshold: 'BLOCK_NONE',
-          },
-          {
-            category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
-            threshold: 'BLOCK_NONE',
-          },
-        ],
-      },
-    });
+    
+    // 1. Find all people in the image
+    const {output: peopleLocations} = await locatePeoplePrompt({imageUri});
 
-    if (!media || !media.url) {
-      throw new Error('The AI failed to generate an image with a blurred background.');
+    if (!peopleLocations || peopleLocations.length === 0) {
+      // If no people found, just return the original image
+      return {processedImageUri: imageUri};
     }
+    
+    const imageBuffer = Buffer.from(
+      imageUri.substring(imageUri.indexOf(',') + 1),
+      'base64'
+    );
+    
+    const originalImage = sharp(imageBuffer);
 
-    return {processedImageUri: media.url};
+    // 2. Create a fully blurred version of the background
+    const blurredBackgroundBuffer = await originalImage.clone().blur(50).toBuffer();
+    const blurredImage = sharp(blurredBackgroundBuffer);
+
+    // 3. Extract the sharp, original people from the image
+    const composites = await Promise.all(
+        peopleLocations.map(async (loc) => {
+            const region = {
+                left: Math.round(loc.box.x),
+                top: Math.round(loc.box.y),
+                width: Math.round(loc.box.width),
+                height: Math.round(loc.box.height),
+            };
+            
+            // Extract the person from the original, sharp image
+            const personBuffer = await originalImage.clone().extract(region).toBuffer();
+            
+            return {
+                input: personBuffer,
+                top: region.top,
+                left: region.left,
+            };
+        })
+    );
+
+    // 4. Composite the sharp people onto the blurred background
+    const finalImageBuffer = await blurredImage.composite(composites).png().toBuffer();
+    const processedImageUri = `data:image/png;base64,${finalImageBuffer.toString('base64')}`;
+
+    return {processedImageUri};
   }
 );

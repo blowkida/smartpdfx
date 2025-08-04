@@ -491,6 +491,18 @@ export const EnhancePhotoOutputSchema = z.object({
 export type EnhancePhotoOutput = z.infer<typeof EnhancePhotoOutputSchema>;
 
 // Background Blur
+const BoundingBoxSchema = z.object({
+  x: z.number().describe('The x-coordinate of the top-left corner.'),
+  y: z.number().describe('The y-coordinate of the top-left corner.'),
+  width: z.number().describe('The width of the bounding box.'),
+  height: z.number().describe('The height of the bounding box.'),
+});
+const PersonLocationSchema = z.object({
+  box: BoundingBoxSchema,
+});
+export const PeopleLocationsSchema = z.array(PersonLocationSchema);
+
+
 export const BlurBackgroundInputSchema = z.object({
   imageUri: z
     .string()

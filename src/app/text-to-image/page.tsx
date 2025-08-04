@@ -28,7 +28,7 @@ const ToolDescription = () => (
                     <strong>How to Use:</strong> Type a descriptive prompt into the text box above. Be as detailed as you like (e.g., "A majestic lion with a crown of stars, photorealistic, cinematic lighting"). Click "Generate Image," and watch the AI work its magic. Once the image is generated, you can download it in high quality.
                 </p>
                 <p className="text-sm">
-                    This free service is made possible by user support. A <Link href="#" className="text-primary font-bold hover:underline">Donation of just ₹1</Link> helps us maintain and improve these tools for everyone.
+                    Running our AI models has real costs. If you find this tool useful, please consider a <Link href="#" className="text-primary font-bold hover:underline">Donation of just ₹1</Link> to help us keep this service free for everyone.
                 </p>
             </CardContent>
         </Card>

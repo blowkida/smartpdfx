@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -17,7 +18,6 @@ import {
 } from '@/lib/types';
 import sharp from 'sharp';
 import {z} from 'zod';
-import { enhancePhoto } from './enhance-photo';
 
 const SubjectLocationSchema = z.object({
   box: z.object({
@@ -96,9 +96,6 @@ const blurBackgroundFlow = ai.defineFlow(
       
     const finalImageUri = `data:image/png;base64,${finalImageBuffer.toString('base64')}`;
 
-    // Apply HDR/Realistic enhancement
-    const { enhancedPhotoUri } = await enhancePhoto({ photoUri: finalImageUri });
-
-    return {processedImageUri: enhancedPhotoUri};
+    return {processedImageUri: finalImageUri};
   }
 );
